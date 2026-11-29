@@ -49,12 +49,23 @@ public record SlotAccessState(SlotAccess front, SlotAccess left, SlotAccess righ
 
     public SlotAccess get(Side side) {
         return switch (side) {
-            case TOP -> this.top;
-            case LEFT -> this.left;
             case FRONT -> this.front;
+            case LEFT -> this.left;
             case RIGHT -> this.right;
             case BACK -> this.back;
+            case TOP -> this.top;
             case BOTTOM -> this.bottom;
+        };
+    }
+
+    public SlotAccessState with(Side side, SlotAccess access) {
+        return switch (side) {
+            case FRONT -> new SlotAccessState(access, this.left, this.right, this.back, this.top, this.bottom);
+            case LEFT -> new SlotAccessState(this.front, access, this.right, this.back, this.top, this.bottom);
+            case RIGHT -> new SlotAccessState(this.front, this.left, access, this.back, this.top, this.bottom);
+            case BACK -> new SlotAccessState(this.front, this.left, this.right, access, this.top, this.bottom);
+            case TOP -> new SlotAccessState(this.front, this.left, this.right, this.back, access, this.bottom);
+            case BOTTOM -> new SlotAccessState(this.front, this.left, this.right, this.back, this.top, access);
         };
     }
 

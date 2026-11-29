@@ -26,4 +26,26 @@ public enum SlotAccess implements StringRepresentable {
     public static SlotAccess ofOrdinal(int index) {
         return values()[index % values().length];
     }
+
+    public SlotAccess next() {
+        return switch (this) {
+            case NONE -> INPUT;
+            case INPUT -> OUTPUT;
+            case OUTPUT -> OTHER;
+            case OTHER -> INPUT_OUTPUT;
+            case INPUT_OUTPUT -> ALL;
+            case ALL -> NONE;
+        };
+    }
+
+    public SlotAccess previous() {
+        return switch (this) {
+            case NONE -> ALL;
+            case INPUT -> NONE;
+            case OUTPUT -> INPUT;
+            case OTHER -> OUTPUT;
+            case INPUT_OUTPUT -> OTHER;
+            case ALL -> INPUT_OUTPUT;
+        };
+    }
 }

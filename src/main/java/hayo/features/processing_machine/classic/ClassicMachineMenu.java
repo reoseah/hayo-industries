@@ -1,8 +1,11 @@
 package hayo.features.processing_machine.classic;
 
+import hayo.Hayo;
 import hayo.common.menu.HayoContainerMenu;
 import hayo.common.menu.ResultSlot;
 import hayo.energy.item.EnergyComponents;
+import hayo.features.processing_machine.Side;
+import hayo.features.processing_machine.SlotAccessState;
 import hayo.features.processing_machine.UpgradableMachineData;
 import hayo.features.processing_machine.UpgradeSlot;
 import net.minecraft.tags.TagKey;
@@ -56,5 +59,30 @@ public abstract class ClassicMachineMenu extends HayoContainerMenu {
             return this.moveItemStackTo(stack, 1, 2, false);
         }
         return false;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int buttonId) {
+        if (buttonId >= 0 && buttonId < 12) {
+            var side = Side.values()[buttonId % 6];
+            boolean previous = buttonId >= 6;
+
+            for (int slot = 3; slot < 7; slot++) {
+                var stack = this.container.getItem(slot);
+
+                if (stack.is(Hayo.Items.CONFIGURATION_UPGRADE)) {
+                    var state = stack.getOrDefault(Hayo.Components.SLOT_ACCESS, SlotAccessState.DEFAULT);
+
+                    var newStack = stack.copy();
+                    newStack.set(Hayo.Components.SLOT_ACCESS, state.with(side, previous ? state.get(side).previous() : state.get(side).next()));
+                    this.getSlot(slot).set(newStack);
+                    this.broadcastChanges();
+
+                    return true;
+                }
+            }
+        }
+
+        return super.clickMenuButton(player, buttonId);
     }
 }

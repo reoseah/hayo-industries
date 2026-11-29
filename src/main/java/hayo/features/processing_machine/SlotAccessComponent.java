@@ -91,14 +91,15 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
         boolean hasUpgrade = upgrade != null;
         if (this.visible != hasUpgrade) {
             this.visible = hasUpgrade;
-            if (hasUpgrade) {
-                this.state = upgrade.getOrDefault(Hayo.Components.SLOT_ACCESS, SlotAccessState.DEFAULT);
-            } else {
+            if (!hasUpgrade) {
                 this.open = false;
                 this.state = null;
                 this.width = COLLAPSED_WIDTH;
                 this.height = COLLAPSED_HEIGHT;
             }
+        }
+        if (hasUpgrade) {
+            this.state = upgrade.getOrDefault(Hayo.Components.SLOT_ACCESS, SlotAccessState.DEFAULT);
         }
     }
 
@@ -159,8 +160,9 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
                 graphics.tooltip(
                         this.screen.getFont(),
                         Stream.of(
-                                Component.translatable("hayo.machine.slot_access." + access.name),
-                                Component.translatable("hayo.machine.side." + targettedSide.name).withStyle(ChatFormatting.GRAY)
+                                Component.translatable("hayo.machine.slot_access." + access.name)
+//                                ,
+//                                Component.translatable("hayo.machine.side." + targettedSide.name).withStyle(ChatFormatting.GRAY)
                         ).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
                         mouseX,
                         mouseY,
@@ -276,8 +278,16 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
             return false;
         }
 
+        System.out.println(event.button());
+
         var targettedSide = this.getTargetedSide((int) event.x(), (int) event.y());
-        if (targettedSide != null) {
+        if (targettedSide != null && (event.button() == 1 || event.button() == 3)) {
+            int idx = targettedSide.ordinal();
+            if (event.button() == 3) {
+                idx += 6;
+            }
+            Minecraft.getInstance().gameMode.handleInventoryButtonClick(this.menu.containerId, idx);
+
             throw new SkipMixinsAtReturnException();
         }
 
