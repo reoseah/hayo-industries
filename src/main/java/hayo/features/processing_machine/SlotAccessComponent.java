@@ -7,7 +7,6 @@ import hayo.common.SkipMixinsAtReturnException;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
@@ -161,8 +160,6 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
                         this.screen.getFont(),
                         Stream.of(
                                 Component.translatable("hayo.machine.slot_access." + access.name)
-//                                ,
-//                                Component.translatable("hayo.machine.side." + targettedSide.name).withStyle(ChatFormatting.GRAY)
                         ).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
                         mouseX,
                         mouseY,
@@ -227,7 +224,6 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
         return this.visible ? new ScreenRectangle(this.screenLeft + this.screenWidth, this.screenTop + 5, this.width, this.height) : ScreenRectangle.empty();
     }
 
-
     @Override
     public boolean isMouseOver(double mouseX, double mouseY) {
         return this.visible && this.getRectangle().containsPoint((int) mouseX, (int) mouseY);
@@ -277,11 +273,8 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
         if (!this.visible) {
             return false;
         }
-
-        System.out.println(event.button());
-
         var targettedSide = this.getTargetedSide((int) event.x(), (int) event.y());
-        if (targettedSide != null && (event.button() == 1 || event.button() == 3)) {
+        if (targettedSide != null) {
             int idx = targettedSide.ordinal();
             if (event.button() == 3) {
                 idx += 6;

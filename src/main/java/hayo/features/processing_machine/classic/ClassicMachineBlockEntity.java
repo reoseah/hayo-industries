@@ -85,15 +85,35 @@ public abstract class ClassicMachineBlockEntity<R extends Recipe<SingleRecipeInp
 
     @Override
     public int[] getSlotsForFace(Direction side) {
+        if (this.configurationCache != null) {
+            var access = this.configurationCache[side.get3DDataValue()];
+            return switch (access) {
+                case NONE -> new int[0];
+                case INPUT -> new int[]{INPUT};
+                case OUTPUT -> new int[]{OUTPUT};
+                case OTHER -> new int[]{BATTERY};
+                case INPUT_OUTPUT -> new int[]{INPUT, OUTPUT};
+                case ALL -> new int[]{INPUT, BATTERY, OUTPUT};
+            };
+        }
         return switch (side) {
             case UP -> new int[]{INPUT};
-            case DOWN -> new int[]{OUTPUT};
+            case DOWN -> new int[]{OUTPUT, BATTERY};
             default -> new int[]{BATTERY};
         };
     }
 
     @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction direction) {
+        if (this.configurationCache != null && direction != null) {
+            var access = this.configurationCache[direction.get3DDataValue()];
+            return switch (access) {
+                case NONE, OUTPUT -> false;
+                case INPUT, INPUT_OUTPUT -> slot == INPUT;
+                case OTHER -> slot == BATTERY && EnergyComponents.chargesBlocks(stack);
+                case ALL -> slot == INPUT || slot == BATTERY && EnergyComponents.chargesBlocks(stack);
+            };
+        }
         return switch (direction) {
             case null -> slot != OUTPUT;
             case UP -> slot == INPUT;
@@ -104,6 +124,20 @@ public abstract class ClassicMachineBlockEntity<R extends Recipe<SingleRecipeInp
 
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction direction) {
-        return direction != Direction.UP;
+        if (this.configurationCache != null) {
+            var access = this.configurationCache[direction.get3DDataValue()];
+            return switch (access) {
+                case NONE -> false;
+                case INPUT -> slot == INPUT;
+                case OUTPUT, INPUT_OUTPUT -> slot == OUTPUT;
+                case OTHER ->
+                        slot == BATTERY && (!EnergyComponents.chargesBlocks(stack) || EnergyComponents.getEnergy(stack) == 0);
+                case ALL -> slot != OUTPUT;
+            };
+        }
+        if (slot == BATTERY) {
+            return !EnergyComponents.chargesBlocks(stack) || EnergyComponents.getEnergy(stack) == 0;
+        }
+        return true;
     }
 }

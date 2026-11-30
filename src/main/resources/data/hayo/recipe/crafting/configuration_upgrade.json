@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "P#P",
+    " X "
+  ],
+  "key": {
+    "#": "hayo:circuit",
+    "X": "hayo:power_cable",
+    "P": "minecraft:paper",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "hayo:configuration_upgrade",
+    "count": 1
+  }
+}
