@@ -787,7 +787,7 @@ public class Hayo {
 
         public static final TagKey<Item> UPGRADES = TagKey.create(Registries.ITEM, modId("upgrades"));
         public static final TagKey<Item> NON_REPEATABLE_UPGRADES = TagKey.create(Registries.ITEM, modId("non_repeatable_upgrades"));
-        public static final TagKey<Item> MUTUALLY_EXCLUSIVE_UPGRADES = TagKey.create(Registries.ITEM, modId("mutually_exclusive_upgrades"));
+        public static final TagKey<Item> MODAL_UPGRADES = TagKey.create(Registries.ITEM, modId("modal_upgrades"));
         public static final TagKey<Item> ELECTRIC_FURNACE_UPGRADES = TagKey.create(Registries.ITEM, modId("upgrade/electric_furnace"));
         public static final TagKey<Item> MACERATOR_UPGRADES = TagKey.create(Registries.ITEM, modId("upgrade/macerator"));
         public static final TagKey<Item> COMPRESSOR_UPGRADES = TagKey.create(Registries.ITEM, modId("upgrade/compressor"));

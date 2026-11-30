@@ -14,7 +14,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
-public class MachineTexts {
+public class UpgradeTooltips {
     public static @NonNull List<Component> createUpgradableMachineTooltip(UpgradableMachineData data, int defaultRecipeCost, int baseEnergyUse) {
         List<Component> components = Lists.newArrayList(
                 EnergyTexts.amountAndPercentage(data.energy(), data.capacity()),
@@ -57,11 +57,11 @@ public class MachineTexts {
         return components;
     }
 
-    public static void addUpgradeTooltip(ItemStack stack, List<Component> tooltip, AbstractContainerMenu menu, TagKey<Item> upgradeTag, int firstUpgrade, int lastUpgrade) {
+    public static void handleUpgradeTooltip(ItemStack stack, List<Component> tooltip, AbstractContainerMenu menu, TagKey<Item> upgradeTag, int firstUpgrade, int lastUpgrade) {
         if (!stack.is(upgradeTag)) {
             tooltip.add(Component.empty());
             tooltip.add(Component.translatable("hayo.machine.not_compatible_uprade").withStyle(ChatFormatting.RED));
-        } else if (stack.is(Hayo.ItemTags.NON_REPEATABLE_UPGRADES) || stack.is(Hayo.ItemTags.MUTUALLY_EXCLUSIVE_UPGRADES)) {
+        } else if (stack.is(Hayo.ItemTags.NON_REPEATABLE_UPGRADES) || stack.is(Hayo.ItemTags.MODAL_UPGRADES)) {
             boolean hoveringItself = false;
             boolean repeats = false;
             boolean conflicts = false;
@@ -75,7 +75,7 @@ public class MachineTexts {
 
                 if (installedUpgrade.is(Hayo.ItemTags.NON_REPEATABLE_UPGRADES) && ItemStack.isSameItem(stack, installedUpgrade)) {
                     repeats = true;
-                } else if (installedUpgrade.is(Hayo.ItemTags.MUTUALLY_EXCLUSIVE_UPGRADES)) {
+                } else if (installedUpgrade.is(Hayo.ItemTags.MODAL_UPGRADES)) {
                     conflicts = true;
                 }
             }

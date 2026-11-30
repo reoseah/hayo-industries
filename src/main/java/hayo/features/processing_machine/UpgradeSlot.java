@@ -40,12 +40,12 @@ public class UpgradeSlot extends Slot {
                 }
             }
         }
-        if (stack.is(Hayo.ItemTags.MUTUALLY_EXCLUSIVE_UPGRADES)) {
+        if (stack.is(Hayo.ItemTags.MODAL_UPGRADES)) {
             for (int i = this.firstUpgrade; i < this.firstUpgrade + this.upgradeCount; i++) {
                 if (i == this.index) continue;
 
                 var upgrade = this.container.getItem(i);
-                if (upgrade.is(Hayo.ItemTags.MUTUALLY_EXCLUSIVE_UPGRADES)) {
+                if (upgrade.is(Hayo.ItemTags.MODAL_UPGRADES)) {
                     return false;
                 }
             }

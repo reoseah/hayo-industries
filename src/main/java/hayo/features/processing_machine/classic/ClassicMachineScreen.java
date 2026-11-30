@@ -4,8 +4,8 @@ import hayo.Hayo;
 import hayo.common.HayoSprites;
 import hayo.common.IntRange;
 import hayo.energy.client.HayoEnergySprites;
-import hayo.features.processing_machine.MachineTexts;
 import hayo.features.processing_machine.SlotAccessComponent;
+import hayo.features.processing_machine.UpgradeTooltips;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -14,7 +14,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
-import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,7 +27,7 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
     protected final Identifier arrow;
     protected final Identifier arrowOverlay;
 
-    protected @Nullable SlotAccessComponent<?> slotAccess;
+    protected SlotAccessComponent<?> slotAccess;
 
     public ClassicMachineScreen(ClassicMachineMenu menu, Inventory inventory, Component title, int baseEnergyUse, int defaultRecipeCost, Identifier arrow, Identifier arrowOverlay) {
         super(menu, inventory, title);
@@ -37,10 +36,7 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
         this.arrow = arrow;
         this.arrowOverlay = arrowOverlay;
 
-        // FIXME: only enable when configuration upgrade is installed
-        this.slotAccess = new SlotAccessComponent<>(this, new IntRange(UPGRADE_1, UPGRADE_1 + UPGRADES)) {
-        };
-//        this.addWidget(this.slotAccess);
+        this.slotAccess = new SlotAccessComponent<>(this, new IntRange(UPGRADE_1, UPGRADE_1 + UPGRADES));
     }
 
     public static ClassicMachineScreen createElectricFurnace(ClassicMachineMenu menu, Inventory inventory, Component title) {
@@ -80,16 +76,14 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
         super.init();
         this.titleLabelX = (this.imageWidth - this.font.width(this.title)) / 2;
 
-        this.slotAccess.init(this.leftPos, this.topPos, this.imageWidth, this.imageHeight);
+        this.slotAccess.init(this.leftPos + this.imageWidth, this.topPos + 5);
         this.addRenderableWidget(this.slotAccess);
     }
 
     @Override
     public void containerTick() {
         super.containerTick();
-        if (this.slotAccess != null) {
-            this.slotAccess.tick();
-        }
+        this.slotAccess.tick();
     }
 
     @Override
@@ -116,7 +110,7 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
         if (this.isHovering(48, 37, 14, 14, mouseX, mouseY)) {
             graphics.setTooltipForNextFrame(
                     this.font,
-                    MachineTexts.createUpgradableMachineTooltip(this.menu.data, this.defaultRecipeCost, this.baseEnergyUse),
+                    UpgradeTooltips.createUpgradableMachineTooltip(this.menu.data, this.defaultRecipeCost, this.baseEnergyUse),
                     Optional.empty(),
                     mouseX,
                     mouseY
@@ -129,14 +123,9 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
         var tooltip = super.getTooltipFromContainerItem(stack);
 
         if (stack.is(Hayo.ItemTags.UPGRADES)) {
-            MachineTexts.addUpgradeTooltip(stack, tooltip, this.menu, this.menu.getUpgradeTag(), 3, 7);
+            UpgradeTooltips.handleUpgradeTooltip(stack, tooltip, this.menu, this.menu.getUpgradeTag(), 3, 7);
         }
 
         return tooltip;
-    }
-
-    @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        return super.mouseClicked(event, doubleClick);
     }
 }

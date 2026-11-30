@@ -144,32 +144,93 @@ public class SolidFluidReactorBlockEntity extends UpgradableMachineBlockEntity<S
 
     @Override
     public int[] getSlotsForFace(Direction direction) {
+        if (this.configurationCache != null) {
+            var access = this.configurationCache[direction.get3DDataValue()];
+            return switch (access) {
+                case NONE -> new int[0];
+                case INPUT -> new int[]{INPUT_TANK_INPUT, OUTPUT_TANK_INPUT, INPUT,};
+                case OUTPUT -> new int[]{OUTPUT_1, OUTPUT_2, OUTPUT_3, INPUT_TANK_OUTPUT, OUTPUT_TANK_OUTPUT};
+                case OTHER -> new int[]{BATTERY};
+                case INPUT_OUTPUT -> new int[]{
+                        INPUT_TANK_INPUT, OUTPUT_TANK_INPUT, INPUT,
+                        OUTPUT_1, OUTPUT_2, OUTPUT_3, INPUT_TANK_OUTPUT, OUTPUT_TANK_OUTPUT
+                };
+                case ALL -> new int[]{
+                        INPUT_TANK_INPUT, OUTPUT_TANK_INPUT, INPUT,
+                        OUTPUT_1, OUTPUT_2, OUTPUT_3, INPUT_TANK_OUTPUT, OUTPUT_TANK_OUTPUT,
+                        BATTERY
+                };
+            };
+        }
+
         return switch (direction) {
-            case UP -> new int[]{INPUT};
-            case DOWN -> new int[]{OUTPUT_1, OUTPUT_2, OUTPUT_3, INPUT_TANK_OUTPUT, OUTPUT_TANK_OUTPUT};
-            case NORTH, WEST, SOUTH, EAST -> new int[]{BATTERY, INPUT_TANK_INPUT, OUTPUT_TANK_INPUT};
+            case UP -> new int[]{INPUT_TANK_INPUT, OUTPUT_TANK_INPUT, INPUT,};
+            case DOWN -> new int[]{OUTPUT_1, OUTPUT_2, OUTPUT_3, INPUT_TANK_OUTPUT, OUTPUT_TANK_OUTPUT, BATTERY};
+            case NORTH, WEST, SOUTH, EAST -> new int[]{BATTERY};
         };
     }
 
     @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction direction) {
+        if (this.configurationCache != null && direction != null) {
+            var access = this.configurationCache[direction.get3DDataValue()];
+            return switch (access) {
+                case NONE, OUTPUT -> false;
+                case INPUT, INPUT_OUTPUT -> switch (slot) {
+                    case INPUT -> true;
+                    case INPUT_TANK_INPUT -> this.canDrain(stack);
+                    case OUTPUT_TANK_INPUT -> this.canFill(stack);
+                    default -> false;
+                };
+                case OTHER -> slot == BATTERY && EnergyComponents.chargesBlocks(stack);
+                case ALL -> switch (slot) {
+                    case INPUT -> true;
+                    case INPUT_TANK_INPUT -> this.canDrain(stack);
+                    case OUTPUT_TANK_INPUT -> this.canFill(stack);
+                    case BATTERY -> EnergyComponents.chargesBlocks(stack);
+                    default -> false;
+                };
+            };
+        }
         return switch (slot) {
             case INPUT -> true;
-            case INPUT_TANK_INPUT -> this.level instanceof ServerLevel serverLevel
-                    && serverLevel.recipeAccess()
-                    .getRecipeFor(Hayo.RecipeTypes.FLUID_DRAINING, new SingleRecipeInput(stack), this.level, this.inputDraining.lastMatch)
-                    .isPresent();
-            case OUTPUT_TANK_INPUT -> this.level instanceof ServerLevel serverLevel
-                    && serverLevel.recipeAccess()
-                    .getRecipeFor(Hayo.RecipeTypes.FLUID_FILLING, new ItemFluidRecipeInput(stack, this.resultFluid), this.level, this.resultFilling.lastMatch)
-                    .isPresent();
+            case INPUT_TANK_INPUT -> this.canDrain(stack);
+            case OUTPUT_TANK_INPUT -> this.canFill(stack);
             case BATTERY -> EnergyComponents.chargesBlocks(stack);
             default -> false;
         };
     }
 
+    private boolean canFill(ItemStack stack) {
+        return this.level instanceof ServerLevel serverLevel
+                && serverLevel.recipeAccess()
+                .getRecipeFor(Hayo.RecipeTypes.FLUID_FILLING, new ItemFluidRecipeInput(stack, this.resultFluid), this.level, this.resultFilling.lastMatch)
+                .isPresent();
+    }
+
+    private boolean canDrain(ItemStack stack) {
+        return this.level instanceof ServerLevel serverLevel
+                && serverLevel.recipeAccess()
+                .getRecipeFor(Hayo.RecipeTypes.FLUID_DRAINING, new SingleRecipeInput(stack), this.level, this.inputDraining.lastMatch)
+                .isPresent();
+    }
+
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction direction) {
+        if (this.configurationCache != null) {
+            var access = this.configurationCache[direction.get3DDataValue()];
+            return switch (access) {
+                case NONE -> false;
+                case INPUT -> slot == INPUT || slot == INPUT_TANK_INPUT || slot == OUTPUT_TANK_INPUT;
+                case OUTPUT, INPUT_OUTPUT -> slot >= OUTPUT_1 && slot < UPGRADE_1;
+                case OTHER ->
+                        slot == BATTERY && (!EnergyComponents.chargesBlocks(stack) || EnergyComponents.getEnergy(stack) == 0);
+                case ALL -> true;
+            };
+        }
+        if (slot == BATTERY) {
+            return !EnergyComponents.chargesBlocks(stack) || EnergyComponents.getEnergy(stack) == 0;
+        }
         return slot >= OUTPUT_1 && slot < UPGRADE_1;
     }
 

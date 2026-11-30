@@ -30,7 +30,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 @Environment(EnvType.CLIENT)
-public abstract class SlotAccessComponent<T extends AbstractContainerMenu> implements ScreenEvents.AfterExtract, Renderable, GuiEventListener, NarratableEntry {
+public class SlotAccessComponent<T extends AbstractContainerMenu> implements ScreenEvents.AfterExtract, Renderable, GuiEventListener, NarratableEntry {
     public static final int COLLAPSED_WIDTH = 26, COLLAPSED_HEIGHT = 24;
     public static final int EXPANDED_WIDTH = 98, EXPANDED_HEIGHT = 96;
     public static final int EXPAND_SPEED = 8;
@@ -38,11 +38,8 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
     protected final T menu;
     protected final Screen screen;
     protected final IntRange upgradeSlots;
-
-    private int screenLeft;
-    private int screenTop;
-    private int screenWidth;
-    private int screenHeight;
+    private int x;
+    private int y;
 
     private boolean visible = false;
     private SlotAccessState state;
@@ -56,11 +53,9 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
         this.upgradeSlots = upgradeSlots;
     }
 
-    public void init(int screenLeft, int screenTop, int screenWidth, int screenHeight) {
-        this.screenLeft = screenLeft;
-        this.screenTop = screenTop;
-        this.screenWidth = screenWidth;
-        this.screenHeight = screenHeight;
+    public void init(int x, int y) {
+        this.x = x;
+        this.y = y;
         // drawing things in this event, and registering like this, to ensure we just render above any recipe viewers and alike
         // (instead of having to deal with multiple APIs, and I don't like how these "exclusion zones" tend to look like,
         // with item movement/animation being particularly distracting)
@@ -120,16 +115,13 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
             return;
         }
 
-        int leftPos = this.screenLeft + this.screenWidth;
-        int topPos = this.screenTop + 5;
-
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.PANEL_RIGHT_BACKGROUND, leftPos, topPos, this.width, this.height, 0xFF228866);
-        graphics.fakeItem(new ItemStack(Hayo.Items.CONFIGURATION_UPGRADE), leftPos + 4, topPos + 4);
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.PANEL_RIGHT_BACKGROUND, this.x, this.y, this.width, this.height, 0xFF228866);
+        graphics.fakeItem(new ItemStack(Hayo.Items.CONFIGURATION_UPGRADE), this.x + 4, this.y + 4);
 
         if (this.width == EXPANDED_WIDTH && this.height == EXPANDED_HEIGHT) {
-            graphics.text(this.screen.getFont(), Component.translatable("hayo.machine.configuration"), leftPos + 23, topPos + 9, 0xFF0b2d22, false);
+            graphics.text(this.screen.getFont(), Component.translatable("hayo.machine.configuration"), this.x + 23, this.y + 9, 0xFF0b2d22, false);
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.PANEL_INSET, leftPos + 9, topPos + 26, 79, 60, 0xFF228866);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.PANEL_INSET, this.x + 9, this.y + 26, 79, 60, 0xFF228866);
 
             var blockAtlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
             // FIXME: change depending on the machine
@@ -138,12 +130,12 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
             var topSprite = blockAtlas.getSprite(Hayo.modId("block/machine"));
             var bottomSprite = blockAtlas.getSprite(Hayo.modId("block/refined_iron_block"));
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, topSprite, leftPos + 31, topPos + 29, 16, 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, leftPos + 12, topPos + 48, 16, 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, frontSprite, leftPos + 31, topPos + 48, 16, 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, leftPos + 50, topPos + 48, 16, 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, leftPos + 69, topPos + 48, 16, 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, bottomSprite, leftPos + 31, topPos + 67, 16, 16);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, topSprite, this.x + 31, this.y + 29, 16, 16);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, this.x + 12, this.y + 48, 16, 16);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, frontSprite, this.x + 31, this.y + 48, 16, 16);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, this.x + 50, this.y + 48, 16, 16);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, this.x + 69, this.y + 48, 16, 16);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, bottomSprite, this.x + 31, this.y + 67, 16, 16);
 
             for (var side : Side.values()) {
                 var pos = this.getSidePos(side);
@@ -221,7 +213,7 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
 
     @Override
     public ScreenRectangle getRectangle() {
-        return this.visible ? new ScreenRectangle(this.screenLeft + this.screenWidth, this.screenTop + 5, this.width, this.height) : ScreenRectangle.empty();
+        return this.visible ? new ScreenRectangle(this.x, this.y, this.width, this.height) : ScreenRectangle.empty();
     }
 
     @Override
@@ -230,38 +222,33 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
     }
 
     public ScreenPosition getSidePos(Side side) {
-        int leftPos = this.screenLeft + this.screenWidth;
-        int topPos = this.screenTop + 5;
-
         return switch (side) {
-            case TOP -> new ScreenPosition(leftPos + 31, topPos + 29);
-            case LEFT -> new ScreenPosition(leftPos + 12, topPos + 48);
-            case FRONT -> new ScreenPosition(leftPos + 31, topPos + 48);
-            case RIGHT -> new ScreenPosition(leftPos + 50, topPos + 48);
-            case BACK -> new ScreenPosition(leftPos + 69, topPos + 48);
-            case BOTTOM -> new ScreenPosition(leftPos + 31, topPos + 67);
+            case TOP -> new ScreenPosition(this.x + 31, this.y + 29);
+            case LEFT -> new ScreenPosition(this.x + 12, this.y + 48);
+            case FRONT -> new ScreenPosition(this.x + 31, this.y + 48);
+            case RIGHT -> new ScreenPosition(this.x + 50, this.y + 48);
+            case BACK -> new ScreenPosition(this.x + 69, this.y + 48);
+            case BOTTOM -> new ScreenPosition(this.x + 31, this.y + 67);
         };
     }
 
     public Side getTargetedSide(int mouseX, int mouseY) {
-        int leftPos = this.screenLeft + this.screenWidth;
-        int topPos = this.screenTop + 5;
-        if (topPos + 29 <= mouseY && mouseY <= topPos + 45) {
-            if (leftPos + 31 <= mouseX && mouseX < leftPos + 47) {
+        if (this.y + 29 <= mouseY && mouseY <= this.y + 45) {
+            if (this.x + 31 <= mouseX && mouseX < this.x + 47) {
                 return Side.TOP;
             }
-        } else if (topPos + 48 <= mouseY && mouseY < topPos + 64) {
-            if (leftPos + 12 <= mouseX && mouseX < leftPos + 28) {
+        } else if (this.y + 48 <= mouseY && mouseY < this.y + 64) {
+            if (this.x + 12 <= mouseX && mouseX < this.x + 28) {
                 return Side.LEFT;
-            } else if (leftPos + 31 <= mouseX && mouseX < leftPos + 47) {
+            } else if (this.x + 31 <= mouseX && mouseX < this.x + 47) {
                 return Side.FRONT;
-            } else if (leftPos + 50 <= mouseX && mouseX < leftPos + 66) {
-                return Side.FRONT;
-            } else if (leftPos + 69 <= mouseX && mouseX < leftPos + 85) {
+            } else if (this.x + 50 <= mouseX && mouseX < this.x + 66) {
+                return Side.RIGHT;
+            } else if (this.x + 69 <= mouseX && mouseX < this.x + 85) {
                 return Side.BACK;
             }
-        } else if (topPos + 64 <= mouseY && mouseY <= topPos + 80) {
-            if (leftPos + 31 <= mouseX && mouseX < leftPos + 47) {
+        } else if (this.y + 64 <= mouseY && mouseY <= this.y + 80) {
+            if (this.x + 31 <= mouseX && mouseX < this.x + 47) {
                 return Side.BOTTOM;
             }
         }
@@ -270,6 +257,7 @@ public abstract class SlotAccessComponent<T extends AbstractContainerMenu> imple
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        System.out.println("mouse clicked: " + event);
         if (!this.visible) {
             return false;
         }

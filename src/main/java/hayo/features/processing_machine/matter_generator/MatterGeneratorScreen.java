@@ -5,7 +5,7 @@ import hayo.Hayo;
 import hayo.common.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
-import hayo.features.processing_machine.MachineTexts;
+import hayo.features.processing_machine.UpgradeTooltips;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -214,7 +214,7 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
         var tooltip = super.getTooltipFromContainerItem(stack);
 
         if (stack.is(Hayo.ItemTags.UPGRADES)) {
-            MachineTexts.addUpgradeTooltip(
+            UpgradeTooltips.handleUpgradeTooltip(
                     stack,
                     tooltip,
                     this.menu, Hayo.ItemTags.MATTER_GENERATOR_UPGRADES,

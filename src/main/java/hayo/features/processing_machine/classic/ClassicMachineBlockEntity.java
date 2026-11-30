@@ -84,9 +84,9 @@ public abstract class ClassicMachineBlockEntity<R extends Recipe<SingleRecipeInp
     }
 
     @Override
-    public int[] getSlotsForFace(Direction side) {
+    public int[] getSlotsForFace(Direction direction) {
         if (this.configurationCache != null) {
-            var access = this.configurationCache[side.get3DDataValue()];
+            var access = this.configurationCache[direction.get3DDataValue()];
             return switch (access) {
                 case NONE -> new int[0];
                 case INPUT -> new int[]{INPUT};
@@ -96,7 +96,7 @@ public abstract class ClassicMachineBlockEntity<R extends Recipe<SingleRecipeInp
                 case ALL -> new int[]{INPUT, BATTERY, OUTPUT};
             };
         }
-        return switch (side) {
+        return switch (direction) {
             case UP -> new int[]{INPUT};
             case DOWN -> new int[]{OUTPUT, BATTERY};
             default -> new int[]{BATTERY};
@@ -132,7 +132,7 @@ public abstract class ClassicMachineBlockEntity<R extends Recipe<SingleRecipeInp
                 case OUTPUT, INPUT_OUTPUT -> slot == OUTPUT;
                 case OTHER ->
                         slot == BATTERY && (!EnergyComponents.chargesBlocks(stack) || EnergyComponents.getEnergy(stack) == 0);
-                case ALL -> slot != OUTPUT;
+                case ALL -> true;
             };
         }
         if (slot == BATTERY) {
