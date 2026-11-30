@@ -21,6 +21,7 @@ import hayo.features.geothermal_generator.GeothermalGeneratorMenu;
 import hayo.features.geothermal_generator.GeothermalGeneratorScreen;
 import hayo.features.nether_station.NetherStationPiece;
 import hayo.features.nether_station.NetherStationStructure;
+import hayo.features.processing_machine.ConfigurationUpgradeItem;
 import hayo.features.processing_machine.SlotAccessState;
 import hayo.features.processing_machine.classic.*;
 import hayo.features.processing_machine.matter_generator.*;
@@ -556,12 +557,7 @@ public class Hayo {
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16));
 
         public static final Item CONFIGURATION_UPGRADE = registerItem("configuration_upgrade",
-                props -> new UpgradeItem(
-                        props,
-                        Component.translatable("hayo.upgrades.when_in_a_valid_machine").withStyle(ChatFormatting.GRAY),
-                        Component.translatable("hayo.upgrades.configuration1").withStyle(ChatFormatting.DARK_AQUA),
-                        Component.translatable("hayo.upgrades.configuration2").withStyle(ChatFormatting.DARK_AQUA)
-                ),
+                ConfigurationUpgradeItem::new,
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16));
 
         public static final Item BLASTING_UPGRADE = registerItem("blasting_upgrade",

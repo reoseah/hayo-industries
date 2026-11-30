@@ -1,0 +1,51 @@
+package hayo.features.processing_machine;
+
+import hayo.Hayo;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.context.UseOnContext;
+
+import java.util.function.Consumer;
+
+public class ConfigurationUpgradeItem extends Item {
+    public ConfigurationUpgradeItem(Properties properties) {
+        super(properties);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, builder, tooltipFlag);
+
+        builder.accept(Component.empty());
+        builder.accept(Component.translatable("hayo.upgrades.when_in_a_valid_machine").withStyle(ChatFormatting.GRAY));
+        builder.accept(Component.translatable("hayo.upgrades.configuration1").withStyle(ChatFormatting.DARK_AQUA));
+        builder.accept(Component.translatable("hayo.upgrades.configuration2").withStyle(ChatFormatting.DARK_AQUA));
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        var level = context.getLevel();
+        var pos = context.getClickedPos();
+
+        if (level.getBlockEntity(pos) instanceof UpgradableMachineBlockEntity<?, ?> machine) {
+            var upgradeSlots = machine.getUpgradeSlots();
+            for (int slot = upgradeSlots.start(); slot < upgradeSlots.end(); slot++) {
+                var upgradeStack = machine.getItem(slot);
+                var configuration = upgradeStack.get(Hayo.Components.SLOT_ACCESS);
+                if (configuration != null) {
+                    context.getItemInHand().set(Hayo.Components.SLOT_ACCESS, configuration);
+
+                    return InteractionResult.SUCCESS;
+                }
+            }
+        }
+
+        return super.useOn(context);
+    }
+}
