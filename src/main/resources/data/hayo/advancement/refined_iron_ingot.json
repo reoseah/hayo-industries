@@ -1,0 +1,33 @@
+{
+  "parent": "hayo:root",
+  "hayo:position": {
+    "x": 2,
+    "y": -0.5
+  },
+  "display": {
+    "icon": "hayo:refined_iron_ingot",
+    "description": {
+      "translate": "advancements.hayo.refined_iron_ingot.description"
+    },
+    "title": {
+      "translate": "advancements.hayo.refined_iron_ingot.title"
+    }
+  },
+  "criteria": {
+    "refined_iron_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hayo:refined_iron_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "refined_iron_ingot"
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "hayo:sticky_resin",
+  "hayo:position": {
+    "x": 1,
+    "y": 0.5
+  },
+  "display": {
+    "icon": "hayo:rubber",
+    "title": {
+      "translate": "advancements.hayo.rubber.title"
+    },
+    "description": [
+      {
+        "translate": "advancements.hayo.rubber.description"
+      }
+    ]
+  },
+  "criteria": {
+    "rubber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hayo:rubber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "rubber"
+    ]
+  ]
+}

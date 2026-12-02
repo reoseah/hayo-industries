@@ -1,0 +1,35 @@
+{
+  "parent": "hayo:rubber",
+  "hayo:position": {
+    "x": 2,
+    "y": 0.5
+  },
+  "display": {
+    "icon": "hayo:power_cable",
+    "title": {
+      "translate": "advancements.hayo.power_cable.title"
+    },
+    "description": [
+      {
+        "translate": "advancements.hayo.power_cable.description"
+      }
+    ]
+  },
+  "criteria": {
+    "power_cable": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hayo:power_cable"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "power_cable"
+    ]
+  ]
+}

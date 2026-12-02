@@ -1,0 +1,40 @@
+{
+  "parent": "hayo:root",
+  "hayo:position": {
+    "x": 0,
+    "y": 0.5
+  },
+  "display": {
+    "icon": "hayo:sticky_resin",
+    "title": {
+      "translate": "advancements.hayo.sticky_resin.title"
+    },
+    "description": [
+      {
+        "translate": "advancements.hayo.sticky_resin.description"
+      },
+      " ",
+      {
+        "translate": "advancements.hayo.sticky_resin.description2",
+        "color": "dark_gray"
+      }
+    ]
+  },
+  "criteria": {
+    "sticky_resin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hayo:sticky_resin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "sticky_resin"
+    ]
+  ]
+}

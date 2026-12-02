@@ -4,9 +4,13 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ItemStackMixin",
-    "LivingEntityMixin"
+    "LivingEntityMixin",
+    "client.AdvancementTreeMixin"
   ],
   "client": [
+    "client.AdvancementsScreenMixin",
+    "client.AdvancementTabMixin",
+    "client.AdvancementWidgetMixin",
     "client.MouseHandlerMixin"
   ],
   "injectors": {

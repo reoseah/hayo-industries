@@ -1,0 +1,135 @@
+package hayo.mixin.client;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import hayo.features.advancements.HayoAdvancementWidget;
+import net.minecraft.advancements.AdvancementNode;
+import net.minecraft.advancements.AdvancementProgress;
+import net.minecraft.advancements.DisplayInfo;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.advancements.AdvancementWidget;
+import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.List;
+
+@Mixin(AdvancementWidget.class)
+public class AdvancementWidgetMixin implements HayoAdvancementWidget {
+    @Shadow
+    private @Final AdvancementNode advancementNode;
+    @Shadow
+    private @Final int x;
+    @Shadow
+    private @Final int y;
+
+    @Unique
+    private boolean isHayoRoot;
+
+    @Unique
+    private List<AdvancementWidget> additionalParents;
+
+    @Override
+    public void hayo$setHayoRoot() {
+        this.isHayoRoot = true;
+    }
+
+    @Override
+    public boolean hayo$isHayoRoot() {
+        return this.isHayoRoot;
+    }
+
+    @Override
+    public void hayo$setAdditionalParents(List<AdvancementWidget> additionalParents) {
+        this.additionalParents = additionalParents;
+    }
+
+    @WrapOperation(
+            method = "extractRenderState",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/advancements/DisplayInfo;hidden()Z")
+    )
+    public boolean makeRootHiddenForRendering(DisplayInfo instance, Operation<Boolean> original) {
+        if (this.isHayoRoot) {
+            return true;
+        }
+        return original.call(instance);
+    }
+
+    @WrapOperation(
+            method = "extractRenderState",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/advancements/AdvancementProgress;isDone()Z")
+    )
+    public boolean makeRootNeverDoneForRendering(AdvancementProgress instance, Operation<Boolean> original) {
+        if (this.isHayoRoot) {
+            return false;
+        }
+        return original.call(instance);
+    }
+
+    @ModifyExpressionValue(
+            method = "extractConnectivity",
+            at = @At(
+                    value = "FIELD",
+                    target = "Lnet/minecraft/client/gui/screens/advancements/AdvancementWidget;parent:Lnet/minecraft/client/gui/screens/advancements/AdvancementWidget;",
+                    opcode = Opcodes.GETFIELD
+            )
+    )
+    private AdvancementWidget removeLinesToRoot(AdvancementWidget parent) {
+        if (parent instanceof HayoAdvancementWidget widget && widget.hayo$isHayoRoot()) {
+            return null;
+        }
+
+        return parent;
+    }
+
+    @Inject(method = "extractConnectivity", at = @At("HEAD"))
+    public void renderLinesToExtraParents(GuiGraphicsExtractor graphics, int xo, int yo, boolean background, CallbackInfo ci) {
+        if (this.additionalParents != null) {
+            for (var parent : this.additionalParents) {
+                int depX = xo + parent.getX() + 13;
+                int splitX = xo + parent.getX() + 26 + 4;
+                int depY = yo + parent.getY() + 13;
+                int myX = xo + this.x + 13;
+                int myY = yo + this.y + 13;
+                int color = background ? -16777216 : -1;
+                if (background) {
+                    graphics.horizontalLine(splitX, depX, depY - 1, color);
+                    graphics.horizontalLine(splitX + 1, depX, depY, color);
+                    graphics.horizontalLine(splitX, depX, depY + 1, color);
+                    graphics.horizontalLine(myX, splitX - 1, myY - 1, color);
+                    graphics.horizontalLine(myX, splitX - 1, myY, color);
+                    graphics.horizontalLine(myX, splitX - 1, myY + 1, color);
+                    graphics.verticalLine(splitX - 1, myY, depY, color);
+                    graphics.verticalLine(splitX + 1, myY, depY, color);
+                } else {
+                    graphics.horizontalLine(splitX, depX, depY, color);
+                    graphics.horizontalLine(myX, splitX, myY, color);
+                    graphics.verticalLine(splitX, myY, depY, color);
+                }
+            }
+        }
+    }
+
+    @Inject(method = "extractHover", at = @At("HEAD"), cancellable = true)
+    public void preventRootHoverRendering(
+            GuiGraphicsExtractor graphics, int xo, int yo, float fade, int screenxo, int screenyo, int screenWidth, CallbackInfo ci
+    ) {
+        if (this.isHayoRoot) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "isMouseOver", at = @At("HEAD"), cancellable = true)
+    public void preventRootHoverEffects(int xo, int yo, int mouseX, int mouseY, CallbackInfoReturnable<Boolean> cir) {
+        if (this.isHayoRoot) {
+            cir.setReturnValue(false);
+        }
+    }
+}

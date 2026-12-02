@@ -191,5 +191,18 @@
   "hayo.machine.slot_access.output": "Output",
   "hayo.machine.slot_access.input_output": "Input and Output",
   "hayo.machine.slot_access.other": "Fuel/Battery",
-  "hayo.machine.slot_access.all": "All slots"
+  "hayo.machine.slot_access.all": "All slots",
+  "advancements.hayo.root.title": "HAYO!",
+  "advancements.hayo.root.description": "HAYO Onboarding Self-Help Guide",
+  "advancements.hayo.sticky_resin.title": "Recurrent Sticky Situation Factor",
+  "advancements.hayo.sticky_resin.description": "Find a rubber tree in swamp or a forest-y biome and collect its sap.",
+  "advancements.hayo.sticky_resin.description2": "You probably want to collect some saplings while at it (a lot of saplings).",
+  "advancements.hayo.rubber.title": "Do It All The Time",
+  "advancements.hayo.rubber.description": "Smelt sticky resin into rubber.",
+  "advancements.hayo.power_cable.title": "Royal Leash",
+  "advancements.hayo.power_cable.description": "Craft power cable. Available in Copper only.",
+  "advancements.hayo.refined_iron_ingot.title": "...Expecting Different Results",
+  "advancements.hayo.refined_iron_ingot.description": "Smelt a better iron ingot",
+  "advancements.hayo.circuit.title": "Heart of The Machine",
+  "advancements.hayo.circuit.description": "Craft a circuit."
 }

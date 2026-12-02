@@ -1,0 +1,37 @@
+{
+  "parent": "hayo:power_cable",
+  "hayo:additional_parents": [
+    "hayo:refined_iron_ingot"
+  ],
+  "hayo:position": {
+    "x": 3,
+    "y": 0
+  },
+  "display": {
+    "icon": "hayo:circuit",
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.hayo.circuit.title"
+    },
+    "description": {
+      "translate": "advancements.hayo.circuit.description"
+    }
+  },
+  "criteria": {
+    "circuit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hayo:circuit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "circuit"
+    ]
+  ]
+}

@@ -7,6 +7,7 @@ import hayo.common.item.UpgradeItem;
 import hayo.energy.item.*;
 import hayo.features.ChemfuelFluid;
 import hayo.features.WrenchItem;
+import hayo.features.advancements.AdvancementAttachments;
 import hayo.features.cable.CableBlock;
 import hayo.features.energy_storage.*;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
@@ -42,6 +43,7 @@ import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.fabricmc.fabric.api.resource.v1.DataResourceLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.HolderGetter;
@@ -109,6 +111,7 @@ import static net.minecraft.world.level.block.Blocks.leavesProperties;
 import static net.minecraft.world.level.block.Blocks.logProperties;
 
 // TODO: 26.3 port: make rubber logs/planks/etc a furnace fuel again
+// TODO: fix full quantum armor preventing /kill command from working
 public class Hayo {
     public static final String MOD_ID = "hayo";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -162,6 +165,8 @@ public class Hayo {
                             .addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, feature);
                 }
         );
+
+        DataResourceLoader.get().registerReloadListener(modId("advancement_attachment"), new AdvancementAttachments());
     }
 
     public static Identifier modId(String path) {
