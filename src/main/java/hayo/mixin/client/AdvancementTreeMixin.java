@@ -1,7 +1,8 @@
 package hayo.mixin.client;
 
-import hayo.features.advancements.HayoAdvancements;
+import hayo.features.advancements.AdvancementAttachments;
 import hayo.features.advancements.HayoAdvancementTree;
+import hayo.features.advancements.HayoAdvancements;
 import net.minecraft.advancements.AdvancementNode;
 import net.minecraft.advancements.AdvancementTree;
 import net.minecraft.resources.Identifier;
@@ -22,7 +23,7 @@ public class AdvancementTreeMixin implements HayoAdvancementTree {
 
     @Override
     public void hayo$processHayoTab() {
-        if (!this.hayoTabProcessed) {
+        if (!this.hayoTabProcessed && AdvancementAttachments.entries() != null) {
             HayoAdvancements.process((AdvancementTree) (Object) this, this.nodes);
 
             this.hayoTabProcessed = true;

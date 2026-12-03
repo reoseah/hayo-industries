@@ -136,7 +136,6 @@ public class HayoSprites {
         }
     }
 
-
     public static final Identifier PANEL_RIGHT_BACKGROUND = Hayo.modId("panel_right_background");
     public static final Identifier PANEL_INSET = Hayo.modId("panel_inset");
     public static final Identifier SLOT_ACCESS_INPUT = Hayo.modId("slot_access/input");
@@ -144,4 +143,9 @@ public class HayoSprites {
     public static final Identifier SLOT_ACCESS_OTHER = Hayo.modId("slot_access/other");
     public static final Identifier SLOT_ACCESS_INPUT_OUTPUT = Hayo.modId("slot_access/input_output");
     public static final Identifier SLOT_ACCESS_ALL = Hayo.modId("slot_access/all");
+
+    public static final Identifier RECIPE_TOOLTIP_BORDER = Hayo.modId("recipe_tooltip/border");
+    public static final Identifier RECIPE_TOOLTIP_SLOT = Hayo.modId("recipe_tooltip/slot");
+    public static final Identifier RECIPE_TOOLTIP_LARGE_SLOT = Hayo.modId("recipe_tooltip/slot");
+    public static final Identifier RECIPE_TOOLTIP_DEFAULT_ARROW = Hayo.modId("recipe_tooltip/default_arrow");
 }

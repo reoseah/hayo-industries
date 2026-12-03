@@ -2,6 +2,7 @@ package hayo.mixin.client;
 
 import hayo.features.advancements.AdvancementAttachments;
 import hayo.features.advancements.HayoAdvancementWidget;
+import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.advancements.AdvancementTab;
@@ -35,19 +36,35 @@ public class AdvancementTabMixin {
         var attachment = AdvancementAttachments.entries().get(id);
         if (attachment != null) {
             var additionalParentIds = attachment.additionalParents();
-            var additionalParents = new ArrayList<AdvancementWidget>();
+            if (!additionalParentIds.isEmpty()) {
+                var tree = this.minecraft.player.connection.getAdvancements().tree();
 
-            var tree = minecraft.player.connection.getAdvancements().tree();
-
-            for (var additionalParentId : additionalParentIds) {
-                var additionalParentNode = tree.get(additionalParentId);
-                if (additionalParentNode == null) {
-                    continue; // TODO: validate and log invalid ids earlier
+                var additionalParents = new ArrayList<AdvancementWidget>();
+                for (var additionalParentId : additionalParentIds) {
+                    var additionalParentNode = tree.get(additionalParentId);
+                    if (additionalParentNode == null) {
+                        continue; // TODO: validate and log invalid ids earlier
+                    }
+                    additionalParents.add(this.widgets.get(additionalParentNode.holder()));
                 }
-                additionalParents.add(this.widgets.get(additionalParentNode.holder()));
+
+                ((HayoAdvancementWidget) widget).hayo$setAdditionalParents(additionalParents);
             }
 
-            ((HayoAdvancementWidget) widget).hayo$setAdditionalParents(additionalParents);
+            var tooltipComponent = attachment.tooltipComponent().orElse(null);
+            if (tooltipComponent != null) {
+                var clientTooltipComponent = ClientTooltipComponentCallback.EVENT.invoker().getClientComponent(tooltipComponent);
+
+                ((HayoAdvancementWidget) widget).hayo$setTooltipComponent(clientTooltipComponent);
+            }
         }
+
+        // FIXME test:
+//        if (id.getNamespace().equals("hayo") && id.getPath().equals("circuit")) {
+//            ((HayoAdvancementWidget) widget).hayo$setTooltipComponent(new ClientBundleTooltip(new BundleContents(List.of(
+//                    new ItemStackTemplate(Items.IRON_INGOT),
+//                    new ItemStackTemplate(Items.DIAMOND)
+//            ))));
+//        }
     }
 }

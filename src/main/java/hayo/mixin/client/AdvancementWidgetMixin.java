@@ -3,19 +3,19 @@ package hayo.mixin.client;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import hayo.features.advancements.HayoAdvancementWidget;
-import net.minecraft.advancements.AdvancementNode;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.advancements.DisplayInfo;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.advancements.AdvancementWidget;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import org.objectweb.asm.Opcodes;
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -24,17 +24,21 @@ import java.util.List;
 @Mixin(AdvancementWidget.class)
 public class AdvancementWidgetMixin implements HayoAdvancementWidget {
     @Shadow
-    private @Final AdvancementNode advancementNode;
-    @Shadow
     private @Final int x;
     @Shadow
     private @Final int y;
+    @Mutable
+    @Shadow
+    private @Final int width;
+    @Shadow
+    private @Final Minecraft minecraft;
 
     @Unique
     private boolean isHayoRoot;
-
     @Unique
     private List<AdvancementWidget> additionalParents;
+    @Unique
+    private ClientTooltipComponent tooltipComponent;
 
     @Override
     public void hayo$setHayoRoot() {
@@ -49,6 +53,14 @@ public class AdvancementWidgetMixin implements HayoAdvancementWidget {
     @Override
     public void hayo$setAdditionalParents(List<AdvancementWidget> additionalParents) {
         this.additionalParents = additionalParents;
+    }
+
+    @Override
+    public void hayo$setTooltipComponent(ClientTooltipComponent component) {
+        this.tooltipComponent = component;
+        if (this.width < 144) {
+            this.width = 144;
+        }
     }
 
     @WrapOperation(
@@ -130,6 +142,39 @@ public class AdvancementWidgetMixin implements HayoAdvancementWidget {
     public void preventRootHoverEffects(int xo, int yo, int mouseX, int mouseY, CallbackInfoReturnable<Boolean> cir) {
         if (this.isHayoRoot) {
             cir.setReturnValue(false);
+        }
+    }
+
+    @ModifyVariable(
+            method = "extractHover(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIFIII)V",
+            at = @At("STORE"),
+            name = "descriptionTextHeight"
+    )
+    private int modifyDescriptionTextHeight(int descriptionTextHeight) {
+        int tooltipHeight = this.tooltipComponent != null ? this.tooltipComponent.getHeight(this.minecraft.font) : 0;
+        return descriptionTextHeight + tooltipHeight;
+    }
+
+    @Inject(
+            method = "extractHover(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIFIII)V",
+            at = @At("TAIL")
+    )
+    public void renderTooltipComponent(GuiGraphicsExtractor graphics, int xo, int yo, float fade, int screenxo, int screenyo, int screenWidth, CallbackInfo ci,
+            @Local(name = "descriptionTextHeight") int descriptionTextHeight,
+            @Local(name = "descriptionLeft") int descriptionLeft,
+            @Local(name = "titleBarBottom") int titleBarBottom,
+            @Local(name = "titleTop") int titleTop,
+            @Local(name = "topSide") boolean topSide
+    ) {
+        if (this.tooltipComponent != null) {
+            var font = this.minecraft.font;
+            int width = this.tooltipComponent.getWidth(font);
+            int height = this.tooltipComponent.getHeight(font);
+
+            int x = descriptionLeft;
+            int y = (topSide ? (titleTop + 1 - height) : (titleBarBottom + descriptionTextHeight));
+            this.tooltipComponent.extractImage(font, x, y, width, height, graphics);
+            this.tooltipComponent.extractText(graphics, font, x, y);
         }
     }
 }

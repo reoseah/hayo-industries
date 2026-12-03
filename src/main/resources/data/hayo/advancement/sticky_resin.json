@@ -9,16 +9,9 @@
     "title": {
       "translate": "advancements.hayo.sticky_resin.title"
     },
-    "description": [
-      {
-        "translate": "advancements.hayo.sticky_resin.description"
-      },
-      " ",
-      {
-        "translate": "advancements.hayo.sticky_resin.description2",
-        "color": "dark_gray"
-      }
-    ]
+    "description": {
+      "translate": "advancements.hayo.sticky_resin.description"
+    }
   },
   "criteria": {
     "sticky_resin": {

@@ -8,6 +8,8 @@ import hayo.energy.item.*;
 import hayo.features.ChemfuelFluid;
 import hayo.features.WrenchItem;
 import hayo.features.advancements.AdvancementAttachments;
+import hayo.features.advancements.CraftingRecipeComponent;
+import hayo.features.advancements.HayoTooltipComponent;
 import hayo.features.cable.CableBlock;
 import hayo.features.energy_storage.*;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
@@ -167,6 +169,8 @@ public class Hayo {
         );
 
         DataResourceLoader.get().registerReloadListener(modId("advancement_attachment"), new AdvancementAttachments());
+
+        HayoTooltipComponent.REGISTRY.put(modId("crafting"), CraftingRecipeComponent.CODEC);
     }
 
     public static Identifier modId(String path) {

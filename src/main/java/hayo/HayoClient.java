@@ -2,17 +2,24 @@ package hayo;
 
 import hayo.features.BatteryPackRenderer;
 import hayo.features.EnergyArmorRenderer;
+import hayo.features.advancements.CraftingRecipeClientComponent;
+import hayo.features.advancements.CraftingRecipeComponent;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.material.FlowingFluid;
 
 public class HayoClient {
@@ -50,5 +57,16 @@ public class HayoClient {
         ArmorRenderer.register(ctx -> new EnergyArmorRenderer(ctx, NANO_LEGGINGS_TEXTURE, ENERGY_ARMOR_OVERLAY_LEGGINGS_TEXTURE), Hayo.Items.NANO_LEGGINGS);
         ArmorRenderer.register(ctx -> new EnergyArmorRenderer(ctx, QUANTUM_TEXTURE, ENERGY_ARMOR_OVERLAY_TEXTURE), Hayo.Items.QUANTUM_HELMET, Hayo.Items.QUANTUM_CHESTPLATE, Hayo.Items.QUANTUM_BOOTS);
         ArmorRenderer.register(ctx -> new EnergyArmorRenderer(ctx, QUANTUM_LEGGINGS_TEXTURE, ENERGY_ARMOR_OVERLAY_LEGGINGS_TEXTURE), Hayo.Items.QUANTUM_LEGGINGS);
+
+        ClientTooltipComponentCallback.EVENT.register(component -> {
+            if (component instanceof CraftingRecipeComponent crafting) {
+                var synchronizedRecipes = Minecraft.getInstance().level.recipeAccess().getSynchronizedRecipes();
+                var holder = synchronizedRecipes.get(RecipeType.CRAFTING, ResourceKey.create(Registries.RECIPE, crafting.id()));
+                if (holder != null) { // TODO: some fallback
+                    return CraftingRecipeClientComponent.of(holder);
+                }
+            }
+            return null;
+        });
     }
 }

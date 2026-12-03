@@ -7,6 +7,10 @@
     "x": 3,
     "y": 0
   },
+  "hayo:tooltip_component": {
+    "type": "hayo:crafting",
+    "recipe_id": "hayo:crafting/circuit"
+  },
   "display": {
     "icon": "hayo:circuit",
     "frame": "goal",

@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AdvancementAttachments extends SimpleJsonResourceReloadListener<AdvancementAttachment> {
-    private static Map<Identifier, AdvancementAttachment> entries = Map.of();
+    private static Map<Identifier, AdvancementAttachment> entries;
 
     public AdvancementAttachments() {
         super(AdvancementAttachment.CODEC.codec(), FileToIdConverter.json("advancement"));
