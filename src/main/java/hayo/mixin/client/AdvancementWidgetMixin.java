@@ -11,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.advancements.AdvancementWidget;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,6 +34,8 @@ public class AdvancementWidgetMixin implements HayoAdvancementWidget {
     @Shadow
     private @Final Minecraft minecraft;
 
+    @Shadow
+    private @Nullable AdvancementWidget parent;
     @Unique
     private boolean isHayoRoot;
     @Unique
@@ -96,8 +99,13 @@ public class AdvancementWidgetMixin implements HayoAdvancementWidget {
                     opcode = Opcodes.GETFIELD
             )
     )
-    private AdvancementWidget removeLinesToRoot(AdvancementWidget parent) {
+    private AdvancementWidget removeLines(AdvancementWidget parent) {
         if (parent instanceof HayoAdvancementWidget widget && widget.hayo$isHayoRoot()) {
+            // prevent lines to the root, which we hide
+            return null;
+        }
+        if (parent != null && parent.getX() == this.x) {
+            // prevent default rendering for widgets in the same column, which we add
             return null;
         }
 
@@ -106,6 +114,21 @@ public class AdvancementWidgetMixin implements HayoAdvancementWidget {
 
     @Inject(method = "extractConnectivity", at = @At("HEAD"))
     public void renderLinesToExtraParents(GuiGraphicsExtractor graphics, int xo, int yo, boolean background, CallbackInfo ci) {
+        if (this.parent != null && this.parent.getX() == this.x && this.parent instanceof HayoAdvancementWidget widget && !widget.hayo$isHayoRoot()) {
+            int depX = xo + this.parent.getX() + 15;
+            int depY = yo + this.parent.getY() + 15;
+//            int myX = xo + this.x + 15;
+            int myY = yo + this.y + 15;
+
+            int color = background ? -16777216 : -1;
+
+            if (background) {
+                graphics.verticalLine(depX - 1, myY, depY, color);
+                graphics.verticalLine(depX + 1, myY, depY, color);
+            } else {
+                graphics.verticalLine(depX, myY, depY, color);
+            }
+        }
         if (this.additionalParents != null) {
             for (var parent : this.additionalParents) {
                 int depX = xo + parent.getX() + 13;

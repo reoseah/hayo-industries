@@ -9,7 +9,7 @@
     "y": 0
   },
   "hayo:tooltip_component": {
-    "type": "hayo:crafting",
+    "type": "hayo:recipe",
     "recipe_id": "hayo:crafting/circuit"
   },
   "display": {

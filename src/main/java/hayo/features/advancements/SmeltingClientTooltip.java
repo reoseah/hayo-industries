@@ -12,23 +12,23 @@ import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 
-public class SmeltingClientTooltipComponent implements ClientTooltipComponent {
+public class SmeltingClientTooltip implements ClientTooltipComponent {
     public static final int MIN_WIDTH = 84;
 
     private final FurnaceRecipeDisplay display;
 
-    public SmeltingClientTooltipComponent(FurnaceRecipeDisplay display) {
+    public SmeltingClientTooltip(FurnaceRecipeDisplay display) {
         this.display = display;
     }
 
-    public static SmeltingClientTooltipComponent of(RecipeHolder<SmeltingRecipe> holder) {
+    public static SmeltingClientTooltip of(RecipeHolder<SmeltingRecipe> holder) {
         if (holder != null) {
             var recipe = holder.value();
             var displays = recipe.display();
             if (!displays.isEmpty()) {
                 var first = displays.getFirst();
                 if (first instanceof FurnaceRecipeDisplay furnaceDisplay) {
-                    return new SmeltingClientTooltipComponent(furnaceDisplay);
+                    return new SmeltingClientTooltip(furnaceDisplay);
                 }
             }
         }

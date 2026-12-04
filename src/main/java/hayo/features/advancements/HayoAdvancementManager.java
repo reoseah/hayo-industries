@@ -99,7 +99,7 @@ public sealed interface HayoAdvancementManager permits HayoAdvancementManager.Re
                     additionalParents.add(additionalParentWidget);
                 }
 
-                widget.hayo$setAdditionalParents(additionalParents);
+                widget.hayo$setAdditionalParents(additionalParents); // TODO: also add lines id parent was given after a child? or ensure parent always exists first
             }
 
             var tooltipComponent = data.tooltipComponent().orElse(null);

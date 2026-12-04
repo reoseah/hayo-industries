@@ -6,7 +6,7 @@
     "y": -0.5
   },
   "hayo:tooltip_component": {
-    "type": "hayo:smelting",
+    "type": "hayo:recipe",
     "recipe_id": "hayo:smelting/refined_iron_ingot"
   },
   "display": {

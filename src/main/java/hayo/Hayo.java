@@ -7,10 +7,9 @@ import hayo.common.item.UpgradeItem;
 import hayo.energy.item.*;
 import hayo.features.ChemfuelFluid;
 import hayo.features.WrenchItem;
-import hayo.features.advancements.CraftingTooltipComponent;
 import hayo.features.advancements.HayoAdvancementManager;
 import hayo.features.advancements.HayoTooltipComponent;
-import hayo.features.advancements.SmeltingTooltipComponent;
+import hayo.features.advancements.RecipeTooltip;
 import hayo.features.cable.CableBlock;
 import hayo.features.energy_storage.*;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
@@ -177,8 +176,7 @@ public class Hayo {
         DataResourceLoader.get().registerReloadListener(modId("advancement_attachment"), HayoAdvancementManager.ResourceLoader.INSTANCE);
         ServerPlayConnectionEvents.JOIN.register((listener, sender, server) -> sender.sendPacket(HayoAdvancementManager.ResourceLoader.createPacket()));
 
-        HayoTooltipComponent.REGISTRY.put(modId("crafting"), CraftingTooltipComponent.CODEC);
-        HayoTooltipComponent.REGISTRY.put(modId("smelting"), SmeltingTooltipComponent.CODEC);
+        HayoTooltipComponent.REGISTRY.put(modId("recipe"), RecipeTooltip.CODEC);
     }
 
     public static Identifier modId(String path) {

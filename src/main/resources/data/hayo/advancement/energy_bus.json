@@ -1,0 +1,40 @@
+{
+  "parent": "hayo:quadruple_power_cable",
+  "hayo:always_visible": true,
+  "hayo:position": {
+    "x": 2,
+    "y": 2.5
+  },
+  "hayo:tooltip_component": {
+    "type": "hayo:recipe",
+    "recipe_id": "hayo:crafting/energy_bus"
+  },
+  "display": {
+    "icon": "hayo:energy_bus",
+    "title": {
+      "translate": "advancements.hayo.energy_bus.title"
+    },
+    "description": [
+      {
+        "translate": "advancements.hayo.energy_bus.description"
+      }
+    ]
+  },
+  "criteria": {
+    "energy_bus": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hayo:energy_bus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "energy_bus"
+    ]
+  ]
+}

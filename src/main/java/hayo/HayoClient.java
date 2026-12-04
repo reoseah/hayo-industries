@@ -27,7 +27,11 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
 import net.minecraft.world.level.material.FlowingFluid;
 
 public class HayoClient {
@@ -47,12 +51,7 @@ public class HayoClient {
         BlockColorRegistry.register((_, level, pos, tintValues) -> tintValues.add(BiomeColors.getAverageFoliageColor(level, pos)), Hayo.Blocks.RUBBER_LEAVES);
 
         for (var chemfuelFluid : new FlowingFluid[]{Hayo.Fluids.CHEMFUEL, Hayo.Fluids.FLOWING_CHEMFUEL}) {
-            FluidRenderingRegistry.register(chemfuelFluid, new FluidModel.Unbaked(
-                    new Material(Hayo.modId("block/chemfuel_still"), false),
-                    new Material(Hayo.modId("block/chemfuel_flow"), false),
-                    null,
-                    null
-            ));
+            FluidRenderingRegistry.register(chemfuelFluid, new FluidModel.Unbaked(new Material(Hayo.modId("block/chemfuel_still"), false), new Material(Hayo.modId("block/chemfuel_flow"), false), null, null));
         }
 
         MenuScreens.register(Hayo.MenuTypes.GENERATOR, GeneratorScreen::new);
@@ -75,17 +74,26 @@ public class HayoClient {
         ArmorRenderer.register(ctx -> new EnergyArmorRenderer(ctx, QUANTUM_LEGGINGS_TEXTURE, ENERGY_ARMOR_OVERLAY_LEGGINGS_TEXTURE), Hayo.Items.QUANTUM_LEGGINGS);
 
         ClientTooltipComponentCallback.EVENT.register(component -> {
-            var synchronizedRecipes = Minecraft.getInstance().level.recipeAccess().getSynchronizedRecipes();
-            switch (component) {
-                case CraftingTooltipComponent(Identifier id) -> {
-                    var holder = synchronizedRecipes.get(RecipeType.CRAFTING, ResourceKey.create(Registries.RECIPE, id));
-                    return CraftingClientTooltipComponent.of(holder);
-                }
-                case SmeltingTooltipComponent(Identifier id) -> {
-                    var holder = synchronizedRecipes.get(RecipeType.SMELTING, ResourceKey.create(Registries.RECIPE, id));
-                    return SmeltingClientTooltipComponent.of(holder);
-                }
-                default -> {
+            if (component instanceof RecipeTooltip(Identifier id)) {
+                var synchronizedRecipes = Minecraft.getInstance().level.recipeAccess().getSynchronizedRecipes();
+                var holder = synchronizedRecipes.get(ResourceKey.create(Registries.RECIPE, id));
+
+                if (holder != null) {
+                    var recipe = ((RecipeHolder<SmeltingRecipe>) holder).value();
+                    var displays = recipe.display();
+
+                    if (!displays.isEmpty()) {
+                        var first = displays.getFirst();
+
+                        return switch (first) {
+                            case FurnaceRecipeDisplay display -> new SmeltingClientTooltip(display);
+                            case ShapedCraftingRecipeDisplay display ->
+                                    new ShapedCraftingClientTooltip(display);
+                            case ShapelessCraftingRecipeDisplay display ->
+                                    new ShapelessCraftingClientTooltip(display);
+                            default -> null;
+                        };
+                    }
                 }
             }
             return null;
