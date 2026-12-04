@@ -4,11 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ItemStackMixin",
-    "LivingEntityMixin",
-    "client.AdvancementTreeMixin"
+    "LivingEntityMixin"
   ],
   "client": [
-    "client.AdvancementsScreenMixin",
     "client.AdvancementTabMixin",
     "client.AdvancementWidgetMixin",
     "client.MouseHandlerMixin"

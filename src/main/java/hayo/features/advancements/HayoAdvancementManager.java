@@ -1,0 +1,138 @@
+package hayo.features.advancements;
+
+import hayo.Hayo;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementNode;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.advancements.AdvancementWidget;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.FileToIdConverter;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+public sealed interface HayoAdvancementManager permits HayoAdvancementManager.ResourceLoader, HayoAdvancementManager.SynchronizedData {
+    Map<Identifier, HayoAdvancementData> entries();
+
+    static HayoAdvancementManager instance() {
+        return Impl.instance;
+    }
+
+    static void receivePacket(SynchronizePayload payload, ClientPlayNetworking.Context context) {
+        Impl.instance = new SynchronizedData(payload.entries);
+    }
+
+    static void handleDisconnect(ClientPacketListener listener, Minecraft minecraft) {
+        Impl.instance = ResourceLoader.INSTANCE;
+    }
+
+    static void repositionNodes(Map<Identifier, AdvancementNode> nodes) {
+        var extraData = instance().entries();
+        var root = nodes.get(Hayo.modId("root"));
+
+        var queue = new ArrayDeque<>(List.of(root));
+        while (!queue.isEmpty()) {
+            var node = queue.removeLast();
+            var attachment = extraData.get(node.holder().id());
+
+            if (attachment != null) {
+                if (attachment.position().isPresent()) {
+                    node.setLocation(attachment.position().get().x(), attachment.position().get().y());
+                }
+            }
+
+            // vanilla advancements are a tree, so this will never visit same node again
+            // the method return is typed as Iterable, but the actual type is a HashSet
+            queue.addAll((Collection<? extends AdvancementNode>) node.children());
+        }
+    }
+
+    static void handleNewWidget(Identifier id, HayoAdvancementWidget widget, Map<AdvancementHolder, AdvancementWidget> widgets, Minecraft minecraft) {
+        var extraData = instance().entries().get(id);
+        if (extraData != null) {
+            var additionalParentIds = extraData.additionalParents();
+
+            if (!additionalParentIds.isEmpty()) {
+                var tree = minecraft.player.connection.getAdvancements().tree();
+
+                var additionalParents = new ArrayList<AdvancementWidget>();
+                for (var additionalParentId : additionalParentIds) {
+                    var additionalParentNode = tree.get(additionalParentId);
+                    if (additionalParentNode == null) {
+                        continue; // TODO: validate and log invalid ids earlier
+                    }
+                    var additionalParentWidget = widgets.get(additionalParentNode.holder());
+                    if (additionalParentWidget == null) {
+                        continue; // TODO: make additional parents also become visible if a descendant has been granted
+                    }
+                    additionalParents.add(additionalParentWidget);
+                }
+
+                widget.hayo$setAdditionalParents(additionalParents);
+            }
+
+            var tooltipComponent = extraData.tooltipComponent().orElse(null);
+            if (tooltipComponent != null) {
+                var clientTooltipComponent = ClientTooltipComponentCallback.EVENT.invoker().getClientComponent(tooltipComponent);
+
+                widget.hayo$setTooltipComponent(clientTooltipComponent);
+            }
+        }
+    }
+
+    class Impl { // interfaces can't have non-final fields, so this has to be in an extra class
+        private static HayoAdvancementManager instance = ResourceLoader.INSTANCE;
+    }
+
+    final class ResourceLoader extends SimpleJsonResourceReloadListener<HayoAdvancementData> implements HayoAdvancementManager {
+        public static final ResourceLoader INSTANCE = new ResourceLoader();
+
+        private Map<Identifier, HayoAdvancementData> entries;
+
+        public ResourceLoader() {
+            super(HayoAdvancementData.CODEC.codec(), FileToIdConverter.json("advancement"));
+        }
+
+        public static SynchronizePayload createPacket() {
+            return new SynchronizePayload(((ResourceLoader) Impl.instance).entries);
+        }
+
+        @Override
+        protected void apply(Map<Identifier, HayoAdvancementData> preparations, ResourceManager manager, ProfilerFiller profiler) {
+            this.entries = preparations.entrySet()
+                    .stream()
+                    .filter(entry -> !entry.getValue().isEmpty())
+                    .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+        }
+
+        public Map<Identifier, HayoAdvancementData> entries() {
+            return this.entries;
+        }
+    }
+
+    record SynchronizedData(Map<Identifier, HayoAdvancementData> entries) implements HayoAdvancementManager {
+    }
+
+    record SynchronizePayload(Map<Identifier, HayoAdvancementData> entries) implements CustomPacketPayload {
+        public static final StreamCodec<RegistryFriendlyByteBuf, SynchronizePayload> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.map(HashMap::new, Identifier.STREAM_CODEC, HayoAdvancementData.STREAM_CODEC),
+                SynchronizePayload::entries,
+                SynchronizePayload::new
+        );
+
+        @Override
+        public Type<? extends SynchronizePayload> type() {
+            return Hayo.PacketPayloads.ADVANCEMENT_DATA;
+        }
+    }
+}

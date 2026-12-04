@@ -148,4 +148,5 @@ public class HayoSprites {
     public static final Identifier RECIPE_TOOLTIP_SLOT = Hayo.modId("recipe_tooltip/slot");
     public static final Identifier RECIPE_TOOLTIP_LARGE_SLOT = Hayo.modId("recipe_tooltip/slot");
     public static final Identifier RECIPE_TOOLTIP_DEFAULT_ARROW = Hayo.modId("recipe_tooltip/default_arrow");
+    public static final Identifier RECIPE_TOOLTIP_FUEL = Hayo.modId("recipe_tooltip/fuel");
 }

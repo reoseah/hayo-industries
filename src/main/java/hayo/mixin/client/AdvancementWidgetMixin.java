@@ -58,8 +58,11 @@ public class AdvancementWidgetMixin implements HayoAdvancementWidget {
     @Override
     public void hayo$setTooltipComponent(ClientTooltipComponent component) {
         this.tooltipComponent = component;
-        if (this.width < 144) {
-            this.width = 144;
+
+        int componentWidth = component.getWidth(this.minecraft.font);
+        if (this.width < componentWidth + 10) {
+            this.width = componentWidth + 10;
+            // TODO: maybe reflow the text to new width?
         }
     }
 
@@ -159,7 +162,15 @@ public class AdvancementWidgetMixin implements HayoAdvancementWidget {
             method = "extractHover(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIFIII)V",
             at = @At("TAIL")
     )
-    public void renderTooltipComponent(GuiGraphicsExtractor graphics, int xo, int yo, float fade, int screenxo, int screenyo, int screenWidth, CallbackInfo ci,
+    public void renderTooltipComponent(
+            GuiGraphicsExtractor graphics,
+            int xo,
+            int yo,
+            float fade,
+            int screenxo,
+            int screenyo,
+            int screenWidth,
+            CallbackInfo ci,
             @Local(name = "descriptionTextHeight") int descriptionTextHeight,
             @Local(name = "descriptionLeft") int descriptionLeft,
             @Local(name = "titleBarBottom") int titleBarBottom,
@@ -168,12 +179,11 @@ public class AdvancementWidgetMixin implements HayoAdvancementWidget {
     ) {
         if (this.tooltipComponent != null) {
             var font = this.minecraft.font;
-            int width = this.tooltipComponent.getWidth(font);
             int height = this.tooltipComponent.getHeight(font);
 
             int x = descriptionLeft;
-            int y = (topSide ? (titleTop + 1 - height) : (titleBarBottom + descriptionTextHeight));
-            this.tooltipComponent.extractImage(font, x, y, width, height, graphics);
+            int y = (topSide ? (titleTop + 1 - height) : (titleBarBottom + descriptionTextHeight - height));
+            this.tooltipComponent.extractImage(font, x, y, this.width - 10, height, graphics);
             this.tooltipComponent.extractText(graphics, font, x, y);
         }
     }

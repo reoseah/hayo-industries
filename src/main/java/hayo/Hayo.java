@@ -7,9 +7,10 @@ import hayo.common.item.UpgradeItem;
 import hayo.energy.item.*;
 import hayo.features.ChemfuelFluid;
 import hayo.features.WrenchItem;
-import hayo.features.advancements.AdvancementAttachments;
-import hayo.features.advancements.CraftingRecipeComponent;
+import hayo.features.advancements.CraftingTooltipComponent;
+import hayo.features.advancements.HayoAdvancementManager;
 import hayo.features.advancements.HayoTooltipComponent;
+import hayo.features.advancements.SmeltingTooltipComponent;
 import hayo.features.cable.CableBlock;
 import hayo.features.energy_storage.*;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
@@ -17,45 +18,51 @@ import hayo.features.fluid_stack.FluidFillingRecipe;
 import hayo.features.generator.GeneratorBlock;
 import hayo.features.generator.GeneratorBlockEntity;
 import hayo.features.generator.GeneratorMenu;
-import hayo.features.generator.GeneratorScreen;
 import hayo.features.geothermal_generator.GeothermalGeneratorBlock;
 import hayo.features.geothermal_generator.GeothermalGeneratorBlockEntity;
 import hayo.features.geothermal_generator.GeothermalGeneratorMenu;
-import hayo.features.geothermal_generator.GeothermalGeneratorScreen;
 import hayo.features.nether_station.NetherStationPiece;
 import hayo.features.nether_station.NetherStationStructure;
 import hayo.features.processing_machine.ConfigurationUpgradeItem;
 import hayo.features.processing_machine.SlotAccessState;
 import hayo.features.processing_machine.classic.*;
-import hayo.features.processing_machine.matter_generator.*;
-import hayo.features.processing_machine.solid_fluid_reactor.*;
+import hayo.features.processing_machine.matter_generator.MatterGeneratingRecipe;
+import hayo.features.processing_machine.matter_generator.MatterGeneratorBlock;
+import hayo.features.processing_machine.matter_generator.MatterGeneratorBlockEntity;
+import hayo.features.processing_machine.matter_generator.MatterGeneratorMenu;
+import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactingRecipe;
+import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlock;
+import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity;
+import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorMenu;
 import hayo.features.rubber_tree.ResinProducingLogBlock;
 import hayo.features.rubber_tree.RubberFoliagePlacer;
 import hayo.features.rubber_tree.RubberLeavesBlock;
 import hayo.features.solar_panel.SolarPanelBlock;
 import hayo.features.solar_panel.SolarPanelBlockEntity;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.resource.v1.DataResourceLoader;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
@@ -109,7 +116,6 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 
 import static net.minecraft.world.item.Items.BUCKET;
-import static net.minecraft.world.level.block.Blocks.leavesProperties;
 import static net.minecraft.world.level.block.Blocks.logProperties;
 
 // TODO: 26.3 port: make rubber logs/planks/etc a furnace fuel again
@@ -168,9 +174,11 @@ public class Hayo {
                 }
         );
 
-        DataResourceLoader.get().registerReloadListener(modId("advancement_attachment"), new AdvancementAttachments());
+        DataResourceLoader.get().registerReloadListener(modId("advancement_attachment"), HayoAdvancementManager.ResourceLoader.INSTANCE);
+        ServerPlayConnectionEvents.JOIN.register((listener, sender, server) -> sender.sendPacket(HayoAdvancementManager.ResourceLoader.createPacket()));
 
-        HayoTooltipComponent.REGISTRY.put(modId("crafting"), CraftingRecipeComponent.CODEC);
+        HayoTooltipComponent.REGISTRY.put(modId("crafting"), CraftingTooltipComponent.CODEC);
+        HayoTooltipComponent.REGISTRY.put(modId("smelting"), SmeltingTooltipComponent.CODEC);
     }
 
     public static Identifier modId(String path) {
@@ -209,7 +217,7 @@ public class Hayo {
         public static final Block RUBBER_WOOD = register("rubber_wood", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD));
         public static final Block STRIPPED_RUBBER_LOG = register("stripped_rubber_log", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD));
         public static final Block STRIPPED_RUBBER_WOOD = register("stripped_rubber_wood", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD));
-        public static final Block RUBBER_LEAVES = register("rubber_leaves", properties -> new RubberLeavesBlock(0.01F, properties), leavesProperties(SoundType.GRASS));
+        public static final Block RUBBER_LEAVES = register("rubber_leaves", properties -> new RubberLeavesBlock(0.01F, properties), net.minecraft.world.level.block.Blocks.leavesProperties(SoundType.GRASS));
         public static final Block RUBBER_SAPLING = register("rubber_sapling", properties -> new SaplingBlock(RUBBER_TREE, properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED));
 
         public static final BlockBehaviour.Properties RUBBER_PROPERTIES = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava();
@@ -855,19 +863,6 @@ public class Hayo {
         public static <T extends AbstractContainerMenu> MenuType<T> register(String name, MenuType.MenuSupplier<T> constructor) {
             return Registry.register(BuiltInRegistries.MENU, modId(name), new MenuType<>(constructor, FeatureFlags.VANILLA_SET));
         }
-
-        @Environment(EnvType.CLIENT)
-        public static void initializeClient() {
-            MenuScreens.register(GENERATOR, GeneratorScreen::new);
-            MenuScreens.register(GEOTHERMAL_GENERATOR, GeothermalGeneratorScreen::new);
-            MenuScreens.register(ELECTRIC_FURNACE, ClassicMachineScreen::createElectricFurnace);
-            MenuScreens.register(MACERATOR, ClassicMachineScreen::createMacerator);
-            MenuScreens.register(COMPRESSOR, ClassicMachineScreen::createCompressor);
-            MenuScreens.register(EXTRACTOR, ClassicMachineScreen::createExtractor);
-            MenuScreens.register(SOLID_FLUID_REACTOR, SolidFluidReactorScreen::new);
-            MenuScreens.register(MATTER_GENERATOR, MatterGeneratorScreen::new);
-            MenuScreens.register(ENERGY_STORAGE, EnergyStorageScreen::new);
-        }
     }
 
     public static class FoliagePlacerTypes {
@@ -966,6 +961,22 @@ public class Hayo {
 
         private static SoundEvent register(String name) {
             return Registry.register(BuiltInRegistries.SOUND_EVENT, modId(name), SoundEvent.createVariableRangeEvent(modId(name)));
+        }
+    }
+
+    public static class PacketPayloads {
+        public static final CustomPacketPayload.Type<HayoAdvancementManager.SynchronizePayload> ADVANCEMENT_DATA = registerClientbound("advancement_data", HayoAdvancementManager.SynchronizePayload.STREAM_CODEC);
+
+        private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> registerServerbound(String name, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec) {
+            var type = new CustomPacketPayload.Type<T>(modId(name));
+            PayloadTypeRegistry.serverboundPlay().register(type, streamCodec);
+            return type;
+        }
+
+        private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> registerClientbound(String name, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec) {
+            var type = new CustomPacketPayload.Type<T>(modId(name));
+            PayloadTypeRegistry.clientboundPlay().register(type, streamCodec);
+            return type;
         }
     }
 }

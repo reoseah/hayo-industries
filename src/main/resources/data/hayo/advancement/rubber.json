@@ -4,6 +4,10 @@
     "x": 1,
     "y": 0.5
   },
+  "hayo:tooltip_component": {
+    "type": "hayo:smelting",
+    "recipe_id": "hayo:smelting/rubber"
+  },
   "display": {
     "icon": "hayo:rubber",
     "title": {

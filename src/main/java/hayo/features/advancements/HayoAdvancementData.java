@@ -12,8 +12,8 @@ import org.joml.Vector2f;
 import java.util.List;
 import java.util.Optional;
 
-public record AdvancementAttachment(List<Identifier> additionalParents, Optional<Vector2f> position,
-                                    Optional<HayoTooltipComponent> tooltipComponent) {
+public record HayoAdvancementData(List<Identifier> additionalParents, Optional<Vector2f> position,
+                                  Optional<HayoTooltipComponent> tooltipComponent) {
     private static final MapCodec<Vector2f> POSITION_CODEC = RecordCodecBuilder.mapCodec(instance -> instance
             .group(
                     Codec.FLOAT.fieldOf("x").forGetter(Vector2f::x),
@@ -21,13 +21,13 @@ public record AdvancementAttachment(List<Identifier> additionalParents, Optional
             )
             .apply(instance, Vector2f::new)
     );
-    public static final MapCodec<AdvancementAttachment> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
+    public static final MapCodec<HayoAdvancementData> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
             .group(
-                    Identifier.CODEC.listOf().fieldOf("hayo:additional_parents").orElse(List.of()).forGetter(AdvancementAttachment::additionalParents),
-                    POSITION_CODEC.codec().optionalFieldOf("hayo:position").forGetter(AdvancementAttachment::position),
-                    HayoTooltipComponent.DISPATCH_CODEC.codec().optionalFieldOf("hayo:tooltip_component").forGetter(AdvancementAttachment::tooltipComponent)
+                    Identifier.CODEC.listOf().fieldOf("hayo:additional_parents").orElse(List.of()).forGetter(HayoAdvancementData::additionalParents),
+                    POSITION_CODEC.codec().optionalFieldOf("hayo:position").forGetter(HayoAdvancementData::position),
+                    HayoTooltipComponent.DISPATCH_CODEC.codec().optionalFieldOf("hayo:tooltip_component").forGetter(HayoAdvancementData::tooltipComponent)
             )
-            .apply(instance, AdvancementAttachment::new)
+            .apply(instance, HayoAdvancementData::new)
     );
 
     private static final StreamCodec<RegistryFriendlyByteBuf, Vector2f> POSITION_STREAM_CODEC = StreamCodec.composite(
@@ -37,14 +37,14 @@ public record AdvancementAttachment(List<Identifier> additionalParents, Optional
             Vector2f::y,
             Vector2f::new
     );
-    public static final StreamCodec<RegistryFriendlyByteBuf, AdvancementAttachment> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<RegistryFriendlyByteBuf, HayoAdvancementData> STREAM_CODEC = StreamCodec.composite(
             Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()),
-            AdvancementAttachment::additionalParents,
+            HayoAdvancementData::additionalParents,
             ByteBufCodecs.optional(POSITION_STREAM_CODEC),
-            AdvancementAttachment::position,
+            HayoAdvancementData::position,
             ByteBufCodecs.optional(ByteBufCodecs.fromCodec(HayoTooltipComponent.DISPATCH_CODEC.codec())),
-            AdvancementAttachment::tooltipComponent,
-            AdvancementAttachment::new
+            HayoAdvancementData::tooltipComponent,
+            HayoAdvancementData::new
     );
 
     public boolean isEmpty() {
