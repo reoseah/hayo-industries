@@ -1,5 +1,7 @@
 package hayo.features.rubber_tree;
 
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
@@ -16,6 +18,7 @@ public class RubberLeavesBlock extends FallingParticlesLeavesBlock {
         super(leafParticleChance, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
     }
 
+    @Environment(EnvType.CLIENT)
     @Override
     protected void spawnFallingLeavesParticle(Level level, BlockPos pos, RandomSource random) {
         int foliageColor = BiomeColors.getAverageFoliageColor((ClientLevel) level, pos);
