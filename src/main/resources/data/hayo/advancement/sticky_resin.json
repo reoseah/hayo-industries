@@ -1,5 +1,6 @@
 {
   "parent": "hayo:root",
+  "hayo:always_visible": true,
   "hayo:position": {
     "x": 0,
     "y": 0.5

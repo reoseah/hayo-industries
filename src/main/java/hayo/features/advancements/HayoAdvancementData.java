@@ -12,7 +12,7 @@ import org.joml.Vector2f;
 import java.util.List;
 import java.util.Optional;
 
-public record HayoAdvancementData(List<Identifier> additionalParents, Optional<Vector2f> position,
+public record HayoAdvancementData(boolean alwaysVisible, List<Identifier> additionalParents, Optional<Vector2f> position,
                                   Optional<HayoTooltipComponent> tooltipComponent) {
     private static final MapCodec<Vector2f> POSITION_CODEC = RecordCodecBuilder.mapCodec(instance -> instance
             .group(
@@ -23,6 +23,7 @@ public record HayoAdvancementData(List<Identifier> additionalParents, Optional<V
     );
     public static final MapCodec<HayoAdvancementData> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
             .group(
+                    Codec.BOOL.fieldOf("hayo:always_visible").orElse(false).forGetter(HayoAdvancementData::alwaysVisible),
                     Identifier.CODEC.listOf().fieldOf("hayo:additional_parents").orElse(List.of()).forGetter(HayoAdvancementData::additionalParents),
                     POSITION_CODEC.codec().optionalFieldOf("hayo:position").forGetter(HayoAdvancementData::position),
                     HayoTooltipComponent.DISPATCH_CODEC.codec().optionalFieldOf("hayo:tooltip_component").forGetter(HayoAdvancementData::tooltipComponent)
@@ -38,6 +39,8 @@ public record HayoAdvancementData(List<Identifier> additionalParents, Optional<V
             Vector2f::new
     );
     public static final StreamCodec<RegistryFriendlyByteBuf, HayoAdvancementData> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.BOOL,
+            HayoAdvancementData::alwaysVisible,
             Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()),
             HayoAdvancementData::additionalParents,
             ByteBufCodecs.optional(POSITION_STREAM_CODEC),

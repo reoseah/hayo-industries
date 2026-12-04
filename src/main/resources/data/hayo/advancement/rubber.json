@@ -1,5 +1,6 @@
 {
   "parent": "hayo:sticky_resin",
+  "hayo:always_visible": true,
   "hayo:position": {
     "x": 1,
     "y": 0.5

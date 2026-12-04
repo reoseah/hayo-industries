@@ -1,5 +1,6 @@
 {
   "parent": "hayo:power_cable",
+  "hayo:always_visible": true,
   "hayo:additional_parents": [
     "hayo:refined_iron_ingot"
   ],

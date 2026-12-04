@@ -1,5 +1,6 @@
 {
   "parent": "hayo:rubber",
+  "hayo:always_visible": true,
   "hayo:position": {
     "x": 2,
     "y": 0.5

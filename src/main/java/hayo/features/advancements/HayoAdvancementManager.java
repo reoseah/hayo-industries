@@ -14,6 +14,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.advancements.AdvancementVisibilityEvaluator;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -36,6 +37,28 @@ public sealed interface HayoAdvancementManager permits HayoAdvancementManager.Re
         Impl.instance = ResourceLoader.INSTANCE;
     }
 
+    static void overrideVisibility(AdvancementNode advancementNode, AdvancementVisibilityEvaluator.Output output) {
+        var root = advancementNode.root();
+        if (root.holder().id().equals(Hayo.modId("root"))) {
+            var extraData = instance().entries();
+
+            var queue = new ArrayDeque<>(List.of(root));
+            while (!queue.isEmpty()) {
+                var node = queue.removeLast();
+                var data = extraData.get(node.holder().id());
+
+                if (data != null && data.alwaysVisible()) {
+                    System.out.println("marking visible " + node.toString());
+                    output.accept(node, true);
+                }
+
+                // vanilla advancements are a tree, so this will never visit same node again
+                // the method return is typed as Iterable, but the actual type is a HashSet
+                queue.addAll((Collection<? extends AdvancementNode>) node.children());
+            }
+        }
+    }
+
     static void repositionNodes(Map<Identifier, AdvancementNode> nodes) {
         var extraData = instance().entries();
         var root = nodes.get(Hayo.modId("root"));
@@ -43,12 +66,10 @@ public sealed interface HayoAdvancementManager permits HayoAdvancementManager.Re
         var queue = new ArrayDeque<>(List.of(root));
         while (!queue.isEmpty()) {
             var node = queue.removeLast();
-            var attachment = extraData.get(node.holder().id());
+            var data = extraData.get(node.holder().id());
 
-            if (attachment != null) {
-                if (attachment.position().isPresent()) {
-                    node.setLocation(attachment.position().get().x(), attachment.position().get().y());
-                }
+            if (data != null && data.position().isPresent()) {
+                node.setLocation(data.position().get().x(), data.position().get().y());
             }
 
             // vanilla advancements are a tree, so this will never visit same node again
@@ -58,9 +79,9 @@ public sealed interface HayoAdvancementManager permits HayoAdvancementManager.Re
     }
 
     static void handleNewWidget(Identifier id, HayoAdvancementWidget widget, Map<AdvancementHolder, AdvancementWidget> widgets, Minecraft minecraft) {
-        var extraData = instance().entries().get(id);
-        if (extraData != null) {
-            var additionalParentIds = extraData.additionalParents();
+        var data = instance().entries().get(id);
+        if (data != null) {
+            var additionalParentIds = data.additionalParents();
 
             if (!additionalParentIds.isEmpty()) {
                 var tree = minecraft.player.connection.getAdvancements().tree();
@@ -81,7 +102,7 @@ public sealed interface HayoAdvancementManager permits HayoAdvancementManager.Re
                 widget.hayo$setAdditionalParents(additionalParents);
             }
 
-            var tooltipComponent = extraData.tooltipComponent().orElse(null);
+            var tooltipComponent = data.tooltipComponent().orElse(null);
             if (tooltipComponent != null) {
                 var clientTooltipComponent = ClientTooltipComponentCallback.EVENT.invoker().getClientComponent(tooltipComponent);
 
