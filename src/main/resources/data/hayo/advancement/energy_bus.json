@@ -3,7 +3,7 @@
   "hayo:always_visible": true,
   "hayo:position": {
     "x": 2,
-    "y": 2.5
+    "y": 4.5
   },
   "hayo:tooltip_component": {
     "type": "hayo:recipe",

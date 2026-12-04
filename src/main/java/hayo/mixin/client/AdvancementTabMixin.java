@@ -38,12 +38,6 @@ public class AdvancementTabMixin {
 
     @Inject(method = "addWidget", at = @At("RETURN"))
     private void addWidget(AdvancementWidget widget, CallbackInfo ci) {
-        var id = widget.getAdvancement().id();
-        if (id.equals(Hayo.modId("root"))) {
-            ((HayoAdvancementWidget) widget).hayo$setHayoRoot();
-            return;
-        }
-
-        HayoAdvancementManager.handleNewWidget(id, (HayoAdvancementWidget) widget, this.widgets, this.minecraft);
+        HayoAdvancementManager.handleNewWidget(widget.getAdvancement().id(), (HayoAdvancementWidget) widget, this.widgets, this.minecraft);
     }
 }

@@ -10,7 +10,7 @@
     "#": "#c:ingots/refined_iron",
     "C": "hayo:power_cable",
     "R": "minecraft:redstone",
-    "D": "#c:dusts/coal"
+    "D": "minecraft:coal"
   },
   "result": {
     "id": "hayo:battery",

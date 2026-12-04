@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.List;
+import java.util.ArrayList;
 
 @Mixin(AdvancementWidget.class)
 public class AdvancementWidgetMixin implements HayoAdvancementWidget {
@@ -39,7 +39,7 @@ public class AdvancementWidgetMixin implements HayoAdvancementWidget {
     @Unique
     private boolean isHayoRoot;
     @Unique
-    private List<AdvancementWidget> additionalParents;
+    private ArrayList<AdvancementWidget> additionalParents;
     @Unique
     private ClientTooltipComponent tooltipComponent;
 
@@ -54,8 +54,16 @@ public class AdvancementWidgetMixin implements HayoAdvancementWidget {
     }
 
     @Override
-    public void hayo$setAdditionalParents(List<AdvancementWidget> additionalParents) {
-        this.additionalParents = additionalParents;
+    public void hayo$setAdditionalParents(ArrayList<AdvancementWidget> widgets) {
+        this.additionalParents = widgets;
+    }
+
+    @Override
+    public void hayo$addAdditionalParent(AdvancementWidget widget) {
+        if (this.additionalParents == null) {
+            this.additionalParents = new ArrayList<>(1);
+        }
+        this.additionalParents.add(widget);
     }
 
     @Override

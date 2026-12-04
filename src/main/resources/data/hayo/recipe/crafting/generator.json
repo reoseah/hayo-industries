@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "F",
-    "C",
-    "#"
+    "B",
+    "#",
+    "F"
   ],
   "key": {
-    "C": "minecraft:copper_ingot",
+    "B": "hayo:battery",
     "#": "hayo:machine_block",
     "F": "minecraft:furnace"
   },

@@ -48,7 +48,6 @@ public sealed interface HayoAdvancementManager permits HayoAdvancementManager.Re
                 var data = extraData.get(node.holder().id());
 
                 if (data != null && data.alwaysVisible()) {
-                    System.out.println("marking visible " + node.toString());
                     output.accept(node, true);
                 }
 
@@ -79,6 +78,11 @@ public sealed interface HayoAdvancementManager permits HayoAdvancementManager.Re
     }
 
     static void handleNewWidget(Identifier id, HayoAdvancementWidget widget, Map<AdvancementHolder, AdvancementWidget> widgets, Minecraft minecraft) {
+        if (id.equals(Hayo.modId("root"))) {
+            ((HayoAdvancementWidget) widget).hayo$setHayoRoot();
+            return;
+        }
+
         var data = instance().entries().get(id);
         if (data != null) {
             var additionalParentIds = data.additionalParents();
@@ -107,6 +111,13 @@ public sealed interface HayoAdvancementManager permits HayoAdvancementManager.Re
                 var clientTooltipComponent = ClientTooltipComponentCallback.EVENT.invoker().getClientComponent(tooltipComponent);
 
                 widget.hayo$setTooltipComponent(clientTooltipComponent);
+            }
+        }
+
+        for (var other : widgets.values()) {
+            var otherData = instance().entries().get(other.getAdvancement().id());
+            if (otherData != null && otherData.additionalParents().contains(id)) {
+                ((HayoAdvancementWidget) other).hayo$addAdditionalParent((AdvancementWidget) widget);
             }
         }
     }

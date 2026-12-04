@@ -39,7 +39,7 @@ public record ShapelessCraftingClientTooltip(
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.RECIPE_TOOLTIP_LARGE_SLOT, x1 + 97, y + 21, 24, 24);
 
         var context = SlotDisplayContext.fromLevel(Minecraft.getInstance().level);
-        int slotTime = Mth.floor(System.currentTimeMillis() / 1500F);
+        int slotTime = Mth.floor(System.currentTimeMillis() / 1500D);
 
         x += (w - MIN_WIDTH) / 2;
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.RECIPE_TOOLTIP_REACTING_ARROW, x + 67, y + 25, 24, 16);

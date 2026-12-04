@@ -6,7 +6,7 @@
   ],
   "hayo:position": {
     "x": 3,
-    "y": 0
+    "y": 2
   },
   "hayo:tooltip_component": {
     "type": "hayo:recipe",

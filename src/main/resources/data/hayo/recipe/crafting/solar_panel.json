@@ -7,7 +7,7 @@
     "C#C"
   ],
   "key": {
-    "#": "hayo:machine_block",
+    "#": "hayo:generator",
     "C": "hayo:copper_wire",
     "S": "#c:dusts/silicon",
     "G": "minecraft:glass"

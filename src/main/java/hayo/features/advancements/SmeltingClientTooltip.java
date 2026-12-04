@@ -56,7 +56,7 @@ public class SmeltingClientTooltip implements ClientTooltipComponent {
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.RECIPE_TOOLTIP_FUEL, x + 5, y + 24, 14, 14);
 
         var context = SlotDisplayContext.fromLevel(Minecraft.getInstance().level);
-        int slotTime = Mth.floor(System.currentTimeMillis() / 1500F);
+        int slotTime = Mth.floor(System.currentTimeMillis() / 1500D);
 
         {
             var ingredient = this.display.ingredient();

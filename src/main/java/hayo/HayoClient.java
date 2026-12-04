@@ -27,8 +27,6 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
@@ -79,18 +77,15 @@ public class HayoClient {
                 var holder = synchronizedRecipes.get(ResourceKey.create(Registries.RECIPE, id));
 
                 if (holder != null) {
-                    var recipe = ((RecipeHolder<SmeltingRecipe>) holder).value();
-                    var displays = recipe.display();
+                    var displays = holder.value().display();
 
                     if (!displays.isEmpty()) {
                         var first = displays.getFirst();
 
                         return switch (first) {
                             case FurnaceRecipeDisplay display -> new SmeltingClientTooltip(display);
-                            case ShapedCraftingRecipeDisplay display ->
-                                    new ShapedCraftingClientTooltip(display);
-                            case ShapelessCraftingRecipeDisplay display ->
-                                    new ShapelessCraftingClientTooltip(display);
+                            case ShapedCraftingRecipeDisplay display -> new ShapedCraftingClientTooltip(display);
+                            case ShapelessCraftingRecipeDisplay display -> new ShapelessCraftingClientTooltip(display);
                             default -> null;
                         };
                     }

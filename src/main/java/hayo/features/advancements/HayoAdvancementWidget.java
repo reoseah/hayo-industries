@@ -3,7 +3,7 @@ package hayo.features.advancements;
 import net.minecraft.client.gui.screens.advancements.AdvancementWidget;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 
-import java.util.List;
+import java.util.ArrayList;
 
 public interface HayoAdvancementWidget {
     default void hayo$setHayoRoot() {
@@ -14,7 +14,11 @@ public interface HayoAdvancementWidget {
         throw new AssertionError("Implemented via mixin");
     }
 
-    default void hayo$setAdditionalParents(List<AdvancementWidget> additionalParents) {
+    default void hayo$setAdditionalParents(ArrayList<AdvancementWidget> additionalParents) {
+        throw new AssertionError("Implemented via mixin");
+    }
+
+    default void hayo$addAdditionalParent(AdvancementWidget additionalParent) {
         throw new AssertionError("Implemented via mixin");
     }
 
