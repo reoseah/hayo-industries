@@ -1,0 +1,38 @@
+{
+    "parent": "hayo:matter_generator",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 5,
+        "y": 9.5
+    },
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:crafting/exotic_matter_upgrade"
+    },
+    "display": {
+        "icon": "hayo:exotic_matter_upgrade",
+        "title": {
+            "translate": "advancements.hayo.exotic_matter_upgrade.title"
+        },
+        "description": {
+            "translate": "advancements.hayo.exotic_matter_upgrade.description"
+        }
+    },
+    "criteria": {
+        "exotic_matter_upgrade": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:exotic_matter_upgrade"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "exotic_matter_upgrade"
+        ]
+    ]
+}

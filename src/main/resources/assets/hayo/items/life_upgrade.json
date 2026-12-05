@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "hayo:item/overworld_life_upgrade"
+    "model": "hayo:item/life_upgrade"
   }
 }

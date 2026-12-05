@@ -1,38 +1,38 @@
 {
-  "parent": "hayo:generator",
-  "hayo:always_visible": true,
-  "hayo:position": {
-    "x": 5,
-    "y": 0
-  },
-  "hayo:tooltip_component": {
-    "type": "hayo:recipe",
-    "recipe_id": "hayo:crafting/solar_panel"
-  },
-  "display": {
-    "icon": "hayo:solar_panel",
-    "title": {
-      "translate": "advancements.hayo.solar_panel.title"
+    "parent": "hayo:generator",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 5,
+        "y": 1.5
     },
-    "description": {
-      "translate": "advancements.hayo.solar_panel.description"
-    }
-  },
-  "criteria": {
-    "solar_panel": {
-      "conditions": {
-        "items": [
-          {
-            "items": "hayo:solar_panel"
-          }
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:crafting/solar_panel"
+    },
+    "display": {
+        "icon": "hayo:solar_panel",
+        "title": {
+            "translate": "advancements.hayo.solar_panel.title"
+        },
+        "description": {
+            "translate": "advancements.hayo.solar_panel.description"
+        }
+    },
+    "criteria": {
+        "solar_panel": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:solar_panel"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "solar_panel"
         ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    }
-  },
-  "requirements": [
-    [
-      "solar_panel"
     ]
-  ]
 }

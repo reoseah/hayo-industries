@@ -1,0 +1,38 @@
+{
+    "parent": "hayo:advanced_circuit",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 4,
+        "y": 10
+    },
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:crafting/matter_generator"
+    },
+    "display": {
+        "icon": "hayo:matter_generator",
+        "title": {
+            "translate": "advancements.hayo.matter_generator.title"
+        },
+        "description": {
+            "translate": "advancements.hayo.matter_generator.description"
+        }
+    },
+    "criteria": {
+        "matter_generator": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:matter_generator"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "matter_generator"
+        ]
+    ]
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "hayo:circuit",
+  "hayo:always_visible": true,
+  "hayo:position": {
+    "x": 3,
+    "y": 10
+  },
+  "hayo:tooltip_component": {
+    "type": "hayo:recipe",
+    "recipe_id": "hayo:crafting/advanced_circuit"
+  },
+  "display": {
+    "icon": "hayo:advanced_circuit",
+    "title": {
+      "translate": "advancements.hayo.advanced_circuit.title"
+    },
+    "description": {
+      "translate": "advancements.hayo.advanced_circuit.description"
+    }
+  },
+  "criteria": {
+    "advanced_circuit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hayo:advanced_circuit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "advanced_circuit"
+    ]
+  ]
+}

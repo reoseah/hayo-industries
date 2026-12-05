@@ -1,0 +1,38 @@
+{
+    "parent": "hayo:circuit",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 4,
+        "y": 8.5
+    },
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:crafting/compressor"
+    },
+    "display": {
+        "icon": "hayo:compressor",
+        "title": {
+            "translate": "advancements.hayo.compressor.title"
+        },
+        "description": {
+            "translate": "advancements.hayo.compressor.description"
+        }
+    },
+    "criteria": {
+        "compressor": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:compressor"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "compressor"
+        ]
+    ]
+}

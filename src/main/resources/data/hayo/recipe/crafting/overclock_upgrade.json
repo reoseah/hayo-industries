@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " R ",
+    "LWL",
     "P#P",
     " X "
   ],
@@ -10,7 +10,8 @@
     "#": "hayo:circuit",
     "X": "hayo:power_cable",
     "P": "minecraft:paper",
-    "R": "minecraft:redstone"
+    "W": "minecraft:water_bucket",
+    "L": "minecraft:lapis_lazuli"
   },
   "result": {
     "id": "hayo:overclock_upgrade",

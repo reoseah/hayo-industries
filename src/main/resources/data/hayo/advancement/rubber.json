@@ -1,40 +1,40 @@
 {
-  "parent": "hayo:sticky_resin",
-  "hayo:always_visible": true,
-  "hayo:position": {
-    "x": 1,
-    "y": 2.5
-  },
-  "hayo:tooltip_component": {
-    "type": "hayo:recipe",
-    "recipe_id": "hayo:smelting/rubber"
-  },
-  "display": {
-    "icon": "hayo:rubber",
-    "title": {
-      "translate": "advancements.hayo.rubber.title"
+    "parent": "hayo:sticky_resin",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 1,
+        "y": 4.0
     },
-    "description": [
-      {
-        "translate": "advancements.hayo.rubber.description"
-      }
-    ]
-  },
-  "criteria": {
-    "rubber": {
-      "conditions": {
-        "items": [
-          {
-            "items": "hayo:rubber"
-          }
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:smelting/rubber"
+    },
+    "display": {
+        "icon": "hayo:rubber",
+        "title": {
+            "translate": "advancements.hayo.rubber.title"
+        },
+        "description": [
+            {
+                "translate": "advancements.hayo.rubber.description"
+            }
         ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    }
-  },
-  "requirements": [
-    [
-      "rubber"
+    },
+    "criteria": {
+        "rubber": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:rubber"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "rubber"
+        ]
     ]
-  ]
 }

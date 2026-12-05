@@ -63,7 +63,7 @@ allprojects {
         inputs.property "projectName", projectName
 
         from("LICENSE") {
-            rename { "${it}_$projectName"}
+            rename { "${it}_$projectName" }
         }
     }
 }
@@ -91,3 +91,62 @@ loom {
     accessWidenerPath = file("src/main/resources/hayo.classtweaker")
 }
 
+
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+tasks.register('fixAdvancementCoordinates') {
+    group = 'maintenance'
+    description = 'Shifts advancement coordinates to ensure all positions are non-negative.'
+
+    def jsonDir = file("$projectDir/src/main/resources/data/hayo/advancement")
+
+    def jsonFiles = fileTree(jsonDir) {
+        include '*.json'
+    }.files
+
+    doLast {
+        if (jsonFiles.isEmpty()) {
+            println "No JSON files found in ${jsonDir}"
+            return
+        }
+
+        def slurper = new JsonSlurper()
+        def documents = jsonFiles.collect { file ->
+            [file: file, data: slurper.parse(file)]
+        }.findAll {
+            it.data["hayo:position"] != null
+        }
+
+        def minX = documents.collect {
+            it.data["hayo:position"].x
+        }.min()
+
+        def minY = documents.collect {
+            it.data["hayo:position"].y
+        }.min()
+
+        def offsetX = minX < 0 ? -minX : 0
+        def offsetY = minY < 0 ? -minY : 0
+
+        if (offsetX == 0 && offsetY == 0) {
+            println 'All coordinates are already non-negative.'
+            return
+        }
+
+        println "Applying coordinate offset: X=${offsetX}, Y=${offsetY}"
+
+        documents.each { document ->
+            def position = document.data["hayo:position"]
+
+            position.x += offsetX
+            position.y += offsetY
+
+            document.file.text = JsonOutput.prettyPrint(
+                    JsonOutput.toJson(document.data)
+            )
+        }
+
+        println "Updated ${documents.size()} JSON files."
+    }
+}

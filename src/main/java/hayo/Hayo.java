@@ -119,6 +119,7 @@ import static net.minecraft.world.level.block.Blocks.logProperties;
 
 // TODO: 26.3 port: make rubber logs/planks/etc a furnace fuel again
 // TODO: fix full quantum armor preventing /kill command from working
+// TODO: make quantum plating and armor drop in world not burn in fire or lava?
 public class Hayo {
     public static final String MOD_ID = "hayo";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -601,7 +602,7 @@ public class Hayo {
                 ),
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16)
         );
-        public static final Item OVERWORLD_LIFE_UPGRADE = registerItem("overworld_life_upgrade",
+        public static final Item LIFE_UPGRADE = registerItem("life_upgrade",
                 props -> new UpgradeItem(
                         props,
                         Component.translatable("hayo.upgrades.when_in_machine", Component.translatable("block.hayo.matter_generator")).withStyle(ChatFormatting.GRAY),
@@ -750,7 +751,7 @@ public class Hayo {
                 entries.accept(BLASTING_UPGRADE);
                 entries.accept(SMOKING_UPGRADE);
                 entries.accept(EXOTIC_MATTER_UPGRADE);
-                entries.accept(OVERWORLD_LIFE_UPGRADE);
+                entries.accept(LIFE_UPGRADE);
             });
         }
 

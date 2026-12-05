@@ -37,88 +37,103 @@ public sealed interface HayoAdvancementManager permits HayoAdvancementManager.Re
         Impl.instance = ResourceLoader.INSTANCE;
     }
 
-    static void overrideVisibility(AdvancementNode advancementNode, AdvancementVisibilityEvaluator.Output output) {
-        var root = advancementNode.root();
-        if (root.holder().id().equals(Hayo.modId("root"))) {
+    static boolean overrideVisibility(AdvancementNode advancementNode, AdvancementVisibilityEvaluator.Output output) {
+        try {
+            var root = advancementNode.root();
+            if (root.holder().id().equals(Hayo.modId("root"))) {
+                var extraData = instance().entries();
+
+                var queue = new ArrayDeque<>(List.of(root));
+                while (!queue.isEmpty()) {
+                    var node = queue.removeLast();
+                    var data = extraData.get(node.holder().id());
+
+                    if (data != null && data.alwaysVisible()) {
+                        output.accept(node, true);
+                    }
+
+                    // vanilla advancements are a tree, so this will never visit same node again
+                    // the method return is typed as Iterable, but the actual type is a HashSet
+                    queue.addAll((Collection<? extends AdvancementNode>) node.children());
+                }
+                return true;
+            }
+        } catch (Exception e) {
+            Hayo.LOGGER.error("Failed to override advancement visibility", e);
+        }
+        return false;
+    }
+
+    static void repositionNodes(Map<Identifier, AdvancementNode> nodes) {
+        try {
             var extraData = instance().entries();
+            var root = nodes.get(Hayo.modId("root"));
 
             var queue = new ArrayDeque<>(List.of(root));
             while (!queue.isEmpty()) {
                 var node = queue.removeLast();
                 var data = extraData.get(node.holder().id());
 
-                if (data != null && data.alwaysVisible()) {
-                    output.accept(node, true);
+                if (data != null && data.position().isPresent()) {
+                    float scale = 1F + (1F / 28F);
+                    node.setLocation(data.position().get().x() * scale, data.position().get().y() * scale);
                 }
 
                 // vanilla advancements are a tree, so this will never visit same node again
                 // the method return is typed as Iterable, but the actual type is a HashSet
                 queue.addAll((Collection<? extends AdvancementNode>) node.children());
             }
-        }
-    }
-
-    static void repositionNodes(Map<Identifier, AdvancementNode> nodes) {
-        var extraData = instance().entries();
-        var root = nodes.get(Hayo.modId("root"));
-
-        var queue = new ArrayDeque<>(List.of(root));
-        while (!queue.isEmpty()) {
-            var node = queue.removeLast();
-            var data = extraData.get(node.holder().id());
-
-            if (data != null && data.position().isPresent()) {
-                node.setLocation(data.position().get().x(), data.position().get().y());
-            }
-
-            // vanilla advancements are a tree, so this will never visit same node again
-            // the method return is typed as Iterable, but the actual type is a HashSet
-            queue.addAll((Collection<? extends AdvancementNode>) node.children());
+        } catch (Exception e) {
+            Hayo.LOGGER.error("Failed to reposition advancements", e);
         }
     }
 
     static void handleNewWidget(Identifier id, HayoAdvancementWidget widget, Map<AdvancementHolder, AdvancementWidget> widgets, Minecraft minecraft) {
-        if (id.equals(Hayo.modId("root"))) {
-            ((HayoAdvancementWidget) widget).hayo$setHayoRoot();
-            return;
-        }
+        try {
+            if (id.equals(Hayo.modId("root"))) {
+                ((HayoAdvancementWidget) widget).hayo$setHayoRoot();
+                return;
+            }
 
-        var data = instance().entries().get(id);
-        if (data != null) {
-            var additionalParentIds = data.additionalParents();
+            var data = instance().entries().get(id);
+            if (data != null) {
+                var additionalParentIds = data.additionalParents();
 
-            if (!additionalParentIds.isEmpty()) {
-                var tree = minecraft.player.connection.getAdvancements().tree();
+                if (!additionalParentIds.isEmpty()) {
+                    var tree = minecraft.player.connection.getAdvancements().tree();
 
-                var additionalParents = new ArrayList<AdvancementWidget>();
-                for (var additionalParentId : additionalParentIds) {
-                    var additionalParentNode = tree.get(additionalParentId);
-                    if (additionalParentNode == null) {
-                        continue; // TODO: validate and log invalid ids earlier
+                    var additionalParents = new ArrayList<AdvancementWidget>();
+                    for (var additionalParentId : additionalParentIds) {
+                        var additionalParentNode = tree.get(additionalParentId);
+                        if (additionalParentNode == null) {
+                            continue; // TODO: validate and log invalid ids earlier
+                        }
+                        var additionalParentWidget = widgets.get(additionalParentNode.holder());
+                        if (additionalParentWidget == null) {
+                            continue; // TODO: make additional parents also become visible if a descendant has been granted
+                        }
+                        additionalParents.add(additionalParentWidget);
                     }
-                    var additionalParentWidget = widgets.get(additionalParentNode.holder());
-                    if (additionalParentWidget == null) {
-                        continue; // TODO: make additional parents also become visible if a descendant has been granted
-                    }
-                    additionalParents.add(additionalParentWidget);
+
+                    widget.hayo$setAdditionalParents(additionalParents); // TODO: also add lines id parent was given after a child? or ensure parent always exists first
                 }
 
-                widget.hayo$setAdditionalParents(additionalParents); // TODO: also add lines id parent was given after a child? or ensure parent always exists first
+                var tooltipComponent = data.tooltipComponent().orElse(null);
+                if (tooltipComponent != null) {
+                    var clientTooltipComponent = ClientTooltipComponentCallback.EVENT.invoker().getClientComponent(tooltipComponent);
+
+                    widget.hayo$setTooltipComponent(clientTooltipComponent);
+                }
             }
 
-            var tooltipComponent = data.tooltipComponent().orElse(null);
-            if (tooltipComponent != null) {
-                var clientTooltipComponent = ClientTooltipComponentCallback.EVENT.invoker().getClientComponent(tooltipComponent);
-
-                widget.hayo$setTooltipComponent(clientTooltipComponent);
+            for (var other : widgets.values()) {
+                var otherData = instance().entries().get(other.getAdvancement().id());
+                if (otherData != null && otherData.additionalParents().contains(id)) {
+                    ((HayoAdvancementWidget) other).hayo$addAdditionalParent((AdvancementWidget) widget);
+                }
             }
-        }
-
-        for (var other : widgets.values()) {
-            var otherData = instance().entries().get(other.getAdvancement().id());
-            if (otherData != null && otherData.additionalParents().contains(id)) {
-                ((HayoAdvancementWidget) other).hayo$addAdditionalParent((AdvancementWidget) widget);
-            }
+        } catch (Exception e) {
+            Hayo.LOGGER.error("Failed to modify advancement widget", e);
         }
     }
 

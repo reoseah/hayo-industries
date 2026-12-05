@@ -1,40 +1,40 @@
 {
-  "parent": "hayo:power_cable",
-  "hayo:always_visible": true,
-  "hayo:position": {
-    "x": 2,
-    "y": 3.5
-  },
-  "hayo:tooltip_component": {
-    "type": "hayo:recipe",
-    "recipe_id": "hayo:crafting/quadruple_power_cable"
-  },
-  "display": {
-    "icon": "hayo:quadruple_power_cable",
-    "title": {
-      "translate": "advancements.hayo.quadruple_power_cable.title"
+    "parent": "hayo:power_cable",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 2,
+        "y": 5.0
     },
-    "description": [
-      {
-        "translate": "advancements.hayo.quadruple_power_cable.description"
-      }
-    ]
-  },
-  "criteria": {
-    "quadruple_power_cable": {
-      "conditions": {
-        "items": [
-          {
-            "items": "hayo:quadruple_power_cable"
-          }
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:crafting/quadruple_power_cable"
+    },
+    "display": {
+        "icon": "hayo:quadruple_power_cable",
+        "title": {
+            "translate": "advancements.hayo.quadruple_power_cable.title"
+        },
+        "description": [
+            {
+                "translate": "advancements.hayo.quadruple_power_cable.description"
+            }
         ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    }
-  },
-  "requirements": [
-    [
-      "quadruple_power_cable"
+    },
+    "criteria": {
+        "quadruple_power_cable": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:quadruple_power_cable"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "quadruple_power_cable"
+        ]
     ]
-  ]
 }

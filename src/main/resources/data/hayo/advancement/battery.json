@@ -1,0 +1,38 @@
+{
+    "parent": "hayo:circuit",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 3,
+        "y": 2.0
+    },
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:crafting/battery"
+    },
+    "display": {
+        "icon": "hayo:battery",
+        "title": {
+            "translate": "advancements.hayo.battery.title"
+        },
+        "description": {
+            "translate": "advancements.hayo.battery.description"
+        }
+    },
+    "criteria": {
+        "battery": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:battery"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "battery"
+        ]
+    ]
+}

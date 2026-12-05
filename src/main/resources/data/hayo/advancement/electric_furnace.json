@@ -1,38 +1,38 @@
 {
-  "parent": "hayo:circuit",
-  "hayo:always_visible": true,
-  "hayo:position": {
-    "x": 4,
-    "y": 3.5
-  },
-  "hayo:tooltip_component": {
-    "type": "hayo:recipe",
-    "recipe_id": "hayo:crafting/electric_furnace"
-  },
-  "display": {
-    "icon": "hayo:electric_furnace",
-    "title": {
-      "translate": "advancements.hayo.electric_furnace.title"
+    "parent": "hayo:circuit",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 4,
+        "y": 5.0
     },
-    "description": {
-      "translate": "advancements.hayo.electric_furnace.description"
-    }
-  },
-  "criteria": {
-    "electric_furnace": {
-      "conditions": {
-        "items": [
-          {
-            "items": "hayo:electric_furnace"
-          }
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:crafting/electric_furnace"
+    },
+    "display": {
+        "icon": "hayo:electric_furnace",
+        "title": {
+            "translate": "advancements.hayo.electric_furnace.title"
+        },
+        "description": {
+            "translate": "advancements.hayo.electric_furnace.description"
+        }
+    },
+    "criteria": {
+        "electric_furnace": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:electric_furnace"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "electric_furnace"
         ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    }
-  },
-  "requirements": [
-    [
-      "electric_furnace"
     ]
-  ]
 }

@@ -1,0 +1,38 @@
+{
+    "parent": "hayo:electric_furnace",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 5,
+        "y": 5.5
+    },
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:crafting/smoking_upgrade"
+    },
+    "display": {
+        "icon": "hayo:smoking_upgrade",
+        "title": {
+            "translate": "advancements.hayo.smoking_upgrade.title"
+        },
+        "description": {
+            "translate": "advancements.hayo.smoking_upgrade.description"
+        }
+    },
+    "criteria": {
+        "smoking_upgrade": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:smoking_upgrade"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "smoking_upgrade"
+        ]
+    ]
+}

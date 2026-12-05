@@ -50,17 +50,22 @@ public record ShapelessCraftingClientTooltip(
 
             var ingredient = this.display.ingredients().get(index);
             var stacks = ingredient.resolveForStacks(context);
-            var stack = stacks.get(slotTime % stacks.size());
+            if (!stacks.isEmpty()) {
+                var stack = stacks.get(slotTime % stacks.size());
 
-            graphics.fakeItem(stack, x + 4 + column * 20, y + 5 + row * 20, index);
-            graphics.itemDecorations(font, stack, x + 4 + column * 20, y + 5 + row * 20);
+                graphics.fakeItem(stack, x + 4 + column * 20, y + 5 + row * 20, index);
+                graphics.itemDecorations(font, stack, x + 4 + column * 20, y + 5 + row * 20);
+            }
         }
 
         var result = this.display.result();
         var stacks = result.resolveForStacks(context);
-        var stack = stacks.get(slotTime % stacks.size());
 
-        graphics.fakeItem(stack, x + 101, y + 25);
-        graphics.itemDecorations(font, stack, x + 101, y + 25);
+        if (!stacks.isEmpty()) {
+            var stack = stacks.get(slotTime % stacks.size());
+
+            graphics.fakeItem(stack, x + 101, y + 25);
+            graphics.itemDecorations(font, stack, x + 101, y + 25);
+        }
     }
 }

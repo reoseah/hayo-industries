@@ -1,0 +1,38 @@
+{
+    "parent": "hayo:circuit",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 4,
+        "y": 7.5
+    },
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:crafting/extractor"
+    },
+    "display": {
+        "icon": "hayo:extractor",
+        "title": {
+            "translate": "advancements.hayo.extractor.title"
+        },
+        "description": {
+            "translate": "advancements.hayo.extractor.description"
+        }
+    },
+    "criteria": {
+        "extractor": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:extractor"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "extractor"
+        ]
+    ]
+}

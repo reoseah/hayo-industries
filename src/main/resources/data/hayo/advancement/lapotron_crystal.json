@@ -1,0 +1,38 @@
+{
+    "parent": "hayo:energy_crystal",
+    "hayo:always_visible": true,
+    "hayo:position": {
+        "x": 3,
+        "y": 0.0
+    },
+    "hayo:tooltip_component": {
+        "type": "hayo:recipe",
+        "recipe_id": "hayo:crafting/lapotron_crystal"
+    },
+    "display": {
+        "icon": "hayo:lapotron_crystal",
+        "title": {
+            "translate": "advancements.hayo.lapotron_crystal.title"
+        },
+        "description": {
+            "translate": "advancements.hayo.lapotron_crystal.description"
+        }
+    },
+    "criteria": {
+        "lapotron_crystal": {
+            "conditions": {
+                "items": [
+                    {
+                        "items": "hayo:lapotron_crystal"
+                    }
+                ]
+            },
+            "trigger": "minecraft:inventory_changed"
+        }
+    },
+    "requirements": [
+        [
+            "lapotron_crystal"
+        ]
+    ]
+}
