@@ -1,5 +1,5 @@
 {
-    "parent": "hayo:quadruple_power_cable",
+    "parent": "hayo:heavy_power_cable",
     "hayo:always_visible": true,
     "hayo:position": {
         "x": 2,

@@ -7,25 +7,25 @@
     },
     "hayo:tooltip_component": {
         "type": "hayo:recipe",
-        "recipe_id": "hayo:crafting/quadruple_power_cable"
+        "recipe_id": "hayo:crafting/heavy_power_cable"
     },
     "display": {
-        "icon": "hayo:quadruple_power_cable",
+        "icon": "hayo:heavy_power_cable",
         "title": {
-            "translate": "advancements.hayo.quadruple_power_cable.title"
+            "translate": "advancements.hayo.heavy_power_cable.title"
         },
         "description": [
             {
-                "translate": "advancements.hayo.quadruple_power_cable.description"
+                "translate": "advancements.hayo.heavy_power_cable.description"
             }
         ]
     },
     "criteria": {
-        "quadruple_power_cable": {
+        "heavy_power_cable": {
             "conditions": {
                 "items": [
                     {
-                        "items": "hayo:quadruple_power_cable"
+                        "items": "hayo:heavy_power_cable"
                     }
                 ]
             },
@@ -34,7 +34,7 @@
     },
     "requirements": [
         [
-            "quadruple_power_cable"
+            "heavy_power_cable"
         ]
     ]
 }

@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "hayo:quadruple_power_cable"
+          "name": "hayo:heavy_power_cable"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "hayo:blocks/quadruple_power_cable"
+  "random_sequence": "hayo:blocks/heavy_power_cable"
 }

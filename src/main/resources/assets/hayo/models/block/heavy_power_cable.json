@@ -2,7 +2,7 @@
   "parent": "block/block",
   "textures": {
     "particle": "#texture",
-    "texture": "hayo:block/quadruple_power_cable_end"
+    "texture": "hayo:block/heavy_power_cable_end"
   },
   "elements": [
     {

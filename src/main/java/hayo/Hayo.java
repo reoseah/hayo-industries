@@ -214,7 +214,7 @@ public class Hayo {
         public static final Block MFSU = register("mfsu", MfsuBlock::new, MACHINE_PROPS);
 
         public static final CableBlock POWER_CABLE = register("power_cable", properties -> new CableBlock(32, 2, properties), BlockBehaviour.Properties.of().strength(.5F, 3).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED));
-        public static final CableBlock QUADRUPLE_POWER_CABLE = register("quadruple_power_cable", properties -> new CableBlock(128, 3, properties), BlockBehaviour.Properties.of().strength(.75F, 6).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED));
+        public static final CableBlock HEAVY_POWER_CABLE = register("heavy_power_cable", properties -> new CableBlock(128, 3, properties), BlockBehaviour.Properties.of().strength(.75F, 6).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED));
         public static final CableBlock ENERGY_BUS = register("energy_bus", properties -> new CableBlock(512, 5, properties), BlockBehaviour.Properties.of().strength(1F, 15).sound(SoundType.METAL).pushReaction(PushReaction.POPPED));
 
         public static final Block RUBBER_LOG = register("rubber_log", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.PODZOL, SoundType.WOOD));
@@ -323,7 +323,7 @@ public class Hayo {
         public static final Item MFSU = registerBlock(Blocks.MFSU, new Item.Properties().rarity(Rarity.RARE));
 
         public static final Item POWER_CABLE = registerBlock(Blocks.POWER_CABLE, HayoBlockItem::new);
-        public static final Item QUANDRUPLE_POWER_CABLE = registerBlock(Blocks.QUADRUPLE_POWER_CABLE, HayoBlockItem::new);
+        public static final Item QUANDRUPLE_POWER_CABLE = registerBlock(Blocks.HEAVY_POWER_CABLE, HayoBlockItem::new);
         public static final Item ENERGY_BUS = registerBlock(Blocks.ENERGY_BUS, HayoBlockItem::new);
 
         public static final Item RUBBER_LOG = registerBlock(Blocks.RUBBER_LOG);
