@@ -14,7 +14,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.advancements.AdvancementVisibilityEvaluator;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -23,6 +22,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public sealed interface HayoAdvancementManager permits HayoAdvancementManager.ResourceLoader, HayoAdvancementManager.SynchronizedData {
+
     Map<Identifier, HayoAdvancementData> entries();
 
     static HayoAdvancementManager instance() {
@@ -37,42 +37,24 @@ public sealed interface HayoAdvancementManager permits HayoAdvancementManager.Re
         Impl.instance = ResourceLoader.INSTANCE;
     }
 
-    static boolean overrideVisibility(AdvancementNode advancementNode, AdvancementVisibilityEvaluator.Output output) {
-        try {
-            var root = advancementNode.root();
-            if (root.holder().id().equals(Hayo.modId("root"))) {
-                var extraData = instance().entries();
+    static boolean isAlwaysVisible(AdvancementNode node) {
+        var entries = instance().entries();
 
-                var queue = new ArrayDeque<>(List.of(root));
-                while (!queue.isEmpty()) {
-                    var node = queue.removeLast();
-                    var data = extraData.get(node.holder().id());
+        var id = node.holder().id();
+        var data = entries.get(id);
 
-                    if (data != null && data.alwaysVisible()) {
-                        output.accept(node, true);
-                    }
-
-                    // vanilla advancements are a tree, so this will never visit same node again
-                    // the method return is typed as Iterable, but the actual type is a HashSet
-                    queue.addAll((Collection<? extends AdvancementNode>) node.children());
-                }
-                return true;
-            }
-        } catch (Exception e) {
-            Hayo.LOGGER.error("Failed to override advancement visibility", e);
-        }
-        return false;
+        return data != null && data.alwaysVisible();
     }
 
     static void repositionNodes(Map<Identifier, AdvancementNode> nodes) {
         try {
-            var extraData = instance().entries();
+            var entries = instance().entries();
             var root = nodes.get(Hayo.modId("root"));
 
             var queue = new ArrayDeque<>(List.of(root));
             while (!queue.isEmpty()) {
                 var node = queue.removeLast();
-                var data = extraData.get(node.holder().id());
+                var data = entries.get(node.holder().id());
 
                 if (data != null && data.position().isPresent()) {
                     float scale = 1F + (1F / 28F);
