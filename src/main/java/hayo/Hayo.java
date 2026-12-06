@@ -41,7 +41,6 @@ import hayo.features.solar_panel.SolarPanelBlockEntity;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -115,16 +114,23 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 
 import static net.minecraft.world.item.Items.BUCKET;
+import static net.minecraft.world.level.block.Blocks.leavesProperties;
 import static net.minecraft.world.level.block.Blocks.logProperties;
 
 // TODO: 26.3 port: make rubber logs/planks/etc a furnace fuel again
 // TODO: fix full quantum armor preventing /kill command from working
 // TODO: make quantum plating and armor drop in world not burn in fire or lava?
+// TODO: creative generator/energy storage/sink with statistics
+// TODO: creative/modpack-endgame-thing machine upgrade
 public class Hayo {
     public static final String MOD_ID = "hayo";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public static final CreativeModeTab TAB = FabricCreativeModeTab.builder().title(Component.translatable("itemGroup.hayo")).icon(() -> new ItemStack(Blocks.ELECTRIC_FURNACE)).build();
+    public static final CreativeModeTab TAB = FabricCreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.hayo"))
+            .icon(() -> new ItemStack(Blocks.ELECTRIC_FURNACE))
+            .displayItems(Hayo.Items::generateDisplayItems)
+            .build();
 
     public static final TreeGrower RUBBER_TREE = new TreeGrower(
             "hayo:rubber_tree",
@@ -151,6 +157,7 @@ public class Hayo {
         StructureTypes.initialize();
         StructurePieceTypes.initialize();
         SoundEvents.initialize();
+        PacketPayloads.initialize();
 
         BiomeModifications.create(modId("rubber_tree_patch")).add(
                 ModificationPhase.ADDITIONS,
@@ -216,7 +223,7 @@ public class Hayo {
         public static final Block RUBBER_WOOD = register("rubber_wood", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD));
         public static final Block STRIPPED_RUBBER_LOG = register("stripped_rubber_log", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD));
         public static final Block STRIPPED_RUBBER_WOOD = register("stripped_rubber_wood", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD));
-        public static final Block RUBBER_LEAVES = register("rubber_leaves", properties -> new RubberLeavesBlock(0.01F, properties), net.minecraft.world.level.block.Blocks.leavesProperties(SoundType.GRASS));
+        public static final Block RUBBER_LEAVES = register("rubber_leaves", properties -> new RubberLeavesBlock(0.01F, properties), leavesProperties(SoundType.GRASS));
         public static final Block RUBBER_SAPLING = register("rubber_sapling", properties -> new SaplingBlock(RUBBER_TREE, properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED));
 
         public static final BlockBehaviour.Properties RUBBER_PROPERTIES = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava();
@@ -269,8 +276,7 @@ public class Hayo {
         }
 
         private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties properties) {
-            var key = ResourceKey.create(Registries.BLOCK, modId(name));
-
+            var key = modKey(Registries.BLOCK, name);
             return Registry.register(BuiltInRegistries.BLOCK, key, constructor.apply(properties.setId(key)));
         }
     }
@@ -612,147 +618,6 @@ public class Hayo {
         );
 
         public static void initialize() {
-            CreativeModeTabEvents.modifyOutputEvent(modKey(Registries.CREATIVE_MODE_TAB, "main")).register((entries) -> {
-                entries.accept(ELECTRIC_FURNACE);
-                entries.accept(MACERATOR);
-                entries.accept(COMPRESSOR);
-                entries.accept(EXTRACTOR);
-                entries.accept(MATTER_GENERATOR);
-                entries.accept(SOLID_FLUID_REACTOR);
-
-                entries.accept(GENERATOR);
-                entries.accept(GEOTHERMAL_GENERATOR);
-                entries.accept(SOLAR_PANEL);
-
-                entries.accept(BATBOX);
-                entries.accept(MFE);
-                entries.accept(MFSU);
-
-                entries.accept(POWER_CABLE);
-                entries.accept(QUANDRUPLE_POWER_CABLE);
-                entries.accept(ENERGY_BUS);
-
-                entries.accept(RUBBER_LOG);
-                entries.accept(RESIN_PRODUCING_RUBBER_LOG);
-                entries.accept(RUBBER_WOOD);
-                entries.accept(STRIPPED_RUBBER_LOG);
-                entries.accept(STRIPPED_RUBBER_WOOD);
-                entries.accept(RUBBER_LEAVES);
-                entries.accept(RUBBER_SAPLING);
-                entries.accept(RUBBER_PLANKS);
-                entries.accept(RUBBER_STAIRS);
-                entries.accept(RUBBER_SLAB);
-                entries.accept(RUBBER_DOOR);
-
-                entries.accept(IRIDIUM_ORE);
-                entries.accept(DEEPSLATE_IRIDIUM_ORE);
-
-                entries.accept(MACHINE_BLOCK);
-                entries.accept(ADVANCED_MACHINE_BLOCK);
-                entries.accept(REFINED_IRON_BLOCK);
-                entries.accept(SILICON_BRONZE_BLOCK);
-                entries.accept(RAW_SILICON_BLOCK);
-                entries.accept(RAW_IRIDIUM_BLOCK);
-
-                entries.accept(CHIPBOARD);
-                entries.accept(CHIPBOARD_DOOR);
-                entries.accept(REINFORCED_STONE);
-                entries.accept(REINFORCED_STONE_STAIRS);
-                entries.accept(REINFORCED_STONE_SLAB);
-                entries.accept(GLAZED_REINFORCED_STONE);
-                entries.accept(REINFORCED_GLASS);
-                entries.accept(REINFORCED_DOOR);
-                entries.accept(REINFORCED_TRAPDOOR);
-
-                entries.accept(CHEMFUEL_BUCKET);
-
-                entries.accept(WRENCH);
-                entries.accept(SILICON_BRONZE_SWORD);
-                entries.accept(SILICON_BRONZE_SHOVEL);
-                entries.accept(SILICON_BRONZE_PICKAXE);
-                entries.accept(SILICON_BRONZE_AXE);
-                entries.accept(SILICON_BRONZE_HOE);
-                entries.accept(FLAK_CHESTPLATE);
-
-                entries.accept(BATTERY);
-                entries.accept(EnergyComponents.chargedStack(BATTERY));
-                entries.accept(ENERGY_CRYSTAL);
-                entries.accept(EnergyComponents.chargedStack(ENERGY_CRYSTAL));
-                entries.accept(LAPOTRON_CRYSTAL);
-                entries.accept(EnergyComponents.chargedStack(LAPOTRON_CRYSTAL));
-
-                entries.accept(CHAINSAW, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(CHAINSAW));
-                entries.accept(DRILL, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(DRILL));
-                entries.accept(DIAMOND_DRILL, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(DIAMOND_DRILL));
-
-                entries.accept(BATTERY_PACK, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(BATTERY_PACK));
-                entries.accept(ADVANCED_BATTERY_PACK, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(ADVANCED_BATTERY_PACK));
-
-                entries.accept(NANO_HELMET, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(NANO_HELMET));
-                entries.accept(NANO_CHESTPLATE, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(NANO_CHESTPLATE));
-                entries.accept(NANO_LEGGINGS, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(NANO_LEGGINGS));
-                entries.accept(NANO_BOOTS, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(NANO_BOOTS));
-
-                entries.accept(QUANTUM_HELMET, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(QUANTUM_HELMET));
-                entries.accept(QUANTUM_CHESTPLATE, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(QUANTUM_CHESTPLATE));
-                entries.accept(QUANTUM_LEGGINGS, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(QUANTUM_LEGGINGS));
-                entries.accept(QUANTUM_BOOTS, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
-                entries.accept(EnergyComponents.chargedStack(QUANTUM_BOOTS));
-
-                entries.accept(WOOD_DUST);
-                entries.accept(STONE_DUST);
-                entries.accept(COAL_DUST);
-                entries.accept(COPPER_DUST);
-                entries.accept(IRON_DUST);
-                entries.accept(GOLD_DUST);
-                entries.accept(DIAMOND_DUST);
-                entries.accept(ENDER_PEARL_DUST);
-                entries.accept(SILICON_DUST);
-                entries.accept(SILICON_BRONZE_DUST);
-
-                entries.accept(RAW_SILICON);
-                entries.accept(REFINED_IRON_INGOT);
-                entries.accept(SILICON_BRONZE_INGOT);
-                entries.accept(SILICON_BRONZE_NUGGET);
-
-                entries.accept(STICKY_RESIN);
-                entries.accept(RUBBER);
-                entries.accept(COPPER_WIRE);
-                entries.accept(CIRCUIT);
-                entries.accept(ADVANCED_CIRCUIT);
-                entries.accept(MIXED_METAL_INGOT);
-                entries.accept(COMPOSITE_PLATE);
-                entries.accept(CARBON_MESH);
-                entries.accept(CARBON_PLATE);
-                entries.accept(RAW_IRIDIUM_NUGGET);
-                entries.accept(RAW_IRIDIUM);
-                entries.accept(QUANTUM_PLATE);
-                entries.accept(COMPRESSED_PLANTS);
-                entries.accept(CANISTER);
-                entries.accept(CHEMFUEL_CANISTER);
-                entries.accept(NUTRIENT_PASTE);
-
-                entries.accept(OVERCLOCK_UPGRADE);
-                entries.accept(CAPACITOR_UPGRADE);
-                entries.accept(CONFIGURATION_UPGRADE);
-                entries.accept(STREAMLINE_UPGRADE);
-                entries.accept(BLASTING_UPGRADE);
-                entries.accept(SMOKING_UPGRADE);
-                entries.accept(EXOTIC_MATTER_UPGRADE);
-                entries.accept(LIFE_UPGRADE);
-            });
         }
 
         public static Item registerBlock(Block block) {
@@ -786,8 +651,150 @@ public class Hayo {
         }
 
         public static Item registerItem(String name, Function<Item.Properties, Item> constructor, Item.Properties properties) {
-            var key = ResourceKey.create(Registries.ITEM, modId(name));
+            var key = modKey(Registries.ITEM, name);
             return Registry.register(BuiltInRegistries.ITEM, key, constructor.apply(properties.setId(key)));
+        }
+
+        public static void generateDisplayItems(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
+            output.accept(ELECTRIC_FURNACE);
+            output.accept(MACERATOR);
+            output.accept(COMPRESSOR);
+            output.accept(EXTRACTOR);
+            output.accept(MATTER_GENERATOR);
+            output.accept(SOLID_FLUID_REACTOR);
+
+            output.accept(GENERATOR);
+            output.accept(GEOTHERMAL_GENERATOR);
+            output.accept(SOLAR_PANEL);
+
+            output.accept(BATBOX);
+            output.accept(MFE);
+            output.accept(MFSU);
+
+            output.accept(POWER_CABLE);
+            output.accept(QUANDRUPLE_POWER_CABLE);
+            output.accept(ENERGY_BUS);
+
+            output.accept(RUBBER_LOG);
+            output.accept(RESIN_PRODUCING_RUBBER_LOG);
+            output.accept(RUBBER_WOOD);
+            output.accept(STRIPPED_RUBBER_LOG);
+            output.accept(STRIPPED_RUBBER_WOOD);
+            output.accept(RUBBER_LEAVES);
+            output.accept(RUBBER_SAPLING);
+            output.accept(RUBBER_PLANKS);
+            output.accept(RUBBER_STAIRS);
+            output.accept(RUBBER_SLAB);
+            output.accept(RUBBER_DOOR);
+
+            output.accept(IRIDIUM_ORE);
+            output.accept(DEEPSLATE_IRIDIUM_ORE);
+
+            output.accept(MACHINE_BLOCK);
+            output.accept(ADVANCED_MACHINE_BLOCK);
+            output.accept(REFINED_IRON_BLOCK);
+            output.accept(SILICON_BRONZE_BLOCK);
+            output.accept(RAW_SILICON_BLOCK);
+            output.accept(RAW_IRIDIUM_BLOCK);
+
+            output.accept(CHIPBOARD);
+            output.accept(CHIPBOARD_DOOR);
+            output.accept(REINFORCED_STONE);
+            output.accept(REINFORCED_STONE_STAIRS);
+            output.accept(REINFORCED_STONE_SLAB);
+            output.accept(GLAZED_REINFORCED_STONE);
+            output.accept(REINFORCED_GLASS);
+            output.accept(REINFORCED_DOOR);
+            output.accept(REINFORCED_TRAPDOOR);
+
+            output.accept(CHEMFUEL_BUCKET);
+
+            output.accept(WRENCH);
+            output.accept(SILICON_BRONZE_SWORD);
+            output.accept(SILICON_BRONZE_SHOVEL);
+            output.accept(SILICON_BRONZE_PICKAXE);
+            output.accept(SILICON_BRONZE_AXE);
+            output.accept(SILICON_BRONZE_HOE);
+            output.accept(FLAK_CHESTPLATE);
+
+            output.accept(BATTERY);
+            output.accept(EnergyComponents.chargedStack(BATTERY));
+            output.accept(ENERGY_CRYSTAL);
+            output.accept(EnergyComponents.chargedStack(ENERGY_CRYSTAL));
+            output.accept(LAPOTRON_CRYSTAL);
+            output.accept(EnergyComponents.chargedStack(LAPOTRON_CRYSTAL));
+
+            output.accept(CHAINSAW, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(CHAINSAW));
+            output.accept(DRILL, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(DRILL));
+            output.accept(DIAMOND_DRILL, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(DIAMOND_DRILL));
+
+            output.accept(BATTERY_PACK, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(BATTERY_PACK));
+            output.accept(ADVANCED_BATTERY_PACK, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(ADVANCED_BATTERY_PACK));
+
+            output.accept(NANO_HELMET, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(NANO_HELMET));
+            output.accept(NANO_CHESTPLATE, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(NANO_CHESTPLATE));
+            output.accept(NANO_LEGGINGS, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(NANO_LEGGINGS));
+            output.accept(NANO_BOOTS, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(NANO_BOOTS));
+
+            output.accept(QUANTUM_HELMET, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(QUANTUM_HELMET));
+            output.accept(QUANTUM_CHESTPLATE, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(QUANTUM_CHESTPLATE));
+            output.accept(QUANTUM_LEGGINGS, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(QUANTUM_LEGGINGS));
+            output.accept(QUANTUM_BOOTS, CreativeModeTab.TabVisibility.SEARCH_TAB_ONLY);
+            output.accept(EnergyComponents.chargedStack(QUANTUM_BOOTS));
+
+            output.accept(WOOD_DUST);
+            output.accept(STONE_DUST);
+            output.accept(COAL_DUST);
+            output.accept(COPPER_DUST);
+            output.accept(IRON_DUST);
+            output.accept(GOLD_DUST);
+            output.accept(DIAMOND_DUST);
+            output.accept(ENDER_PEARL_DUST);
+            output.accept(SILICON_DUST);
+            output.accept(SILICON_BRONZE_DUST);
+
+            output.accept(RAW_SILICON);
+            output.accept(REFINED_IRON_INGOT);
+            output.accept(SILICON_BRONZE_INGOT);
+            output.accept(SILICON_BRONZE_NUGGET);
+
+            output.accept(STICKY_RESIN);
+            output.accept(RUBBER);
+            output.accept(COPPER_WIRE);
+            output.accept(CIRCUIT);
+            output.accept(ADVANCED_CIRCUIT);
+            output.accept(MIXED_METAL_INGOT);
+            output.accept(COMPOSITE_PLATE);
+            output.accept(CARBON_MESH);
+            output.accept(CARBON_PLATE);
+            output.accept(RAW_IRIDIUM_NUGGET);
+            output.accept(RAW_IRIDIUM);
+            output.accept(QUANTUM_PLATE);
+            output.accept(COMPRESSED_PLANTS);
+            output.accept(CANISTER);
+            output.accept(CHEMFUEL_CANISTER);
+            output.accept(NUTRIENT_PASTE);
+
+            output.accept(OVERCLOCK_UPGRADE);
+            output.accept(CAPACITOR_UPGRADE);
+            output.accept(CONFIGURATION_UPGRADE);
+            output.accept(STREAMLINE_UPGRADE);
+            output.accept(BLASTING_UPGRADE);
+            output.accept(SMOKING_UPGRADE);
+            output.accept(EXOTIC_MATTER_UPGRADE);
+            output.accept(LIFE_UPGRADE);
         }
     }
 
@@ -966,15 +973,18 @@ public class Hayo {
     public static class PacketPayloads {
         public static final CustomPacketPayload.Type<HayoAdvancementManager.SynchronizePayload> ADVANCEMENT_DATA = registerClientbound("advancement_data", HayoAdvancementManager.SynchronizePayload.STREAM_CODEC);
 
-        private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> registerServerbound(String name, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec) {
+        public static void initialize() {
+        }
+
+        private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> registerServerbound(String name, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
             var type = new CustomPacketPayload.Type<T>(modId(name));
-            PayloadTypeRegistry.serverboundPlay().register(type, streamCodec);
+            PayloadTypeRegistry.serverboundPlay().register(type, codec);
             return type;
         }
 
-        private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> registerClientbound(String name, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec) {
+        private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> registerClientbound(String name, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
             var type = new CustomPacketPayload.Type<T>(modId(name));
-            PayloadTypeRegistry.clientboundPlay().register(type, streamCodec);
+            PayloadTypeRegistry.clientboundPlay().register(type, codec);
             return type;
         }
     }
