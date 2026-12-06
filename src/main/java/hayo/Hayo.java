@@ -119,7 +119,6 @@ import static net.minecraft.world.level.block.Blocks.logProperties;
 
 // TODO: 26.3 port: make rubber logs/planks/etc a furnace fuel again
 // TODO: fix full quantum armor preventing /kill command from working
-// TODO: make quantum plating and armor drop in world not burn in fire or lava?
 // TODO: creative generator/energy storage/sink with statistics
 // TODO: creative/modpack-endgame-thing machine upgrade
 public class Hayo {
@@ -479,6 +478,7 @@ public class Hayo {
             return new Item.Properties()
                     .stacksTo(1)
                     .rarity(Rarity.RARE)
+                    .fireResistant()
                     .component(DataComponents.EQUIPPABLE, Equippable.builder(type.getSlot())
                             .setAsset(modKey(EquipmentAssets.ROOT_ID, "quantum"))
                             .build())
