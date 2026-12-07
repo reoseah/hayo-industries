@@ -170,15 +170,6 @@ public class Hayo {
                             .addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, feature);
                 }
         );
-        BiomeModifications.create(modId("iridium_ore")).add(
-                ModificationPhase.ADDITIONS,
-                BiomeSelectors.tag(BiomeTags.IS_OVERWORLD),
-                (_, modificationCtx) -> {
-                    var feature = modKey(Registries.PLACED_FEATURE, "iridium_ore");
-                    modificationCtx.getGenerationSettings()
-                            .addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, feature);
-                }
-        );
 
         DataResourceLoader.get().registerReloadListener(modId("advancement_attachment"), HayoAdvancementManager.ResourceLoader.INSTANCE);
         ServerPlayConnectionEvents.JOIN.register((listener, sender, server) -> sender.sendPacket(HayoAdvancementManager.ResourceLoader.createPacket()));
@@ -231,15 +222,11 @@ public class Hayo {
         public static final Block RUBBER_SLAB = register("rubber_slab", SlabBlock::new, RUBBER_PROPERTIES);
         public static final Block RUBBER_DOOR = register("rubber_door", props -> new DoorBlock(BlockSetType.OAK, props), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED));
 
-        public static final Block IRIDIUM_ORE = register("iridium_ore", Block::new, BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DIAMOND_ORE));
-        public static final Block DEEPSLATE_IRIDIUM_ORE = register("deepslate_iridium_ore", Block::new, BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DEEPSLATE_DIAMOND_ORE));
-
         public static final Block MACHINE_BLOCK = register("machine_block", Block::new, MACHINE_PROPS);
         public static final Block ADVANCED_MACHINE_BLOCK = register("advanced_machine_block", Block::new, BlockBehaviour.Properties.of().strength(15F).sound(SoundType.METAL).mapColor(MapColor.METAL));
         public static final Block REFINED_IRON_BLOCK = register("refined_iron_block", Block::new, BlockBehaviour.Properties.of().strength(3F).sound(SoundType.METAL).mapColor(MapColor.METAL));
         public static final Block SILICON_BRONZE_BLOCK = register("silicon_bronze_block", Block::new, BlockBehaviour.Properties.of().strength(3F, 15F).sound(SoundType.METAL).mapColor(MapColor.COLOR_ORANGE));
         public static final Block RAW_SILICON_BLOCK = register("raw_silicon_block", Block::new, BlockBehaviour.Properties.of().strength(3F).mapColor(MapColor.COLOR_BLACK));
-        public static final Block RAW_IRIDIUM_BLOCK = register("raw_iridium_block", Block::new, BlockBehaviour.Properties.of().strength(3F).mapColor(MapColor.SNOW));
 
         public static final Block CHIPBOARD = register("chipboard", Block::new, BlockBehaviour.Properties.of().strength(3F).sound(SoundType.WOOD).mapColor(MapColor.WOOD));
         public static final Block CHIPBOARD_DOOR = register("chipboard_door", props -> new DoorBlock(BlockSetType.OAK, props), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED));
@@ -338,15 +325,11 @@ public class Hayo {
         public static final Item RUBBER_SLAB = registerBlock(Blocks.RUBBER_SLAB);
         public static final Item RUBBER_DOOR = registerBlock(Blocks.RUBBER_DOOR);
 
-        public static final Item IRIDIUM_ORE = registerBlock(Blocks.IRIDIUM_ORE);
-        public static final Item DEEPSLATE_IRIDIUM_ORE = registerBlock(Blocks.DEEPSLATE_IRIDIUM_ORE);
-
         public static final Item MACHINE_BLOCK = registerBlock(Blocks.MACHINE_BLOCK);
         public static final Item ADVANCED_MACHINE_BLOCK = registerBlock(Blocks.ADVANCED_MACHINE_BLOCK);
         public static final Item REFINED_IRON_BLOCK = registerBlock(Blocks.REFINED_IRON_BLOCK);
         public static final Item SILICON_BRONZE_BLOCK = registerBlock(Blocks.SILICON_BRONZE_BLOCK);
         public static final Item RAW_SILICON_BLOCK = registerBlock(Blocks.RAW_SILICON_BLOCK);
-        public static final Item RAW_IRIDIUM_BLOCK = registerBlock(Blocks.RAW_IRIDIUM_BLOCK);
 
         public static final Item CHIPBOARD = registerBlock(Blocks.CHIPBOARD);
         public static final Item CHIPBOARD_DOOR = registerBlock(Blocks.CHIPBOARD_DOOR);
@@ -509,6 +492,7 @@ public class Hayo {
         public static final Item GOLD_DUST = registerItem("gold_dust");
         public static final Item DIAMOND_DUST = registerItem("diamond_dust");
         public static final Item ENDER_PEARL_DUST = registerItem("ender_pearl_dust");
+        public static final Item NETHERITE_SCRAP_DUST = registerItem("netherite_scrap_dust");
         public static final Item SILICON_DUST = registerItem("silicon_dust");
         public static final Item SILICON_BRONZE_DUST = registerItem("silicon_bronze_dust");
 
@@ -687,15 +671,11 @@ public class Hayo {
             output.accept(RUBBER_SLAB);
             output.accept(RUBBER_DOOR);
 
-            output.accept(IRIDIUM_ORE);
-            output.accept(DEEPSLATE_IRIDIUM_ORE);
-
             output.accept(MACHINE_BLOCK);
             output.accept(ADVANCED_MACHINE_BLOCK);
             output.accept(REFINED_IRON_BLOCK);
             output.accept(SILICON_BRONZE_BLOCK);
             output.accept(RAW_SILICON_BLOCK);
-            output.accept(RAW_IRIDIUM_BLOCK);
 
             output.accept(CHIPBOARD);
             output.accept(CHIPBOARD_DOOR);
@@ -762,6 +742,7 @@ public class Hayo {
             output.accept(GOLD_DUST);
             output.accept(DIAMOND_DUST);
             output.accept(ENDER_PEARL_DUST);
+            output.accept(NETHERITE_SCRAP_DUST);
             output.accept(SILICON_DUST);
             output.accept(SILICON_BRONZE_DUST);
 

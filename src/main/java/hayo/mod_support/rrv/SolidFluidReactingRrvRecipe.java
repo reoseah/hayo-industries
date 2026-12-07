@@ -150,9 +150,9 @@ public class SolidFluidReactingRrvRecipe implements ReliableClientRecipe {
             float chance = result.chance();
 
             if (chance != 1F) {
-                int x = 88 + (i / 3) * 18;
-                int y = 5 + (i % 3) * 18;
-                graphics.fakeItem(result.template().create(), x, y);
+                int x = 87 + (i / 3) * 18;
+                int y = 4 + (i % 3) * 18;
+                graphics.fakeItem(result.template().create(), x + 1, y + 1);
 
                 var subscriptChance = Component.translatable("hayo.subscript_chance", StringUtils.toSubscriptDigits(chance));
                 int chanceWidth = font.width(subscriptChance);

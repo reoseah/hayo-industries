@@ -1,19 +1,20 @@
 {
   "type": "hayo:solid_fluid_reacting",
-  "item_ingredient": "#c:ores/iridium",
+  "item_ingredient": "#c:dusts/netherite_scrap",
   "fluid_ingredient": {
     "id": [
       "minecraft:water"
     ],
-    "amount": 1000
+    "amount": 500
   },
   "item_results": [
     {
-      "id": "hayo:raw_iridium",
+      "id": "hayo:raw_iridium_nugget",
       "count": 1
     },
     {
-      "id": "hayo:stone_dust"
+      "id": "hayo:raw_iridium_nugget",
+      "chance": 0.5
     }
   ],
   "fluid_result": null,
