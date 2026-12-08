@@ -1,7 +1,7 @@
 package hayo;
 
 import hayo.features.BatteryPackRenderer;
-import hayo.features.EnergyArmorRenderer;
+import hayo.features.energy_armor.EnergyArmorRenderer;
 import hayo.features.advancements.*;
 import hayo.features.energy_storage.EnergyStorageScreen;
 import hayo.features.generator.GeneratorScreen;

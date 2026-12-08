@@ -4,13 +4,17 @@ import com.mojang.serialization.MapCodec;
 import hayo.common.item.HayoBlockItem;
 import hayo.common.item.SimpleElectricItem;
 import hayo.common.item.UpgradeItem;
-import hayo.energy.item.*;
+import hayo.energy.item.AttributesWhenCharged;
+import hayo.energy.item.EnergyComponents;
+import hayo.energy.item.EnergyStorage;
+import hayo.energy.item.EnergyTool;
 import hayo.features.ChemfuelFluid;
 import hayo.features.WrenchItem;
 import hayo.features.advancements.HayoAdvancementManager;
 import hayo.features.advancements.HayoTooltipComponent;
 import hayo.features.advancements.RecipeTooltip;
 import hayo.features.cable.CableBlock;
+import hayo.features.energy_armor.EnergyArmor;
 import hayo.features.energy_storage.*;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
 import hayo.features.fluid_stack.FluidFillingRecipe;
@@ -276,6 +280,11 @@ public class Hayo {
     }
 
     public static class Components {
+        public static final DataComponentType<EnergyArmor> ENERGY_ARMOR = DataComponentType.<EnergyArmor>builder() //
+                .persistent(EnergyArmor.CODEC) //
+                .networkSynchronized(EnergyArmor.STREAM_CODEC) //
+                .build();
+
         public static final DataComponentType<Integer> DAMAGE_REDUCTION = register("damage_reduction",
                 DataComponentType.<Integer>builder()
                         .persistent(ExtraCodecs.intRange(0, 100))
@@ -449,7 +458,7 @@ public class Hayo {
                             .build())
                     .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(100_000, 128))
                     .component(EnergyComponents.ATTRIBUTES_WHEN_CHARGED, AttributesWhenCharged.armor(type, armor, 3, 100))
-                    .component(EnergyComponents.ENERGY_ARMOR, new EnergyArmor(100));
+                    .component(Components.ENERGY_ARMOR, new EnergyArmor(100));
         }
 
         public static final Item NANO_HELMET = registerItem("nano_helmet", SimpleElectricItem::new, nanoArmorProperties(ArmorType.HELMET, 3));
@@ -467,13 +476,13 @@ public class Hayo {
                             .build())
                     .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(1_000_000, 512))
                     .component(EnergyComponents.ATTRIBUTES_WHEN_CHARGED, AttributesWhenCharged.armor(type, armor, 4, 100))
-                    .component(EnergyComponents.ENERGY_ARMOR, new EnergyArmor(200))
+                    .component(Components.ENERGY_ARMOR, new EnergyArmor(200))
                     .component(Components.DAMAGE_REDUCTION, damageReduction);
         }
 
         public static final Item QUANTUM_HELMET = registerItem("quantum_helmet", SimpleElectricItem::new, quantumArmorProperties(ArmorType.HELMET, 3, 15));
-        public static final Item QUANTUM_CHESTPLATE = registerItem("quantum_chestplate", SimpleElectricItem::new, quantumArmorProperties(ArmorType.CHESTPLATE, 8, 60));
-        public static final Item QUANTUM_LEGGINGS = registerItem("quantum_leggings", SimpleElectricItem::new, quantumArmorProperties(ArmorType.LEGGINGS, 6, 40));
+        public static final Item QUANTUM_CHESTPLATE = registerItem("quantum_chestplate", SimpleElectricItem::new, quantumArmorProperties(ArmorType.CHESTPLATE, 8, 45));
+        public static final Item QUANTUM_LEGGINGS = registerItem("quantum_leggings", SimpleElectricItem::new, quantumArmorProperties(ArmorType.LEGGINGS, 6, 25));
         public static final Item QUANTUM_BOOTS = registerItem("quantum_boots", SimpleElectricItem::new, quantumArmorProperties(ArmorType.BOOTS, 3, 15));
 
         public static final Item WOOD_DUST = registerItem("wood_dust", new Item.Properties()

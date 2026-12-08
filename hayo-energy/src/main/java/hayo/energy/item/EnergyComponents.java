@@ -41,11 +41,6 @@ public class EnergyComponents {
             .networkSynchronized(EnergyTool.STREAM_CODEC) //
             .build();
 
-    public static final DataComponentType<EnergyArmor> ENERGY_ARMOR = DataComponentType.<EnergyArmor>builder() //
-            .persistent(EnergyArmor.CODEC) //
-            .networkSynchronized(EnergyArmor.STREAM_CODEC) //
-            .build();
-
     public static final DataComponentType<Unit> CHARGES_INVENTORY = DataComponentType.<Unit>builder() //
             .persistent(Unit.CODEC) //
             .networkSynchronized(Unit.STREAM_CODEC) //

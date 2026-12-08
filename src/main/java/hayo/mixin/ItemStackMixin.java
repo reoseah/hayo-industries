@@ -22,9 +22,13 @@ public abstract class ItemStackMixin implements DataComponentHolder {
     @Inject(method = "addAttributeTooltips", at = @At("RETURN"))
     private void addAttributeTooltips(Consumer<Component> consumer, TooltipDisplay display, @Nullable Player player, CallbackInfo ci) {
         if (display.shows(DataComponents.ATTRIBUTE_MODIFIERS)) {
+            var energyArmor = this.get(Hayo.Components.ENERGY_ARMOR);
+            if (energyArmor != null && energyArmor.energyPerDamage() != 0) {
+                consumer.accept(Component.translatable("hayo.energy_per_damage", energyArmor.energyPerDamage()).withStyle(ChatFormatting.DARK_AQUA));
+            }
+
             int damageReduction = this.getOrDefault(Hayo.Components.DAMAGE_REDUCTION, 0);
             int energy = this.getOrDefault(EnergyComponents.ENERGY, 0);
-            var energyArmor = this.get(EnergyComponents.ENERGY_ARMOR);
             if (damageReduction > 0 && energyArmor != null && energy > energyArmor.energyPerDamage()) {
                 consumer.accept(Component.translatable("hayo.damage_reduction", damageReduction).withStyle(ChatFormatting.DARK_AQUA));
             }

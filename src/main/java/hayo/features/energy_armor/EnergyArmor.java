@@ -1,4 +1,4 @@
-package hayo.energy.item;
+package hayo.features.energy_armor;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
