@@ -3,9 +3,7 @@
   "package": "hayo.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "AdvancementVisibilityEvaluatorMixin",
-    "ItemStackMixin",
-    "LivingEntityMixin"
+    "AdvancementVisibilityEvaluatorMixin"
   ],
   "client": [
     "client.AdvancementTabMixin",

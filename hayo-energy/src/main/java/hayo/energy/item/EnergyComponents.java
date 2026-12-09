@@ -31,6 +31,11 @@ public class EnergyComponents {
             .networkSynchronized(Unit.STREAM_CODEC) //
             .build();
 
+    public static final DataComponentType<ElectricArmor> ELECTRIC_ARMOR = DataComponentType.<ElectricArmor>builder() //
+            .persistent(ElectricArmor.CODEC.codec()) //
+            .networkSynchronized(ElectricArmor.STREAM_CODEC) //
+            .build();
+
     public static final DataComponentType<AttributesWhenCharged> ATTRIBUTES_WHEN_CHARGED = DataComponentType.<AttributesWhenCharged>builder() //
             .persistent(AttributesWhenCharged.CODEC) //
             .networkSynchronized(AttributesWhenCharged.STREAM_CODEC) //

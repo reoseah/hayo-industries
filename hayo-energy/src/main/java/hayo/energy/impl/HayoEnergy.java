@@ -42,6 +42,7 @@ public class HayoEnergy {
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, modId("stores_energy"), EnergyComponents.STORES_ENERGY);
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, modId("energy"), EnergyComponents.ENERGY);
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, modId("charges_blocks"), EnergyComponents.CHARGES_BLOCKS);
+        Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, modId("electric_armor"), EnergyComponents.ELECTRIC_ARMOR);
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, modId("charged_attributes"), EnergyComponents.ATTRIBUTES_WHEN_CHARGED);
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, modId("energy_tool"), EnergyComponents.ENERGY_TOOL);
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, modId("charges_inventory"), EnergyComponents.CHARGES_INVENTORY);

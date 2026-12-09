@@ -4,17 +4,13 @@ import com.mojang.serialization.MapCodec;
 import hayo.common.item.HayoBlockItem;
 import hayo.common.item.SimpleElectricItem;
 import hayo.common.item.UpgradeItem;
-import hayo.energy.item.AttributesWhenCharged;
-import hayo.energy.item.EnergyComponents;
-import hayo.energy.item.EnergyStorage;
-import hayo.energy.item.EnergyTool;
+import hayo.energy.item.*;
 import hayo.features.ChemfuelFluid;
 import hayo.features.WrenchItem;
 import hayo.features.advancements.HayoAdvancementManager;
 import hayo.features.advancements.HayoTooltipComponent;
 import hayo.features.advancements.RecipeTooltip;
 import hayo.features.cable.CableBlock;
-import hayo.features.energy_armor.EnergyArmor;
 import hayo.features.energy_storage.*;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
 import hayo.features.fluid_stack.FluidFillingRecipe;
@@ -150,6 +146,7 @@ public class Hayo {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, modId("main"), TAB);
 
         Blocks.initialize();
+        Components.initialize();
         Items.initialize();
         BlockEntityTypes.initialize();
         Fluids.initialize();
@@ -280,10 +277,6 @@ public class Hayo {
     }
 
     public static class Components {
-        public static final DataComponentType<EnergyArmor> ENERGY_ARMOR = DataComponentType.<EnergyArmor>builder() //
-                .persistent(EnergyArmor.CODEC) //
-                .networkSynchronized(EnergyArmor.STREAM_CODEC) //
-                .build();
 
         public static final DataComponentType<Integer> DAMAGE_REDUCTION = register("damage_reduction",
                 DataComponentType.<Integer>builder()
@@ -297,6 +290,9 @@ public class Hayo {
 
         public static <T> DataComponentType<T> register(String name, DataComponentType.Builder<T> builder) {
             return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, modId(name), builder.build());
+        }
+
+        public static void initialize() {
         }
     }
 
@@ -457,16 +453,15 @@ public class Hayo {
                             .setAsset(modKey(EquipmentAssets.ROOT_ID, "nano"))
                             .build())
                     .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(100_000, 128))
-                    .component(EnergyComponents.ATTRIBUTES_WHEN_CHARGED, AttributesWhenCharged.armor(type, armor, 3, 100))
-                    .component(Components.ENERGY_ARMOR, new EnergyArmor(100));
+                    .component(EnergyComponents.ELECTRIC_ARMOR, new ElectricArmor(type.getSlot(), armor, 100));
         }
 
-        public static final Item NANO_HELMET = registerItem("nano_helmet", SimpleElectricItem::new, nanoArmorProperties(ArmorType.HELMET, 3));
-        public static final Item NANO_CHESTPLATE = registerItem("nano_chestplate", SimpleElectricItem::new, nanoArmorProperties(ArmorType.CHESTPLATE, 8));
-        public static final Item NANO_LEGGINGS = registerItem("nano_leggings", SimpleElectricItem::new, nanoArmorProperties(ArmorType.LEGGINGS, 6));
-        public static final Item NANO_BOOTS = registerItem("nano_boots", SimpleElectricItem::new, nanoArmorProperties(ArmorType.BOOTS, 3));
+        public static final Item NANO_HELMET = registerItem("nano_helmet", SimpleElectricItem::new, nanoArmorProperties(ArmorType.HELMET, 12));
+        public static final Item NANO_CHESTPLATE = registerItem("nano_chestplate", SimpleElectricItem::new, nanoArmorProperties(ArmorType.CHESTPLATE, 36));
+        public static final Item NANO_LEGGINGS = registerItem("nano_leggings", SimpleElectricItem::new, nanoArmorProperties(ArmorType.LEGGINGS, 20));
+        public static final Item NANO_BOOTS = registerItem("nano_boots", SimpleElectricItem::new, nanoArmorProperties(ArmorType.BOOTS, 12));
 
-        private static Item.Properties quantumArmorProperties(ArmorType type, int armor, int damageReduction) {
+        private static Item.Properties quantumArmorProperties(ArmorType type, int damageReduction) {
             return new Item.Properties()
                     .stacksTo(1)
                     .rarity(Rarity.RARE)
@@ -475,15 +470,13 @@ public class Hayo {
                             .setAsset(modKey(EquipmentAssets.ROOT_ID, "quantum"))
                             .build())
                     .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(1_000_000, 512))
-                    .component(EnergyComponents.ATTRIBUTES_WHEN_CHARGED, AttributesWhenCharged.armor(type, armor, 4, 100))
-                    .component(Components.ENERGY_ARMOR, new EnergyArmor(200))
-                    .component(Components.DAMAGE_REDUCTION, damageReduction);
+                    .component(EnergyComponents.ELECTRIC_ARMOR, new ElectricArmor(type.getSlot(), damageReduction, 200));
         }
 
-        public static final Item QUANTUM_HELMET = registerItem("quantum_helmet", SimpleElectricItem::new, quantumArmorProperties(ArmorType.HELMET, 3, 15));
-        public static final Item QUANTUM_CHESTPLATE = registerItem("quantum_chestplate", SimpleElectricItem::new, quantumArmorProperties(ArmorType.CHESTPLATE, 8, 45));
-        public static final Item QUANTUM_LEGGINGS = registerItem("quantum_leggings", SimpleElectricItem::new, quantumArmorProperties(ArmorType.LEGGINGS, 6, 25));
-        public static final Item QUANTUM_BOOTS = registerItem("quantum_boots", SimpleElectricItem::new, quantumArmorProperties(ArmorType.BOOTS, 3, 15));
+        public static final Item QUANTUM_HELMET = registerItem("quantum_helmet", SimpleElectricItem::new, quantumArmorProperties(ArmorType.HELMET, 15));
+        public static final Item QUANTUM_CHESTPLATE = registerItem("quantum_chestplate", SimpleElectricItem::new, quantumArmorProperties(ArmorType.CHESTPLATE, 45));
+        public static final Item QUANTUM_LEGGINGS = registerItem("quantum_leggings", SimpleElectricItem::new, quantumArmorProperties(ArmorType.LEGGINGS, 25));
+        public static final Item QUANTUM_BOOTS = registerItem("quantum_boots", SimpleElectricItem::new, quantumArmorProperties(ArmorType.BOOTS, 15));
 
         public static final Item WOOD_DUST = registerItem("wood_dust", new Item.Properties()
                 .component(DataComponents.COOKING_FUEL, new CookingFuel(

@@ -1,7 +1,6 @@
 package hayo.features.energy_armor;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import hayo.Hayo;
 import hayo.energy.item.EnergyComponents;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -36,8 +35,8 @@ public class EnergyArmorRenderer implements ArmorRenderer {
         nodeCollector.order(1).submitModel(model, state, poseStack, contextModel.renderType(this.texture), light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF, null, 0);
 
         var energy = stack.getOrDefault(EnergyComponents.ENERGY, 0);
-        var threshold = stack.get(Hayo.Components.ENERGY_ARMOR).energyPerDamage();
-        if (energy >= threshold) {
+        var electricArmor = stack.get(EnergyComponents.ELECTRIC_ARMOR);
+        if (electricArmor != null && energy >= electricArmor.energyPerDamage()) {
             nodeCollector.order(2).submitModel(model, state, poseStack, RenderTypes.eyes(this.overlayTexture), light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF, null, 0);
         }
     }
