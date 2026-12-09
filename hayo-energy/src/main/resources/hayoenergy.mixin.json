@@ -1,9 +1,11 @@
 {
   "required": true,
   "package": "hayo.energy.impl.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "ItemStackMixin"
+    "ItemStackMixin",
+    "LivingEntityMixin",
+    "PlayerMixin"
   ],
   "client": [
   ],
