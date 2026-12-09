@@ -172,7 +172,6 @@
   "hayo.upgrades.heat4": "-0.04% Heat per tick when idle",
   "hayo.upgrades.allows_creating_nether_star": " Unlocks special materials",
   "hayo.upgrades.allows_creating_overworld_life": " Unlocks creating life",
-  "hayo.damage_reduction": " %s%% Damage Reduction",
   "hayo.required_upgrade_name": "Requires %s",
   "hayo.millibuckets": "%s mϐ",
   "hayo.millibuckets_with_capacity_and_percentage": "%s / %s mϐ (%s%%)",

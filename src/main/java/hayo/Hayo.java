@@ -118,7 +118,6 @@ import static net.minecraft.world.level.block.Blocks.leavesProperties;
 import static net.minecraft.world.level.block.Blocks.logProperties;
 
 // TODO: 26.3 port: make rubber logs/planks/etc a furnace fuel again
-// TODO: fix full quantum armor preventing /kill command from working
 // TODO: creative generator/energy storage/sink with statistics
 // TODO: creative/modpack-endgame-thing machine upgrade
 public class Hayo {
@@ -277,7 +276,6 @@ public class Hayo {
     }
 
     public static class Components {
-
         public static final DataComponentType<Integer> DAMAGE_REDUCTION = register("damage_reduction",
                 DataComponentType.<Integer>builder()
                         .persistent(ExtraCodecs.intRange(0, 100))
