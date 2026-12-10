@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -42,6 +43,7 @@ public abstract class UpgradableMachineBlockEntity<R extends Recipe<I>, I extend
     protected UpgradableMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, NonNullList<ItemStack> stacks) {
         super(type, pos, state, stacks);
     }
+
 
     @Override
     public int getEnergyCapacity() {
@@ -154,7 +156,7 @@ public abstract class UpgradableMachineBlockEntity<R extends Recipe<I>, I extend
         float extraRecipeCost = 0;
         int extraCapacity = 0;
         boolean hasInductionUpgrade = false;
-        SlotAccessState configuration = null;
+        SlotConfiguration configuration = null;
 
         var upgradeSlots = this.getUpgradeSlots();
         for (int i = upgradeSlots.start(); i < upgradeSlots.end(); i++) {
@@ -171,7 +173,7 @@ public abstract class UpgradableMachineBlockEntity<R extends Recipe<I>, I extend
                 extraCraftingSpeed += 3;
             }
             if (stack.is(Hayo.Items.CONFIGURATION_UPGRADE) && configuration == null) {
-                configuration = stack.getOrDefault(Hayo.Components.SLOT_ACCESS, SlotAccessState.DEFAULT);
+                configuration = stack.getOrDefault(Hayo.Components.SLOT_ACCESS, SlotConfiguration.DEFAULT);
             }
         }
 
@@ -195,10 +197,33 @@ public abstract class UpgradableMachineBlockEntity<R extends Recipe<I>, I extend
 
             var facing = this.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
             for (var side : Direction.values()) {
-                this.configurationCache[side.get3DDataValue()] = configuration.resolve(facing, side);
+                this.configurationCache[side.get3DDataValue()] = configuration.getRotated(facing, side);
             }
         } else if (this.configurationCache != null) {
             this.configurationCache = null;
         }
+    }
+
+    public static boolean handleConfigurationButton(AbstractContainerMenu menu, int buttonId, int upgrade1, int upgrades) {
+        var side = RelativeDirection.values()[buttonId % 6];
+        boolean isRightClick = buttonId >= 6;
+
+        for (int i = upgrade1; i < upgrade1 + upgrades; i++) {
+            var slot = menu.getSlot(i);
+            var stack = slot.getItem();
+
+            if (stack.is(Hayo.Items.CONFIGURATION_UPGRADE)) {
+                var state = stack.getOrDefault(Hayo.Components.SLOT_ACCESS, SlotConfiguration.DEFAULT);
+
+                var newStack = stack.copy();
+                newStack.set(Hayo.Components.SLOT_ACCESS, state.with(side, isRightClick ? state.get(side).previous() : state.get(side).next()));
+                slot.set(newStack);
+                menu.broadcastChanges();
+
+                return true;
+            }
+        }
+
+        return false;
     }
 }

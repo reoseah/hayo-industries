@@ -5,10 +5,12 @@ import hayo.common.HayoSprites;
 import hayo.common.IntRange;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.fluid_stack.HayoFluidRendering;
-import hayo.features.processing_machine.SlotAccessComponent;
+import hayo.features.processing_machine.SlotConfigurationPanel;
 import hayo.features.processing_machine.UpgradeTooltips;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -21,20 +23,17 @@ import java.util.Optional;
 import static hayo.Hayo.ItemTags.SOLID_FLUID_REACTOR_UPGRADES;
 import static hayo.common.HayoSprites.REACTING_ARROW;
 import static hayo.common.HayoSprites.REACTING_ARROW_OVERLAY;
-import static hayo.features.processing_machine.classic.ClassicMachineBlockEntity.UPGRADES;
-import static hayo.features.processing_machine.classic.ClassicMachineBlockEntity.UPGRADE_1;
-import static hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity.FLUID_CAPACITY;
-import static hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity.REACTING_ENERGY_RATE;
+import static hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity.*;
 
 public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidReactorMenu> {
     public static final Identifier BACKGROUND = Hayo.modId("textures/gui/container/solid_fluid_reactor.png");
 
-    protected SlotAccessComponent<?> slotAccess;
+    protected SlotConfigurationPanel slotAccess;
 
     public SolidFluidReactorScreen(SolidFluidReactorMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 230, 166);
 
-        this.slotAccess = new SlotAccessComponent<>(this, new IntRange(SolidFluidReactorBlockEntity.UPGRADE_1, SolidFluidReactorBlockEntity.UPGRADE_1 + SolidFluidReactorBlockEntity.UPGRADES));
+        this.slotAccess = new SlotConfigurationPanel(this, new IntRange(SolidFluidReactorBlockEntity.UPGRADE_1, SolidFluidReactorBlockEntity.UPGRADE_1 + SolidFluidReactorBlockEntity.UPGRADES), 1);
     }
 
     @Override
@@ -46,7 +45,7 @@ public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidR
         this.inventoryLabelX = 35;
         this.inventoryLabelY = this.imageHeight - 93;
 
-        this.slotAccess.init(this.leftPos + this.imageWidth /*- 28*/, this.topPos + /*88*/ 5);
+        this.slotAccess.init(this.leftPos + this.imageWidth, this.topPos + 5);
         this.addRenderableWidget(this.slotAccess);
     }
 
@@ -71,6 +70,12 @@ public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidR
         HayoSprites.blitFillingArrow(graphics, this.leftPos + 164, this.topPos + 36, this.menu.reactorData.resultFillingProgress(), this.menu.reactorData.resultFillingMaxProgress());
 
         HayoSprites.blitRecipeArrow(graphics, this.leftPos + 85, this.topPos + 34, REACTING_ARROW, REACTING_ARROW_OVERLAY, this.menu.data.recipeProgress(), this.menu.data.recipeCost());
+
+        if (this.isHovering(88, 53, 16, 16, mouseX, mouseY)) {
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.SWAP_OVERLAY, this.leftPos + 88, this.topPos + 53, 16, 16);
+        } else {
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.SWAP, this.leftPos + 88, this.topPos + 53, 16, 16);
+        }
     }
 
     @Override
@@ -80,10 +85,21 @@ public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidR
         } else if (this.isHovering(142, 15, 18, 56, mouseX, mouseY)) {
             graphics.setTooltipForNextFrame(this.font, HayoFluidRendering.createTooltip(this.menu.reactorData.resultFluid(), FLUID_CAPACITY), Optional.empty(), mouseX, mouseY);
         } else if (this.isHovering(63, 36, 14, 14, mouseX, mouseY)) {
-            graphics.setTooltipForNextFrame(this.font, UpgradeTooltips.createUpgradableMachineTooltip(this.menu.data, 600, REACTING_ENERGY_RATE), Optional.empty(), mouseX, mouseY);
+            graphics.setTooltipForNextFrame(this.font, UpgradeTooltips.createUpgradableMachineStats(this.menu.data, 600, REACTING_ENERGY_RATE), Optional.empty(), mouseX, mouseY);
+        } else if (this.isHovering(88, 53, 16, 16, mouseX, mouseY)) {
+            graphics.setTooltipForNextFrame(this.font, Component.translatable("hayo.gui.swap_tanks"), mouseX, mouseY);
         } else {
             super.extractTooltip(graphics, mouseX, mouseY);
         }
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (this.isHovering(88, 53, 16, 16, event.x(), event.y())) {
+            Minecraft.getInstance().gameMode.handleInventoryButtonClick(this.menu.containerId, 0);
+        }
+
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
@@ -91,7 +107,7 @@ public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidR
         var tooltip = super.getTooltipFromContainerItem(stack);
 
         if (stack.is(Hayo.ItemTags.UPGRADES)) {
-            UpgradeTooltips.handleUpgradeTooltip(stack, tooltip, this.menu, SOLID_FLUID_REACTOR_UPGRADES, UPGRADE_1, UPGRADE_1 + UPGRADES);
+            UpgradeTooltips.addUpgradeContext(stack, tooltip, this.menu, SOLID_FLUID_REACTOR_UPGRADES, UPGRADE_1, UPGRADE_1 + UPGRADES);
         }
 
         return tooltip;

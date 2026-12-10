@@ -2,7 +2,7 @@ package hayo.features.processing_machine;
 
 import net.minecraft.util.StringRepresentable;
 
-public enum Side implements StringRepresentable {
+public enum RelativeDirection implements StringRepresentable {
     FRONT("front"),
     LEFT("left"),
     RIGHT("right"),
@@ -12,7 +12,7 @@ public enum Side implements StringRepresentable {
 
     public final String name;
 
-    Side(String name) {
+    RelativeDirection(String name) {
         this.name = name;
     }
 

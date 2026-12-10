@@ -214,7 +214,7 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
         var tooltip = super.getTooltipFromContainerItem(stack);
 
         if (stack.is(Hayo.ItemTags.UPGRADES)) {
-            UpgradeTooltips.handleUpgradeTooltip(
+            UpgradeTooltips.addUpgradeContext(
                     stack,
                     tooltip,
                     this.menu, Hayo.ItemTags.MATTER_GENERATOR_UPGRADES,

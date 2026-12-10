@@ -15,7 +15,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.List;
 
 public class UpgradeTooltips {
-    public static @NonNull List<Component> createUpgradableMachineTooltip(UpgradableMachineData data, int defaultRecipeCost, int baseEnergyUse) {
+    public static @NonNull List<Component> createUpgradableMachineStats(UpgradableMachineData data, int defaultRecipeCost, int baseEnergyUse) {
         List<Component> components = Lists.newArrayList(
                 EnergyTexts.amountAndPercentage(data.energy(), data.capacity()),
                 EnergyTexts.maxAmount(data.capacity()).withStyle(ChatFormatting.GRAY),
@@ -57,7 +57,7 @@ public class UpgradeTooltips {
         return components;
     }
 
-    public static void handleUpgradeTooltip(ItemStack stack, List<Component> tooltip, AbstractContainerMenu menu, TagKey<Item> upgradeTag, int firstUpgrade, int lastUpgrade) {
+    public static void addUpgradeContext(ItemStack stack, List<Component> tooltip, AbstractContainerMenu menu, TagKey<Item> upgradeTag, int firstUpgrade, int lastUpgrade) {
         if (!stack.is(upgradeTag)) {
             tooltip.add(Component.empty());
             tooltip.add(Component.translatable("hayo.machine.not_compatible_uprade").withStyle(ChatFormatting.RED));

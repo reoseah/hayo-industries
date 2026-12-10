@@ -5,8 +5,7 @@ import hayo.common.menu.HayoContainerMenu;
 import hayo.common.menu.ResultSlot;
 import hayo.energy.item.EnergyComponents;
 import hayo.features.fluid_stack.ItemFluidRecipeInput;
-import hayo.features.processing_machine.Side;
-import hayo.features.processing_machine.SlotAccessState;
+import hayo.features.processing_machine.UpgradableMachineBlockEntity;
 import hayo.features.processing_machine.UpgradableMachineData;
 import hayo.features.processing_machine.UpgradeSlot;
 import net.minecraft.world.Container;
@@ -20,17 +19,27 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 public class SolidFluidReactorMenu extends HayoContainerMenu {
     public final UpgradableMachineData data;
     public final SolidFluidReactorContainerData reactorData;
+    public final Runnable swapTanks;
 
     public SolidFluidReactorMenu(int containerId, Inventory inventory) {
-        this(containerId, new SimpleContainer(SolidFluidReactorBlockEntity.SLOTS), new SolidFluidReactorContainerData.Clientside(), inventory, new UpgradableMachineData.Clientside());
+        this(containerId, new SimpleContainer(SolidFluidReactorBlockEntity.SLOTS), new SolidFluidReactorContainerData.Clientside(), inventory, new UpgradableMachineData.Clientside(), () -> {
+        });
     }
 
     public SolidFluidReactorMenu(int containerId, SolidFluidReactorBlockEntity entity, Inventory inventory) {
-        this(containerId, entity, new SolidFluidReactorContainerData.Serverside(entity), inventory, new UpgradableMachineData.Serverside(entity));
+        this(containerId, entity, new SolidFluidReactorContainerData.Serverside(entity), inventory, new UpgradableMachineData.Serverside(entity), () -> {
+            var prevInputFluid = entity.inputFluid;
+            entity.inputFluid = entity.resultFluid;
+            entity.resultFluid = prevInputFluid;
+            entity.inputDraining.progress = 0;
+            entity.resultFilling.progress = 0;
+            entity.setChanged();
+        });
     }
 
-    public SolidFluidReactorMenu(int containerId, Container container, SolidFluidReactorContainerData reactorData, Inventory inventory, UpgradableMachineData data) {
+    public SolidFluidReactorMenu(int containerId, Container container, SolidFluidReactorContainerData reactorData, Inventory inventory, UpgradableMachineData data, Runnable swapTanks) {
         super(Hayo.MenuTypes.SOLID_FLUID_REACTOR, containerId, container);
+        this.swapTanks = swapTanks;
 
         this.addDataSlots(this.data = data);
         this.addDataSlots(this.reactorData = reactorData);
@@ -76,26 +85,13 @@ public class SolidFluidReactorMenu extends HayoContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
-        if (buttonId >= 0 && buttonId < 12) {
-            var side = Side.values()[buttonId % 6];
-            boolean previous = buttonId >= 6;
-
-            for (int slot = SolidFluidReactorBlockEntity.UPGRADE_1; slot < SolidFluidReactorBlockEntity.UPGRADE_1 + SolidFluidReactorBlockEntity.UPGRADES; slot++) {
-                var stack = this.container.getItem(slot);
-
-                if (stack.is(Hayo.Items.CONFIGURATION_UPGRADE)) {
-                    var state = stack.getOrDefault(Hayo.Components.SLOT_ACCESS, SlotAccessState.DEFAULT);
-
-                    var newStack = stack.copy();
-                    newStack.set(Hayo.Components.SLOT_ACCESS, state.with(side, previous ? state.get(side).previous() : state.get(side).next()));
-                    this.getSlot(slot).set(newStack);
-                    this.broadcastChanges();
-
-                    return true;
-                }
-            }
+        if (buttonId == 0) {
+            this.swapTanks.run();
+        } else if (buttonId >= 1 && buttonId < 13) {
+            return UpgradableMachineBlockEntity.handleConfigurationButton(this, buttonId - 1, SolidFluidReactorBlockEntity.UPGRADE_1, SolidFluidReactorBlockEntity.UPGRADES);
         }
 
         return super.clickMenuButton(player, buttonId);
     }
+
 }

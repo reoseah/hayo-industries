@@ -30,27 +30,29 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 @Environment(EnvType.CLIENT)
-public class SlotAccessComponent<T extends AbstractContainerMenu> implements ScreenEvents.AfterExtract, Renderable, GuiEventListener, NarratableEntry {
+public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Renderable, GuiEventListener, NarratableEntry {
     public static final int COLLAPSED_WIDTH = 26, COLLAPSED_HEIGHT = 24;
     public static final int EXPANDED_WIDTH = 98, EXPANDED_HEIGHT = 96;
     public static final int EXPAND_SPEED = 8;
 
-    protected final T menu;
+    protected final AbstractContainerMenu menu;
     protected final Screen screen;
     protected final IntRange upgradeSlots;
+    private final int buttonIndicesOffset;
     private int x;
     private int y;
 
     private boolean visible = false;
-    private SlotAccessState state;
+    private SlotConfiguration state;
     private boolean open = false;
     private int width = COLLAPSED_WIDTH;
     private int height = COLLAPSED_HEIGHT;
 
-    public SlotAccessComponent(AbstractContainerScreen<T> screen, IntRange upgradeSlots) {
+    public SlotConfigurationPanel(AbstractContainerScreen<?> screen, IntRange upgradeSlots, int buttonIndicesOffset) {
         this.menu = screen.getMenu();
         this.screen = screen;
         this.upgradeSlots = upgradeSlots;
+        this.buttonIndicesOffset = buttonIndicesOffset;
     }
 
     public void init(int x, int y) {
@@ -93,7 +95,7 @@ public class SlotAccessComponent<T extends AbstractContainerMenu> implements Scr
             }
         }
         if (hasUpgrade) {
-            this.state = upgrade.getOrDefault(Hayo.Components.SLOT_ACCESS, SlotAccessState.DEFAULT);
+            this.state = upgrade.getOrDefault(Hayo.Components.SLOT_ACCESS, SlotConfiguration.DEFAULT);
         }
     }
 
@@ -137,7 +139,7 @@ public class SlotAccessComponent<T extends AbstractContainerMenu> implements Scr
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, this.x + 69, this.y + 48, 16, 16);
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, bottomSprite, this.x + 31, this.y + 67, 16, 16);
 
-            for (var side : Side.values()) {
+            for (var side : RelativeDirection.values()) {
                 var pos = this.getSidePos(side);
                 var access = this.state.get(side);
 
@@ -221,7 +223,7 @@ public class SlotAccessComponent<T extends AbstractContainerMenu> implements Scr
         return this.visible && this.getRectangle().containsPoint((int) mouseX, (int) mouseY);
     }
 
-    public ScreenPosition getSidePos(Side side) {
+    public ScreenPosition getSidePos(RelativeDirection side) {
         return switch (side) {
             case TOP -> new ScreenPosition(this.x + 31, this.y + 29);
             case LEFT -> new ScreenPosition(this.x + 12, this.y + 48);
@@ -232,24 +234,24 @@ public class SlotAccessComponent<T extends AbstractContainerMenu> implements Scr
         };
     }
 
-    public Side getTargetedSide(int mouseX, int mouseY) {
+    public RelativeDirection getTargetedSide(int mouseX, int mouseY) {
         if (this.y + 29 <= mouseY && mouseY <= this.y + 45) {
             if (this.x + 31 <= mouseX && mouseX < this.x + 47) {
-                return Side.TOP;
+                return RelativeDirection.TOP;
             }
         } else if (this.y + 48 <= mouseY && mouseY < this.y + 64) {
             if (this.x + 12 <= mouseX && mouseX < this.x + 28) {
-                return Side.LEFT;
+                return RelativeDirection.LEFT;
             } else if (this.x + 31 <= mouseX && mouseX < this.x + 47) {
-                return Side.FRONT;
+                return RelativeDirection.FRONT;
             } else if (this.x + 50 <= mouseX && mouseX < this.x + 66) {
-                return Side.RIGHT;
+                return RelativeDirection.RIGHT;
             } else if (this.x + 69 <= mouseX && mouseX < this.x + 85) {
-                return Side.BACK;
+                return RelativeDirection.BACK;
             }
         } else if (this.y + 64 <= mouseY && mouseY <= this.y + 80) {
             if (this.x + 31 <= mouseX && mouseX < this.x + 47) {
-                return Side.BOTTOM;
+                return RelativeDirection.BOTTOM;
             }
         }
         return null;
@@ -257,13 +259,12 @@ public class SlotAccessComponent<T extends AbstractContainerMenu> implements Scr
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        System.out.println("mouse clicked: " + event);
         if (!this.visible) {
             return false;
         }
         var targettedSide = this.getTargetedSide((int) event.x(), (int) event.y());
         if (targettedSide != null) {
-            int idx = targettedSide.ordinal();
+            int idx = this.buttonIndicesOffset + targettedSide.ordinal();
             if (event.button() == 3) {
                 idx += 6;
             }

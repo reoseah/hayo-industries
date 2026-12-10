@@ -22,8 +22,8 @@ import hayo.features.geothermal_generator.GeothermalGeneratorBlockEntity;
 import hayo.features.geothermal_generator.GeothermalGeneratorMenu;
 import hayo.features.nether_station.NetherStationPiece;
 import hayo.features.nether_station.NetherStationStructure;
-import hayo.features.processing_machine.ConfigurationUpgradeItem;
-import hayo.features.processing_machine.SlotAccessState;
+import hayo.features.processing_machine.SlotConfigurationUpgradeItem;
+import hayo.features.processing_machine.SlotConfiguration;
 import hayo.features.processing_machine.classic.*;
 import hayo.features.processing_machine.matter_generator.MatterGeneratingRecipe;
 import hayo.features.processing_machine.matter_generator.MatterGeneratorBlock;
@@ -281,10 +281,10 @@ public class Hayo {
                         .persistent(ExtraCodecs.intRange(0, 100))
                         .networkSynchronized(ByteBufCodecs.VAR_INT));
 
-        public static final DataComponentType<SlotAccessState> SLOT_ACCESS = register("slot_access",
-                DataComponentType.<SlotAccessState>builder()
-                        .persistent(SlotAccessState.CODEC)
-                        .networkSynchronized(SlotAccessState.STREAM_CODEC));
+        public static final DataComponentType<SlotConfiguration> SLOT_ACCESS = register("slot_access",
+                DataComponentType.<SlotConfiguration>builder()
+                        .persistent(SlotConfiguration.CODEC)
+                        .networkSynchronized(SlotConfiguration.STREAM_CODEC));
 
         public static <T> DataComponentType<T> register(String name, DataComponentType.Builder<T> builder) {
             return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, modId(name), builder.build());
@@ -563,7 +563,7 @@ public class Hayo {
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16));
 
         public static final Item CONFIGURATION_UPGRADE = registerItem("configuration_upgrade",
-                ConfigurationUpgradeItem::new,
+                SlotConfigurationUpgradeItem::new,
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16));
 
         public static final Item BLASTING_UPGRADE = registerItem("blasting_upgrade",

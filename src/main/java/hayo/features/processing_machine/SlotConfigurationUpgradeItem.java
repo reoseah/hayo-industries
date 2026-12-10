@@ -15,8 +15,8 @@ import net.minecraft.world.level.Level;
 
 import java.util.function.Consumer;
 
-public class ConfigurationUpgradeItem extends Item {
-    public ConfigurationUpgradeItem(Properties properties) {
+public class SlotConfigurationUpgradeItem extends Item {
+    public SlotConfigurationUpgradeItem(Properties properties) {
         super(properties);
     }
 

@@ -4,11 +4,10 @@ import hayo.Hayo;
 import hayo.common.HayoSprites;
 import hayo.common.IntRange;
 import hayo.energy.client.HayoEnergySprites;
-import hayo.features.processing_machine.SlotAccessComponent;
+import hayo.features.processing_machine.SlotConfigurationPanel;
 import hayo.features.processing_machine.UpgradeTooltips;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,7 +26,7 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
     protected final Identifier arrow;
     protected final Identifier arrowOverlay;
 
-    protected SlotAccessComponent<?> slotAccess;
+    protected SlotConfigurationPanel slotAccess;
 
     public ClassicMachineScreen(ClassicMachineMenu menu, Inventory inventory, Component title, int baseEnergyUse, int defaultRecipeCost, Identifier arrow, Identifier arrowOverlay) {
         super(menu, inventory, title);
@@ -36,7 +35,7 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
         this.arrow = arrow;
         this.arrowOverlay = arrowOverlay;
 
-        this.slotAccess = new SlotAccessComponent<>(this, new IntRange(UPGRADE_1, UPGRADE_1 + UPGRADES));
+        this.slotAccess = new SlotConfigurationPanel(this, new IntRange(UPGRADE_1, UPGRADE_1 + UPGRADES), 0);
     }
 
     public static ClassicMachineScreen createElectricFurnace(ClassicMachineMenu menu, Inventory inventory, Component title) {
@@ -110,7 +109,7 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
         if (this.isHovering(48, 37, 14, 14, mouseX, mouseY)) {
             graphics.setTooltipForNextFrame(
                     this.font,
-                    UpgradeTooltips.createUpgradableMachineTooltip(this.menu.data, this.defaultRecipeCost, this.baseEnergyUse),
+                    UpgradeTooltips.createUpgradableMachineStats(this.menu.data, this.defaultRecipeCost, this.baseEnergyUse),
                     Optional.empty(),
                     mouseX,
                     mouseY
@@ -123,7 +122,7 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
         var tooltip = super.getTooltipFromContainerItem(stack);
 
         if (stack.is(Hayo.ItemTags.UPGRADES)) {
-            UpgradeTooltips.handleUpgradeTooltip(stack, tooltip, this.menu, this.menu.getUpgradeTag(), 3, 7);
+            UpgradeTooltips.addUpgradeContext(stack, tooltip, this.menu, this.menu.getUpgradeTag(), 3, 7);
         }
 
         return tooltip;
