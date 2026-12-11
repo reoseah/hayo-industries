@@ -4,12 +4,16 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,10 +26,12 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.function.Consumer;
 
-public record ElectricArmor(EquipmentSlot slot, int damageReduction, int energyPerDamage) {
+public record ElectricArmor(EquipmentSlot slot, TagKey<DamageType> bypassesArmor, int damageReduction,
+                            int energyPerDamage) {
     public static final MapCodec<ElectricArmor> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
             .group(
                     EquipmentSlot.CODEC.fieldOf("slot").forGetter(ElectricArmor::slot),
+                    TagKey.codec(Registries.DAMAGE_TYPE).fieldOf("bypasses_armor").forGetter(ElectricArmor::bypassesArmor),
                     ExtraCodecs.intRange(0, 100).fieldOf("damage_reduction").forGetter(ElectricArmor::damageReduction),
                     ExtraCodecs.NON_NEGATIVE_INT.fieldOf("energy_per_damage").forGetter(ElectricArmor::energyPerDamage)
             )
@@ -34,6 +40,8 @@ public record ElectricArmor(EquipmentSlot slot, int damageReduction, int energyP
     public static final StreamCodec<ByteBuf, ElectricArmor> STREAM_CODEC = StreamCodec.composite(
             EquipmentSlot.STREAM_CODEC,
             ElectricArmor::slot,
+            TagKey.streamCodec(Registries.DAMAGE_TYPE),
+            ElectricArmor::bypassesArmor,
             ByteBufCodecs.VAR_INT,
             ElectricArmor::damageReduction,
             ByteBufCodecs.VAR_INT,
@@ -42,12 +50,16 @@ public record ElectricArmor(EquipmentSlot slot, int damageReduction, int energyP
     );
 
     public void handleAttributeTooltips(Consumer<Component> consumer, TooltipDisplay display, @Nullable Player player, EquipmentSlotGroup slot) {
-        consumer.accept(Component.translatable("hayo.damage_reduction", this.damageReduction()).withStyle(ChatFormatting.DARK_AQUA));
+        if (this.bypassesArmor.location().equals(Identifier.fromNamespaceAndPath("hayo", "bypasses_quantum_armor"))) {
+            consumer.accept(Component.translatable("hayo.all_damage_reduction", this.damageReduction()).withStyle(ChatFormatting.DARK_AQUA));
+        } else {
+            consumer.accept(Component.translatable("hayo.damage_reduction", this.damageReduction()).withStyle(ChatFormatting.DARK_AQUA));
+        }
         consumer.accept(Component.translatable("hayo.energy_per_damage", this.energyPerDamage()).withStyle(ChatFormatting.DARK_AQUA));
     }
 
     public static float applyElectricArmor(LivingEntity entity, DamageSource source, float damage, ServerLevel level) {
-        if (damage <= 0 || source == entity.damageSources().genericKill() || entity.isInvulnerableTo(level, source)) {
+        if (damage <= 0 || entity.isInvulnerableTo(level, source)) {
             return damage;
         }
 
@@ -59,6 +71,13 @@ public record ElectricArmor(EquipmentSlot slot, int damageReduction, int energyP
             var stack = entity.getItemBySlot(slot);
             var electricArmor = stack.get(EnergyComponents.ELECTRIC_ARMOR);
             if (electricArmor == null) {
+                continue;
+            }
+
+            if (source.is(electricArmor.bypassesArmor)) {
+                continue;
+            }
+            if (slot != electricArmor.slot) {
                 continue;
             }
 

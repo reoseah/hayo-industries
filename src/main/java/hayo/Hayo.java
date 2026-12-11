@@ -22,8 +22,8 @@ import hayo.features.geothermal_generator.GeothermalGeneratorBlockEntity;
 import hayo.features.geothermal_generator.GeothermalGeneratorMenu;
 import hayo.features.nether_station.NetherStationPiece;
 import hayo.features.nether_station.NetherStationStructure;
-import hayo.features.processing_machine.SlotConfigurationUpgradeItem;
 import hayo.features.processing_machine.SlotConfiguration;
+import hayo.features.processing_machine.SlotConfigurationUpgradeItem;
 import hayo.features.processing_machine.classic.*;
 import hayo.features.processing_machine.matter_generator.MatterGeneratingRecipe;
 import hayo.features.processing_machine.matter_generator.MatterGeneratorBlock;
@@ -70,6 +70,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.food.FoodProperties;
@@ -443,6 +444,9 @@ public class Hayo {
         public static final Item BATTERY_PACK = registerItem("battery_pack", SimpleElectricItem::new, createBatteryPackProperties(60_000, 32));
         public static final Item ADVANCED_BATTERY_PACK = registerItem("advanced_battery_pack", SimpleElectricItem::new, createBatteryPackProperties(300_000, 128));
 
+        private static final TagKey<DamageType> BYPASSES_NANO_ARMOR = TagKey.create(Registries.DAMAGE_TYPE, modId("bypasses_nano_armor"));
+        private static final TagKey<DamageType> BYPASSES_QUANTUM_ARMOR = TagKey.create(Registries.DAMAGE_TYPE, modId("bypasses_quantum_armor"));
+
         private static Item.Properties nanoArmorProperties(ArmorType type, int armor) {
             return new Item.Properties()
                     .stacksTo(1)
@@ -451,7 +455,7 @@ public class Hayo {
                             .setAsset(modKey(EquipmentAssets.ROOT_ID, "nano"))
                             .build())
                     .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(100_000, 128))
-                    .component(EnergyComponents.ELECTRIC_ARMOR, new ElectricArmor(type.getSlot(), armor, 100));
+                    .component(EnergyComponents.ELECTRIC_ARMOR, new ElectricArmor(type.getSlot(), BYPASSES_NANO_ARMOR, armor, 100));
         }
 
         public static final Item NANO_HELMET = registerItem("nano_helmet", SimpleElectricItem::new, nanoArmorProperties(ArmorType.HELMET, 12));
@@ -468,7 +472,7 @@ public class Hayo {
                             .setAsset(modKey(EquipmentAssets.ROOT_ID, "quantum"))
                             .build())
                     .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(1_000_000, 512))
-                    .component(EnergyComponents.ELECTRIC_ARMOR, new ElectricArmor(type.getSlot(), damageReduction, 200));
+                    .component(EnergyComponents.ELECTRIC_ARMOR, new ElectricArmor(type.getSlot(), BYPASSES_QUANTUM_ARMOR, damageReduction, 200));
         }
 
         public static final Item QUANTUM_HELMET = registerItem("quantum_helmet", SimpleElectricItem::new, quantumArmorProperties(ArmorType.HELMET, 15));

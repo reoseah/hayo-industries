@@ -35,15 +35,4 @@ public record AttributesWhenCharged(ItemAttributeModifiers attributes, int requi
 
         return new AttributesWhenCharged(builder.build(), requiredEnergy);
     }
-
-    public static AttributesWhenCharged armor(ArmorType type, int armor, int toughness, int requiredEnergy) {
-        var slot = EquipmentSlotGroup.bySlot(type.getSlot());
-
-        var builder = ItemAttributeModifiers.builder();
-        var id = HayoEnergy.modId("armor." + type.getName());
-        builder.add(Attributes.ARMOR, new AttributeModifier(id, armor, AttributeModifier.Operation.ADD_VALUE), slot);
-        builder.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, toughness, AttributeModifier.Operation.ADD_VALUE), slot);
-
-        return new AttributesWhenCharged(builder.build(), requiredEnergy);
-    }
 }
