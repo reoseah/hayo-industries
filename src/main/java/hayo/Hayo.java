@@ -7,9 +7,6 @@ import hayo.common.item.UpgradeItem;
 import hayo.energy.item.*;
 import hayo.features.ChemfuelFluid;
 import hayo.features.WrenchItem;
-import hayo.features.advancements.HayoAdvancementManager;
-import hayo.features.advancements.HayoTooltipComponent;
-import hayo.features.advancements.RecipeTooltip;
 import hayo.features.cable.CableBlock;
 import hayo.features.energy_storage.*;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
@@ -44,11 +41,9 @@ import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
-import net.fabricmc.fabric.api.resource.v1.DataResourceLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
@@ -171,11 +166,6 @@ public class Hayo {
                             .addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, feature);
                 }
         );
-
-        DataResourceLoader.get().registerReloadListener(modId("advancement_attachment"), HayoAdvancementManager.ResourceLoader.INSTANCE);
-        ServerPlayConnectionEvents.JOIN.register((listener, sender, server) -> sender.sendPacket(HayoAdvancementManager.ResourceLoader.createPacket()));
-
-        HayoTooltipComponent.REGISTRY.put(modId("recipe"), RecipeTooltip.CODEC);
     }
 
     public static Identifier modId(String path) {
@@ -956,7 +946,6 @@ public class Hayo {
     }
 
     public static class PacketPayloads {
-        public static final CustomPacketPayload.Type<HayoAdvancementManager.SynchronizePayload> ADVANCEMENT_DATA = registerClientbound("advancement_data", HayoAdvancementManager.SynchronizePayload.STREAM_CODEC);
 
         public static void initialize() {
         }

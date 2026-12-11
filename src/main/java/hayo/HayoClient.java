@@ -2,7 +2,6 @@ package hayo;
 
 import hayo.features.BatteryPackRenderer;
 import hayo.features.energy_armor.EnergyArmorRenderer;
-import hayo.features.advancements.*;
 import hayo.features.energy_storage.EnergyStorageScreen;
 import hayo.features.generator.GeneratorScreen;
 import hayo.features.geothermal_generator.GeothermalGeneratorScreen;
@@ -11,25 +10,16 @@ import hayo.features.processing_machine.matter_generator.MatterGeneratorScreen;
 import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorScreen;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
-import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
-import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
 import net.minecraft.world.level.material.FlowingFluid;
 
 public class HayoClient {
@@ -70,31 +60,5 @@ public class HayoClient {
         ArmorRenderer.register(ctx -> new EnergyArmorRenderer(ctx, NANO_LEGGINGS_TEXTURE, ENERGY_ARMOR_OVERLAY_LEGGINGS_TEXTURE), Hayo.Items.NANO_LEGGINGS);
         ArmorRenderer.register(ctx -> new EnergyArmorRenderer(ctx, QUANTUM_TEXTURE, ENERGY_ARMOR_OVERLAY_TEXTURE), Hayo.Items.QUANTUM_HELMET, Hayo.Items.QUANTUM_CHESTPLATE, Hayo.Items.QUANTUM_BOOTS);
         ArmorRenderer.register(ctx -> new EnergyArmorRenderer(ctx, QUANTUM_LEGGINGS_TEXTURE, ENERGY_ARMOR_OVERLAY_LEGGINGS_TEXTURE), Hayo.Items.QUANTUM_LEGGINGS);
-
-        ClientTooltipComponentCallback.EVENT.register(component -> {
-            if (component instanceof RecipeTooltip(Identifier id)) {
-                var synchronizedRecipes = Minecraft.getInstance().level.recipeAccess().getSynchronizedRecipes();
-                var holder = synchronizedRecipes.get(ResourceKey.create(Registries.RECIPE, id));
-
-                if (holder != null) {
-                    var displays = holder.value().display();
-
-                    if (!displays.isEmpty()) {
-                        var first = displays.getFirst();
-
-                        return switch (first) {
-                            case FurnaceRecipeDisplay display -> new SmeltingClientTooltip(display);
-                            case ShapedCraftingRecipeDisplay display -> new ShapedCraftingClientTooltip(display);
-                            case ShapelessCraftingRecipeDisplay display -> new ShapelessCraftingClientTooltip(display);
-                            default -> null;
-                        };
-                    }
-                }
-            }
-            return null;
-        });
-
-        ClientPlayNetworking.registerGlobalReceiver(Hayo.PacketPayloads.ADVANCEMENT_DATA, HayoAdvancementManager::receivePacket);
-        ClientPlayConnectionEvents.DISCONNECT.register(HayoAdvancementManager::handleDisconnect);
     }
 }
