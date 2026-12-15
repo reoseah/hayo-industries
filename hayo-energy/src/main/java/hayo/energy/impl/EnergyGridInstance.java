@@ -27,19 +27,19 @@ import org.slf4j.LoggerFactory;
 
 import java.util.*;
 
-public class EnergyGridImpl {
-    public static final Logger LOGGER = LoggerFactory.getLogger("HAYO/EnergyGridImpl");
+public class EnergyGridInstance {
+    public static final Logger LOGGER = LoggerFactory.getLogger("HAYO/EnergyGridInstance");
 
     protected final ServerLevel level;
     protected final Map<Pair<BlockPos, @Nullable Direction>, List<TransferPath>> pathCache = new HashMap<>();
     protected final Map<ChunkPos, TickData> tickData = new HashMap<>();
 
-    public EnergyGridImpl(ServerLevel level) {
+    public EnergyGridInstance(ServerLevel level) {
         this.level = level;
     }
 
-    public static EnergyGridImpl getOrCreate(ServerLevel level) {
-        return level.getAttachedOrCreate(HayoEnergy.ENERGY_GRID, () -> new EnergyGridImpl(level));
+    public static EnergyGridInstance getOrCreate(ServerLevel level) {
+        return level.getAttachedOrCreate(HayoEnergy.ENERGY_GRID, () -> new EnergyGridInstance(level));
     }
 
     public int sendEnergy(int amount, BlockPos pos, @Nullable Direction sendingFace) {
