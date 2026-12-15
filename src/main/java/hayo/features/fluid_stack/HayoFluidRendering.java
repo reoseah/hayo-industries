@@ -20,24 +20,24 @@ public class HayoFluidRendering {
     public static MutableComponent getFluidName(Fluid fluid) {
         return fluid != Fluids.EMPTY
                 ? Component.translatable(fluid.defaultFluidState().createLegacyBlock().getBlock().getDescriptionId())
-                : Component.translatable("hayo.empty");
+                : Component.translatable("hayo.gui.empty_tank_tooltip");
     }
 
     public static MutableComponent getFluidName(Fluid fluid, int amount) {
-        return amount != 0 ? getFluidName(fluid) : Component.translatable("hayo.empty");
+        return amount != 0 ? getFluidName(fluid) : Component.translatable("hayo.gui.empty_tank_tooltip");
     }
 
     public static List<Component> createTooltip(Fluid fluid, int amount) {
         return List.of(
                 getFluidName(fluid),
-                Component.translatable("hayo.millibuckets", amount).withStyle(ChatFormatting.GRAY)
+                Component.translatable("hayo.gui.millibucket_amount", amount).withStyle(ChatFormatting.GRAY)
         );
     }
 
     public static List<Component> createTooltip(Fluid fluid, int amount, int maxAmount) {
         return List.of(
                 getFluidName(fluid, amount),
-                Component.translatable("hayo.millibuckets_with_capacity_and_percentage",
+                Component.translatable("hayo.gui.millibucket_amount_with_capacity_and_percentage",
                                 amount,
                                 maxAmount,
                                 100 * (float) amount / (float) maxAmount
@@ -59,7 +59,7 @@ public class HayoFluidRendering {
         int amount = stack.amount();
         return List.of(
                 getFluidName(fluid == Fluids.EMPTY || amount == 0 ? fallbackFluid : fluid),
-                Component.translatable("hayo.millibuckets_with_capacity_and_percentage",
+                Component.translatable("hayo.gui.millibucket_amount_with_capacity_and_percentage",
                                 amount,
                                 maxAmount,
                                 100 * (float) amount / (float) maxAmount
@@ -80,7 +80,7 @@ public class HayoFluidRendering {
             // TODO: check if fluidIngredient.values is tag-baked (instanceof HolderSet.Named) and show tag name instead of listing fluids
             //   (like recipe-viewing mods do for item ingredients)
             tooltip.add(Component.empty());
-            tooltip.add(Component.translatable("hayo.accepts_fluids").withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("hayo.gui.accepts_fluids").withStyle(ChatFormatting.GRAY));
             for (var fluid : fluids) {
                 tooltip.add(Component.literal(" ").append(getFluidName(fluid).withStyle(ChatFormatting.GRAY)));
             }

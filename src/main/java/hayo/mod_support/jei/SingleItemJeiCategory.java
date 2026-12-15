@@ -77,7 +77,7 @@ public abstract class SingleItemJeiCategory<T extends RecipeHolder<? extends Sin
         if (this.canHaveCatalyst() && !this.getCatalyst(holder).isEmpty()) {
             builder.addSlot(RecipeIngredientRole.INPUT, 1, 1)
                     .setBackground(SpriteJeiDrawable.UPGRADE_SLOT, -1, -1)
-                    .addRichTooltipCallback((_, tooltip) -> tooltip.add(Component.translatable("hayo.required_upgrade").withStyle(ChatFormatting.YELLOW)))
+                    .addRichTooltipCallback((_, tooltip) -> tooltip.add(Component.translatable("hayo.gui.required_upgrade").withStyle(ChatFormatting.YELLOW)))
                     .add(this.getCatalyst(holder));
         }
 
@@ -107,7 +107,7 @@ public abstract class SingleItemJeiCategory<T extends RecipeHolder<? extends Sin
                 .setPosition(left + 1, 20)
                 .setTooltip(List.of(
                         EnergyTexts.amount(energyCost),
-                        Component.translatable("hayo.machine.recipe_duration", duration, useRate).withStyle(ChatFormatting.GRAY)
+                        Component.translatable("hayo.gui.recipe_duration", duration, useRate).withStyle(ChatFormatting.GRAY)
                 ));
         builder.addText(EnergyTexts.amount(energyCost), Integer.MAX_VALUE, Integer.MAX_VALUE)
                 .setColor(0xFF404040)
@@ -119,7 +119,7 @@ public abstract class SingleItemJeiCategory<T extends RecipeHolder<? extends Sin
         if (holder.value() instanceof ClassicMachineRecipe machineRecipe && machineRecipe.extraResultChance > 0) {
             builder.addDrawableWidget(HayoJeiWidgets.itemWithChance(machineRecipe.result().create(), machineRecipe.extraResultChance))
                     .setPosition(left + 84, 0)
-                    .setTooltip(Component.translatable("hayo.extra_chance_tooltip", String.format("%.0f", 100 * machineRecipe.extraResultChance)).withStyle(ChatFormatting.YELLOW));
+                    .setTooltip(Component.translatable("hayo.gui.chance_desc", String.format("%.0f", 100 * machineRecipe.extraResultChance)).withStyle(ChatFormatting.YELLOW));
         }
     }
 }

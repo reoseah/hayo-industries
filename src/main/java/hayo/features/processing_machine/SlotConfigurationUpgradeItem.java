@@ -24,12 +24,12 @@ public class SlotConfigurationUpgradeItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, display, builder, tooltipFlag);
-        builder.accept(Component.translatable("hayo.gui.sneak_click_to_copy_config").withStyle(ChatFormatting.DARK_GRAY));
+        builder.accept(Component.translatable("hayo.gui.configuration_upgrade.desc0").withStyle(ChatFormatting.DARK_GRAY));
 
         builder.accept(Component.empty());
-        builder.accept(Component.translatable("hayo.upgrades.when_in_a_valid_machine").withStyle(ChatFormatting.GRAY));
-        builder.accept(Component.translatable("hayo.upgrades.configuration1").withStyle(ChatFormatting.DARK_AQUA));
-        builder.accept(Component.translatable("hayo.upgrades.configuration2").withStyle(ChatFormatting.DARK_AQUA));
+        builder.accept(Component.translatable("hayo.gui.upgrade.when_in_a_valid_machine").withStyle(ChatFormatting.GRAY));
+        builder.accept(Component.translatable("hayo.gui.configuration_upgrade.desc1").withStyle(ChatFormatting.DARK_AQUA));
+        builder.accept(Component.translatable("hayo.gui.configuration_upgrade.desc2").withStyle(ChatFormatting.DARK_AQUA));
     }
 
     @Override

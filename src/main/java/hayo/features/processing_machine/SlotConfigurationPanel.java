@@ -121,7 +121,7 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
         graphics.fakeItem(new ItemStack(Hayo.Items.CONFIGURATION_UPGRADE), this.x + 4, this.y + 4);
 
         if (this.width == EXPANDED_WIDTH && this.height == EXPANDED_HEIGHT) {
-            graphics.text(this.screen.getFont(), Component.translatable("hayo.machine.configuration"), this.x + 23, this.y + 9, 0xFF0b2d22, false);
+            graphics.text(this.screen.getFont(), Component.translatable("hayo.gui.configuration"), this.x + 23, this.y + 9, 0xFF0b2d22, false);
 
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.PANEL_INSET, this.x + 9, this.y + 26, 79, 60, 0xFF228866);
 
@@ -153,7 +153,7 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
                 graphics.tooltip(
                         this.screen.getFont(),
                         Stream.of(
-                                Component.translatable("hayo.machine.slot_access." + access.name)
+                                Component.translatable("hayo.gui.slot_access." + access.name)
                         ).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
                         mouseX,
                         mouseY,
@@ -167,7 +167,7 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
             if (this.isMouseOver(mouseX, mouseY)) {
                 graphics.tooltip(
                         this.screen.getFont(),
-                        Stream.of(Component.translatable("hayo.machine.configuration")).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
+                        Stream.of(Component.translatable("hayo.gui.configuration")).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
                         mouseX,
                         mouseY,
                         DefaultTooltipPositioner.INSTANCE,

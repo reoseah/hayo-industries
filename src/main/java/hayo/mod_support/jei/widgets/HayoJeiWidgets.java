@@ -66,7 +66,7 @@ public class HayoJeiWidgets {
                 graphics.fakeItem(stack, xOffset + 1, yOffset + 1);
 
                 var font = Minecraft.getInstance().font;
-                var subscriptChance = Component.translatable("hayo.subscript_chance", StringUtils.toSubscriptDigits(chance));
+                var subscriptChance = Component.translatable("hayo.gui.chance_subscript", StringUtils.toSubscriptDigits(chance));
                 int chanceWidth = font.width(subscriptChance);
                 graphics.text(font, subscriptChance, xOffset + 18 - chanceWidth, yOffset + 18 - font.lineHeight, 0xFFFFFFFF, true);
             }

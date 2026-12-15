@@ -74,7 +74,7 @@ public class SolidFluidReactingCategory extends AbstractRecipeCategory<RecipeHol
                 .setPosition(24, 29)
                 .setTooltip(List.of(
                         EnergyTexts.amount(energyCost),
-                        Component.translatable("hayo.machine.recipe_duration", duration, useRate).withStyle(ChatFormatting.GRAY)
+                        Component.translatable("hayo.gui.recipe_duration", duration, useRate).withStyle(ChatFormatting.GRAY)
                 ));
         builder.addText(EnergyTexts.amount(energyCost), Integer.MAX_VALUE, Integer.MAX_VALUE)
                 .setColor(0xFF404040)
@@ -100,7 +100,7 @@ public class SolidFluidReactingCategory extends AbstractRecipeCategory<RecipeHol
                 if (result.chance() < 1F) {
                     builder.addDrawableWidget(HayoJeiWidgets.itemWithChance(result))
                             .setPosition(x, y)
-                            .setTooltip(Component.translatable("hayo.extra_chance_tooltip", String.format("%.0f", 100 * result.chance())).withStyle(ChatFormatting.YELLOW));
+                            .setTooltip(Component.translatable("hayo.gui.chance_desc", String.format("%.0f", 100 * result.chance())).withStyle(ChatFormatting.YELLOW));
                 }
             } else {
                 builder.addDrawableWidget(SpriteJeiDrawable.SLOT)

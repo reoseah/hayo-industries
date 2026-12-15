@@ -141,7 +141,7 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
                     tooltip.add(Component.empty());
 
                     boolean matches = recipe.matches(this.menu.createInput(), this.minecraft.level);
-                    tooltip.add(Component.translatable("hayo.required_upgrade_name", upgrade.getName(upgrade.getDefaultInstance())).withStyle(matches ? ChatFormatting.GREEN : ChatFormatting.RED));
+                    tooltip.add(Component.translatable("hayo.gui.upgrade_required_name", upgrade.getName(upgrade.getDefaultInstance())).withStyle(matches ? ChatFormatting.GREEN : ChatFormatting.RED));
                 }
 
                 graphics.setTooltipForNextFrame(this.font, tooltip, Optional.empty(), mouseX, mouseY);

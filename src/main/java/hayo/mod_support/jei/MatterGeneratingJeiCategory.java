@@ -59,7 +59,7 @@ public class MatterGeneratingJeiCategory implements IRecipeCategory<RecipeHolder
         if (holder.value().requiredUpgrade().value() != Items.AIR) {
             builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 1, 5)
                     .setBackground(SpriteJeiDrawable.UPGRADE_SLOT, -1, -1)
-                    .addRichTooltipCallback((_, tooltip) -> tooltip.add(Component.translatable("hayo.required_upgrade").withStyle(ChatFormatting.YELLOW)))
+                    .addRichTooltipCallback((_, tooltip) -> tooltip.add(Component.translatable("hayo.gui.required_upgrade").withStyle(ChatFormatting.YELLOW)))
                     .add(holder.value().requiredUpgrade().value());
         }
 
@@ -80,7 +80,7 @@ public class MatterGeneratingJeiCategory implements IRecipeCategory<RecipeHolder
                 .setPosition(23, 5)
                 .setTooltip(List.of(
                         EnergyTexts.amount(energyCost),
-                        Component.translatable("hayo.machine.recipe_duration", duration, useRate).withStyle(ChatFormatting.GRAY)
+                        Component.translatable("hayo.gui.recipe_duration", duration, useRate).withStyle(ChatFormatting.GRAY)
                 ));
 
         builder.addText(EnergyTexts.amount(energyCost), Integer.MAX_VALUE, Integer.MAX_VALUE)

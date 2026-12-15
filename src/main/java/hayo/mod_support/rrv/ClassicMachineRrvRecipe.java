@@ -201,7 +201,7 @@ public class ClassicMachineRrvRecipe implements ReliableClientRecipe {
             HayoSprites.blitSlot(graphics, 87, 4);
             graphics.fakeItem(recipe.result().create().copyWithCount(1), 88, 5);
 
-            var subscriptChance = Component.translatable("hayo.subscript_chance", StringUtils.toSubscriptDigits(recipe.extraResultChance));
+            var subscriptChance = Component.translatable("hayo.gui.chance_subscript", StringUtils.toSubscriptDigits(recipe.extraResultChance));
             int chanceWidth = font.width(subscriptChance);
             graphics.text(font, subscriptChance, 87 + 18 - chanceWidth, 4 + 18 - font.lineHeight, 0xFFFFFFFF, true);
         }

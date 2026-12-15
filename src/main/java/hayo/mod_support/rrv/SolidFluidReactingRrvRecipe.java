@@ -154,7 +154,7 @@ public class SolidFluidReactingRrvRecipe implements ReliableClientRecipe {
                 int y = 4 + (i % 3) * 18;
                 graphics.fakeItem(result.template().create(), x + 1, y + 1);
 
-                var subscriptChance = Component.translatable("hayo.subscript_chance", StringUtils.toSubscriptDigits(chance));
+                var subscriptChance = Component.translatable("hayo.gui.chance_subscript", StringUtils.toSubscriptDigits(chance));
                 int chanceWidth = font.width(subscriptChance);
                 graphics.text(font, subscriptChance, x + 18 - chanceWidth, y + 18 - font.lineHeight, 0xFFFFFFFF, true);
             }

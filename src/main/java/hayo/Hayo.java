@@ -533,29 +533,29 @@ public class Hayo {
         public static final Item OVERCLOCK_UPGRADE = registerItem("overclock_upgrade",
                 props -> new UpgradeItem(
                         props,
-                        Component.translatable("hayo.upgrades.when_in_a_valid_machine").withStyle(ChatFormatting.GRAY),
-                        Component.translatable("hayo.upgrades.crafting_speed", "+100%").withStyle(ChatFormatting.DARK_AQUA),
-                        Component.translatable("hayo.upgrades.recipe_cost", "+25%").withStyle(ChatFormatting.DARK_AQUA)
+                        Component.translatable("hayo.gui.upgrade.when_in_a_valid_machine").withStyle(ChatFormatting.GRAY),
+                        Component.translatable("hayo.gui.upgrade.crafting_speed", "+100%").withStyle(ChatFormatting.DARK_AQUA),
+                        Component.translatable("hayo.gui.upgrade.recipe_cost", "+25%").withStyle(ChatFormatting.DARK_AQUA)
                 ),
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16));
 
         public static final Item CAPACITOR_UPGRADE = registerItem("capacitor_upgrade",
                 props -> new UpgradeItem(
                         props,
-                        Component.translatable("hayo.upgrades.when_in_a_valid_machine").withStyle(ChatFormatting.GRAY),
-                        Component.translatable("hayo.upgrades.energy_capacity", "+10000").withStyle(ChatFormatting.DARK_AQUA)
+                        Component.translatable("hayo.gui.upgrade.when_in_a_valid_machine").withStyle(ChatFormatting.GRAY),
+                        Component.translatable("hayo.gui.upgrade.energy_capacity", "+10000").withStyle(ChatFormatting.DARK_AQUA)
                 ),
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16));
 
         public static final Item STREAMLINE_UPGRADE = registerItem("streamline_upgrade",
                 props -> new UpgradeItem(
                         props,
-                        Component.translatable("hayo.upgrades.when_in_a_valid_machine").withStyle(ChatFormatting.GRAY),
-                        Component.translatable("hayo.upgrades.heat1").withStyle(ChatFormatting.DARK_AQUA),
-                        Component.translatable("hayo.upgrades.heat2").withStyle(ChatFormatting.DARK_AQUA),
-                        Component.translatable("hayo.upgrades.crafting_speed", "+300%").withStyle(ChatFormatting.DARK_AQUA),
-                        Component.translatable("hayo.upgrades.heat3").withStyle(ChatFormatting.DARK_AQUA),
-                        Component.translatable("hayo.upgrades.heat4").withStyle(ChatFormatting.DARK_AQUA)
+                        Component.translatable("hayo.gui.upgrade.when_in_a_valid_machine").withStyle(ChatFormatting.GRAY),
+                        Component.translatable("hayo.gui.upgrade.heat1").withStyle(ChatFormatting.DARK_AQUA),
+                        Component.translatable("hayo.gui.upgrade.heat2").withStyle(ChatFormatting.DARK_AQUA),
+                        Component.translatable("hayo.gui.upgrade.crafting_speed", "+300%").withStyle(ChatFormatting.DARK_AQUA),
+                        Component.translatable("hayo.gui.upgrade.heat3").withStyle(ChatFormatting.DARK_AQUA),
+                        Component.translatable("hayo.gui.upgrade.heat4").withStyle(ChatFormatting.DARK_AQUA)
                 ),
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16));
 
@@ -566,34 +566,34 @@ public class Hayo {
         public static final Item BLASTING_UPGRADE = registerItem("blasting_upgrade",
                 props -> new UpgradeItem(
                         props,
-                        Component.translatable("hayo.upgrades.when_in_machine", Component.translatable("block.hayo.electric_furnace")).withStyle(ChatFormatting.GRAY),
-                        Component.translatable("hayo.upgrades.use_blasting_recipes").withStyle(ChatFormatting.DARK_AQUA),
-                        Component.translatable("hayo.upgrades.crafting_speed", "+100%").withStyle(ChatFormatting.DARK_AQUA)
+                        Component.translatable("hayo.gui.upgrade.when_in_machine", Component.translatable("block.hayo.electric_furnace")).withStyle(ChatFormatting.GRAY),
+                        Component.translatable("hayo.gui.upgrade.blasting.desc").withStyle(ChatFormatting.DARK_AQUA),
+                        Component.translatable("hayo.gui.upgrade.crafting_speed", "+100%").withStyle(ChatFormatting.DARK_AQUA)
                 ),
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16)
         );
         public static final Item SMOKING_UPGRADE = registerItem("smoking_upgrade",
                 props -> new UpgradeItem(
                         props,
-                        Component.translatable("hayo.upgrades.when_in_machine", Component.translatable("block.hayo.electric_furnace")).withStyle(ChatFormatting.GRAY),
-                        Component.translatable("hayo.upgrades.use_smoking_recipes").withStyle(ChatFormatting.DARK_AQUA),
-                        Component.translatable("hayo.upgrades.crafting_speed", "+100%").withStyle(ChatFormatting.DARK_AQUA)
+                        Component.translatable("hayo.gui.upgrade.when_in_machine", Component.translatable("block.hayo.electric_furnace")).withStyle(ChatFormatting.GRAY),
+                        Component.translatable("hayo.gui.upgrade.smoking.desc").withStyle(ChatFormatting.DARK_AQUA),
+                        Component.translatable("hayo.gui.upgrade.crafting_speed", "+100%").withStyle(ChatFormatting.DARK_AQUA)
                 ),
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16));
 
         public static final Item EXOTIC_MATTER_UPGRADE = registerItem("exotic_matter_upgrade",
                 props -> new UpgradeItem(
                         props,
-                        Component.translatable("hayo.upgrades.when_in_machine", Component.translatable("block.hayo.matter_generator")).withStyle(ChatFormatting.GRAY),
-                        Component.translatable("hayo.upgrades.allows_creating_nether_star").withStyle(ChatFormatting.DARK_AQUA)
+                        Component.translatable("hayo.gui.upgrade.when_in_machine", Component.translatable("block.hayo.matter_generator")).withStyle(ChatFormatting.GRAY),
+                        Component.translatable("hayo.gui.upgrade.exotic_matter.desc").withStyle(ChatFormatting.DARK_AQUA)
                 ),
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16)
         );
         public static final Item LIFE_UPGRADE = registerItem("life_upgrade",
                 props -> new UpgradeItem(
                         props,
-                        Component.translatable("hayo.upgrades.when_in_machine", Component.translatable("block.hayo.matter_generator")).withStyle(ChatFormatting.GRAY),
-                        Component.translatable("hayo.upgrades.allows_creating_overworld_life").withStyle(ChatFormatting.DARK_AQUA)
+                        Component.translatable("hayo.gui.upgrade.when_in_machine", Component.translatable("block.hayo.matter_generator")).withStyle(ChatFormatting.GRAY),
+                        Component.translatable("hayo.gui.upgrade.life.desc").withStyle(ChatFormatting.DARK_AQUA)
                 ),
                 new Item.Properties().rarity(Rarity.RARE).stacksTo(16)
         );

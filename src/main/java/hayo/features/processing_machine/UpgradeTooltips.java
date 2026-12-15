@@ -19,14 +19,14 @@ public class UpgradeTooltips {
         List<Component> components = Lists.newArrayList(
                 EnergyTexts.amountAndPercentage(data.energy(), data.capacity()),
                 EnergyTexts.maxAmount(data.capacity()).withStyle(ChatFormatting.GRAY),
-                Component.translatable("hayo.machine.energy_use_with_base_and_bonus",
+                Component.translatable("hayo.gui.energy_use_with_base_and_bonus",
                         data.energyUseRate(),
                         baseEnergyUse,
                         String.format("%+.0f", data.extraCraftingSpeed())
                 ).withStyle(ChatFormatting.GRAY)
         );
         if (data.hasInductionUpgrade()) {
-            components.add(Component.translatable("hayo.machine.heat",
+            components.add(Component.translatable("hayo.gui.heat",
                     String.format("%.1f", data.inductionHeat() * 100F / UpgradableMachineBlockEntity.MAX_INDUCTION_HEAT),
                     data.getRecipeProgressPerTick()
             ).withStyle(ChatFormatting.GRAY));
@@ -34,11 +34,11 @@ public class UpgradeTooltips {
 
         components.add(Component.empty());
         if (data.matchesRecipe()) {
-            components.add(Component.translatable("hayo.machine.current_recipe").withStyle(ChatFormatting.GRAY));
+            components.add(Component.translatable("hayo.gui.current_recipe").withStyle(ChatFormatting.GRAY));
         } else {
-            components.add(Component.translatable("hayo.machine.default_recipe").withStyle(ChatFormatting.GRAY));
+            components.add(Component.translatable("hayo.gui.default_recipe").withStyle(ChatFormatting.GRAY));
         }
-        components.add(Component.translatable("hayo.machine.recipe_cost",
+        components.add(Component.translatable("hayo.gui.recipe_cost",
                 data.recipeCost(),
                 defaultRecipeCost,
                 String.format("%+.0f", data.extraRecipeCost())
@@ -47,7 +47,7 @@ public class UpgradeTooltips {
         float duration = Mth.positiveCeilDiv(data.recipeCost(), data.getRecipeProgressPerTick()) / 20F;
         float defaultDuration = Mth.positiveCeilDiv(defaultRecipeCost, baseEnergyUse) / 20F;
         float relativeDuration = duration / defaultDuration * 100;
-        components.add(Component.translatable("hayo.machine.recipe_duration_with_upgrades",
+        components.add(Component.translatable("hayo.gui.recipe_duration_with_upgrades",
                 String.format("%.0f", duration),
                 data.getRecipeProgressPerTick(),
                 String.format("%.0f", defaultDuration),
@@ -60,7 +60,7 @@ public class UpgradeTooltips {
     public static void addUpgradeContext(ItemStack stack, List<Component> tooltip, AbstractContainerMenu menu, TagKey<Item> upgradeTag, int firstUpgrade, int lastUpgrade) {
         if (!stack.is(upgradeTag)) {
             tooltip.add(Component.empty());
-            tooltip.add(Component.translatable("hayo.machine.not_compatible_uprade").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.translatable("hayo.gui.not_compatible_uprade").withStyle(ChatFormatting.RED));
         } else if (stack.is(Hayo.ItemTags.NON_REPEATABLE_UPGRADES) || stack.is(Hayo.ItemTags.MODAL_UPGRADES)) {
             boolean hoveringItself = false;
             boolean repeats = false;
@@ -83,10 +83,10 @@ public class UpgradeTooltips {
             if (!hoveringItself) {
                 if (repeats) {
                     tooltip.add(Component.empty());
-                    tooltip.add(Component.translatable("hayo.machine.already_installed_upgrade").withStyle(ChatFormatting.RED));
+                    tooltip.add(Component.translatable("hayo.gui.already_installed_upgrade").withStyle(ChatFormatting.RED));
                 } else if (conflicts) {
                     tooltip.add(Component.empty());
-                    tooltip.add(Component.translatable("hayo.machine.conflicts_with_installed_upgrade").withStyle(ChatFormatting.RED));
+                    tooltip.add(Component.translatable("hayo.gui.conflicts_with_installed_upgrade").withStyle(ChatFormatting.RED));
                 }
             }
         }

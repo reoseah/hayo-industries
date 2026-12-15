@@ -65,7 +65,7 @@ public class FluidFillingJeiCategory implements IRecipeCategory<RecipeHolder<Flu
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<FluidFillingRecipe> holder, IFocusGroup focuses) {
         var recipe = holder.value();
 
-        builder.addText(Component.translatable("hayo.ticks", recipe.ticks()), Integer.MAX_VALUE, Integer.MAX_VALUE).setColor(0xFF404040).setPosition(50, 42);
+        builder.addText(Component.translatable("hayo.gui.ticks", recipe.ticks()), Integer.MAX_VALUE, Integer.MAX_VALUE).setColor(0xFF404040).setPosition(50, 42);
 
         builder.addDrawableWidget(FluidTankJeiDrawable.ofIngredient(recipe.inputFluid(), SolidFluidReactorBlockEntity.FLUID_CAPACITY))
                 .setPosition(0, -1)

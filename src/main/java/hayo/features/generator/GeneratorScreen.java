@@ -1,9 +1,9 @@
 package hayo.features.generator;
 
 import hayo.Hayo;
-import hayo.shared.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
+import hayo.shared.HayoSprites;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -59,28 +59,12 @@ public class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu> {
 
     @Override
     protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
-//        var fuelValues = FuelValues.vanillaBurnTimes(Minecraft.getInstance().level.registryAccess(), FeatureFlags.DEFAULT_FLAGS);
         if (stack.has(DataComponents.COOKING_FUEL)) {
             if (stack.is(Hayo.ItemTags.DISABLED_GENERATOR_FUELS)) {
                 var tooltip = super.getTooltipFromContainerItem(stack);
                 tooltip.add(Component.empty());
-                tooltip.add(Component.translatable("hayo.generator.disabled_fuel").withStyle(ChatFormatting.RED));
+                tooltip.add(Component.translatable("hayo.gui.generator.disabled_fuel").withStyle(ChatFormatting.RED));
                 return tooltip;
-            } else {
-                // FIXME readd
-//                var energyValue = stack.get(DataComponents.COOKING_FUEL).burnTime().get(new LootContext.Builder(new LootParams()))
-//
-//                        * GeneratorBlockEntity.ENERGY_PER_FUEL_TICK;
-//
-//                var tooltip = super.getTooltipFromContainerItem(stack);
-//                tooltip.add(Component.empty());
-//                if (stack.count() == 1) {
-//                    tooltip.add(Component.translatable("hayo.generator.item_value", energyValue).withStyle(ChatFormatting.DARK_AQUA));
-//                } else {
-//                    tooltip.add(Component.translatable("hayo.generator.stack_value", energyValue, energyValue * stack.count()).withStyle(ChatFormatting.DARK_AQUA));
-//                }
-//
-//                return tooltip;
             }
         }
         return super.getTooltipFromContainerItem(stack);
