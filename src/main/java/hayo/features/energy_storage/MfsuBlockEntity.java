@@ -1,7 +1,7 @@
 package hayo.features.energy_storage;
 
 import hayo.Hayo;
-import hayo.HayoConfig;
+import hayo.features.config.HayoConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;

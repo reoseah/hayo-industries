@@ -1,10 +1,13 @@
-package hayo.shared;
+package hayo.features.config;
 
 import com.mojang.serialization.*;
 
 import java.util.*;
 import java.util.stream.Stream;
 
+/// Cleanroom implementation of "prickle" format by Darkhax based purely on
+/// description at [Modrinth page](https://modrinth.com/mod/prickle).
+/// More "inspired by", with no goal to be compatible or have any parity.
 public class PrickleCodecs {
     private static final String VALUE_KEY = "value";
 

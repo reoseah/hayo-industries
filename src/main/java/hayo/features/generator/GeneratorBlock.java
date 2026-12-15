@@ -1,7 +1,7 @@
 package hayo.features.generator;
 
 import hayo.Hayo;
-import hayo.HayoConfig;
+import hayo.features.config.HayoConfig;
 import hayo.shared.block.HorizontalDirectionalElectricalBlock;
 import hayo.shared.item.HayoBlockItem;
 import hayo.energy.EnergyTexts;

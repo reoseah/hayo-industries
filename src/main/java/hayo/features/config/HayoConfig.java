@@ -1,23 +1,33 @@
-package hayo;
+package hayo.features.config;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import hayo.Hayo;
+import io.netty.buffer.ByteBuf;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StrictJsonParser;
 import org.jetbrains.annotations.NotNull;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.nio.file.Files;
 
-import static hayo.shared.PrickleCodecs.*;
+import static hayo.features.config.PrickleCodecs.*;
 
 public record HayoConfig(GenerationConfig generation, EnergyStorageConfig energyStorage) {
-    public static final Logger LOGGER = LoggerFactory.getLogger("HAYO/Config");
     public static final MapCodec<HayoConfig> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
             .group(
                     GenerationConfig.CONFIG_CODEC.fieldOf("generation").orElseGet(GenerationConfig::new).forGetter(HayoConfig::generation),
@@ -26,10 +36,19 @@ public record HayoConfig(GenerationConfig generation, EnergyStorageConfig energy
             .apply(instance, HayoConfig::new)
     );
 
-    // TODO: sync server config to client
+    public static final StreamCodec<ByteBuf, HayoConfig> STREAM_CODEC = StreamCodec.composite(
+            GenerationConfig.STREAM_CODEC, HayoConfig::generation,
+            EnergyStorageConfig.STREAM_CODEC, HayoConfig::energyStorage,
+            HayoConfig::new
+    );
+
     private static HayoConfig instance;
+    private static HayoConfig synchronizedInstance;
 
     public static @NotNull HayoConfig instance() {
+        if (synchronizedInstance != null) {
+            return synchronizedInstance;
+        }
         return instance;
     }
 
@@ -43,7 +62,7 @@ public record HayoConfig(GenerationConfig generation, EnergyStorageConfig energy
                 throw new RuntimeException("Error while reading config", e);
             }
         } else {
-            LOGGER.info("Config file doesn't exist, creating default one...");
+            Hayo.LOGGER.info("Config file doesn't exist, creating default one...");
 
             instance = CODEC.codec().parse(JsonOps.INSTANCE, new JsonObject()).result().orElseThrow();
 
@@ -57,6 +76,29 @@ public record HayoConfig(GenerationConfig generation, EnergyStorageConfig energy
                 throw new RuntimeException("Error while writing default config", e);
             }
         }
+    }
+
+    public record ClientboundPayload(HayoConfig config) implements CustomPacketPayload {
+        public static final StreamCodec<ByteBuf, ClientboundPayload> STREAM_CODEC = HayoConfig.STREAM_CODEC.map(ClientboundPayload::new, ClientboundPayload::config);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return Hayo.PacketPayloads.CONFIG;
+        }
+    }
+
+    public static void handleServerJoinEvent(ServerGamePacketListenerImpl listener, PacketSender sender, MinecraftServer server) {
+        sender.sendPacket(new ClientboundPayload(instance));
+    }
+
+    @Environment(EnvType.CLIENT)
+    public static void handlePayload(ClientboundPayload payload, ClientPlayNetworking.Context context) {
+        synchronizedInstance = payload.config;
+    }
+
+    @Environment(EnvType.CLIENT)
+    public static void handleDisconnect(ClientPacketListener listener, Minecraft minecraft) {
+        synchronizedInstance = null;
     }
 
     public record GenerationConfig(int generatorFuelRate, int generatorOutput) {
@@ -90,6 +132,12 @@ public record HayoConfig(GenerationConfig generation, EnergyStorageConfig energy
                 )
                 .apply(instance, GenerationConfig::new)
         );
+
+        public static final StreamCodec<ByteBuf, GenerationConfig> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, GenerationConfig::generatorFuelRate,
+                ByteBufCodecs.VAR_INT, GenerationConfig::generatorOutput,
+                GenerationConfig::new
+        );
     }
 
     public record EnergyStorageConfig(int batboxCapacity, int batboxTransferRate, int mfeCapacity, int mfeTransferRate,
@@ -121,6 +169,16 @@ public record HayoConfig(GenerationConfig generation, EnergyStorageConfig energy
                         wrap(ExtraCodecs.POSITIVE_INT, defaultValue(DEFAULT_MFSU_TRANSFER_RATE)).fieldOf("mfsu_transfer_rate").orElse(DEFAULT_MFSU_TRANSFER_RATE).forGetter(EnergyStorageConfig::mfsuTransferRate)
                 )
                 .apply(instance, EnergyStorageConfig::new)
+        );
+
+        public static final StreamCodec<ByteBuf, EnergyStorageConfig> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, EnergyStorageConfig::batboxCapacity,
+                ByteBufCodecs.VAR_INT, EnergyStorageConfig::batboxTransferRate,
+                ByteBufCodecs.VAR_INT, EnergyStorageConfig::mfeCapacity,
+                ByteBufCodecs.VAR_INT, EnergyStorageConfig::mfeTransferRate,
+                ByteBufCodecs.VAR_INT, EnergyStorageConfig::mfsuCapacity,
+                ByteBufCodecs.VAR_INT, EnergyStorageConfig::mfsuTransferRate,
+                EnergyStorageConfig::new
         );
     }
 }

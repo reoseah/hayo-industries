@@ -1,6 +1,7 @@
 package hayo;
 
 import hayo.features.BatteryPackRenderer;
+import hayo.features.config.HayoConfig;
 import hayo.features.energy_armor.EnergyArmorRenderer;
 import hayo.features.energy_storage.EnergyStorageScreen;
 import hayo.features.generator.GeneratorScreen;
@@ -10,6 +11,8 @@ import hayo.features.processing_machine.matter_generator.MatterGeneratorScreen;
 import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorScreen;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
@@ -60,5 +63,8 @@ public class HayoClient {
         ArmorRenderer.register(ctx -> new EnergyArmorRenderer(ctx, NANO_LEGGINGS_TEXTURE, ENERGY_ARMOR_OVERLAY_LEGGINGS_TEXTURE), Hayo.Items.NANO_LEGGINGS);
         ArmorRenderer.register(ctx -> new EnergyArmorRenderer(ctx, QUANTUM_TEXTURE, ENERGY_ARMOR_OVERLAY_TEXTURE), Hayo.Items.QUANTUM_HELMET, Hayo.Items.QUANTUM_CHESTPLATE, Hayo.Items.QUANTUM_BOOTS);
         ArmorRenderer.register(ctx -> new EnergyArmorRenderer(ctx, QUANTUM_LEGGINGS_TEXTURE, ENERGY_ARMOR_OVERLAY_LEGGINGS_TEXTURE), Hayo.Items.QUANTUM_LEGGINGS);
+
+        ClientPlayNetworking.registerGlobalReceiver(Hayo.PacketPayloads.CONFIG, HayoConfig::handlePayload);
+        ClientPlayConnectionEvents.DISCONNECT.register(HayoConfig::handleDisconnect);
     }
 }

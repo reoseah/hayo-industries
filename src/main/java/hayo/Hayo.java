@@ -1,13 +1,11 @@
 package hayo;
 
 import com.mojang.serialization.MapCodec;
-import hayo.shared.item.HayoBlockItem;
-import hayo.shared.item.SimpleElectricItem;
-import hayo.shared.item.UpgradeItem;
 import hayo.energy.item.*;
 import hayo.features.ChemfuelFluid;
 import hayo.features.WrenchItem;
 import hayo.features.cable.CableBlock;
+import hayo.features.config.HayoConfig;
 import hayo.features.energy_storage.*;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
 import hayo.features.fluid_stack.FluidFillingRecipe;
@@ -35,12 +33,16 @@ import hayo.features.rubber_tree.RubberFoliagePlacer;
 import hayo.features.rubber_tree.RubberLeavesBlock;
 import hayo.features.solar_panel.SolarPanelBlock;
 import hayo.features.solar_panel.SolarPanelBlockEntity;
+import hayo.shared.item.HayoBlockItem;
+import hayo.shared.item.SimpleElectricItem;
+import hayo.shared.item.UpgradeItem;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
@@ -166,6 +168,7 @@ public class Hayo {
                             .addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, feature);
                 }
         );
+        ServerPlayConnectionEvents.JOIN.register(HayoConfig::handleServerJoinEvent);
     }
 
     public static Identifier id(String path) {
@@ -946,6 +949,7 @@ public class Hayo {
     }
 
     public static class PacketPayloads {
+        public static final CustomPacketPayload.Type<HayoConfig.ClientboundPayload> CONFIG = registerClientbound("config", HayoConfig.ClientboundPayload.STREAM_CODEC);
 
         public static void initialize() {
         }
