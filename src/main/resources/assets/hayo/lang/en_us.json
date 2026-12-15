@@ -189,5 +189,6 @@
   "hayo.machine.slot_access.input_output": "Input and Output",
   "hayo.machine.slot_access.other": "Fuel/Battery",
   "hayo.machine.slot_access.all": "All slots",
-  "hayo.gui.swap_tanks": "Swap fluids"
+  "hayo.gui.swap_tanks": "Swap fluids",
+  "hayo.gui.sneak_click_to_copy_config": "Sneak-click machine to copy data"
 }
