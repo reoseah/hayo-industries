@@ -3,11 +3,8 @@
   "package": "hayo.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "AdvancementVisibilityEvaluatorMixin"
   ],
   "client": [
-    "client.AdvancementTabMixin",
-    "client.AdvancementWidgetMixin",
     "client.MouseHandlerMixin"
   ],
   "injectors": {
