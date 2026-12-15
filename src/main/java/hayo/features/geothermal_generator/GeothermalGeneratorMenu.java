@@ -1,7 +1,7 @@
 package hayo.features.geothermal_generator;
 
 import hayo.Hayo;
-import hayo.common.menu.HayoContainerMenu;
+import hayo.shared.menu.HayoContainerMenu;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;

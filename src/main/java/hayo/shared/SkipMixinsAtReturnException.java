@@ -1,4 +1,4 @@
-package hayo.common;
+package hayo.shared;
 
 public class SkipMixinsAtReturnException extends RuntimeException {
     public SkipMixinsAtReturnException() {

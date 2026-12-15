@@ -1,8 +1,8 @@
 package hayo.features.processing_machine.classic;
 
 import hayo.Hayo;
-import hayo.common.HayoSprites;
-import hayo.common.IntRange;
+import hayo.shared.HayoSprites;
+import hayo.shared.IntRange;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.processing_machine.SlotConfigurationPanel;
 import hayo.features.processing_machine.UpgradeTooltips;

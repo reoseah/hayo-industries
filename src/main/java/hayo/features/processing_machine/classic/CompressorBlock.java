@@ -1,7 +1,7 @@
 package hayo.features.processing_machine.classic;
 
 import hayo.Hayo;
-import hayo.common.block.HorizontalDirectionalElectricalBlock;
+import hayo.shared.block.HorizontalDirectionalElectricalBlock;
 import hayo.energy.block.EnergyReceiver;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;

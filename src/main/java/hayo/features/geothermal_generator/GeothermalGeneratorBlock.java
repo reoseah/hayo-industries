@@ -1,7 +1,7 @@
 package hayo.features.geothermal_generator;
 
 import hayo.Hayo;
-import hayo.common.block.HorizontalDirectionalElectricalBlock;
+import hayo.shared.block.HorizontalDirectionalElectricalBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;

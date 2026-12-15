@@ -1,6 +1,6 @@
-package hayo.common.block;
+package hayo.shared.block;
 
-import hayo.common.blockentity.EnergyReceiverBlockEntity;
+import hayo.shared.blockentity.EnergyReceiverBlockEntity;
 import hayo.energy.block.EnergyGrid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

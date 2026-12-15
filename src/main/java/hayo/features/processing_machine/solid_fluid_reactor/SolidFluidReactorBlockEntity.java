@@ -1,8 +1,8 @@
 package hayo.features.processing_machine.solid_fluid_reactor;
 
 import hayo.Hayo;
-import hayo.common.HayoContainerUtils;
-import hayo.common.IntRange;
+import hayo.shared.HayoContainerUtils;
+import hayo.shared.IntRange;
 import hayo.energy.item.EnergyComponents;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
 import hayo.features.fluid_stack.FluidFillingRecipe;

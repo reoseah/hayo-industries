@@ -1,6 +1,6 @@
 package hayo.features.geothermal_generator;
 
-import hayo.common.HayoSprites;
+import hayo.shared.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.fluid_stack.HayoFluidRendering;

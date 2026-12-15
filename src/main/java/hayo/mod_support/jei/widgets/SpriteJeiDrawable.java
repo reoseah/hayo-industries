@@ -1,6 +1,6 @@
 package hayo.mod_support.jei.widgets;
 
-import hayo.common.HayoSprites;
+import hayo.shared.HayoSprites;
 import mezz.jei.api.gui.drawable.IDrawable;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;

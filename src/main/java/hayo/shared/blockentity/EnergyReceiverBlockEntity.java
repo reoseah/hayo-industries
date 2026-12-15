@@ -1,4 +1,4 @@
-package hayo.common.blockentity;
+package hayo.shared.blockentity;
 
 import hayo.energy.item.EnergyComponents;
 import lombok.Getter;

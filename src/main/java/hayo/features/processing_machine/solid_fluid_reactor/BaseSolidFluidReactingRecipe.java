@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import hayo.common.ItemTemplateWithChance;
+import hayo.shared.ItemTemplateWithChance;
 import hayo.features.fluid_stack.FluidIngredientAmount;
 import hayo.features.fluid_stack.FluidStack;
 import hayo.features.fluid_stack.ItemFluidRecipeInput;

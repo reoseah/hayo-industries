@@ -1,8 +1,8 @@
 package hayo.features.processing_machine.solid_fluid_reactor;
 
 import hayo.Hayo;
-import hayo.common.menu.HayoContainerMenu;
-import hayo.common.menu.ResultSlot;
+import hayo.shared.menu.HayoContainerMenu;
+import hayo.shared.menu.ResultSlot;
 import hayo.energy.item.EnergyComponents;
 import hayo.features.fluid_stack.ItemFluidRecipeInput;
 import hayo.features.processing_machine.UpgradableMachineBlockEntity;

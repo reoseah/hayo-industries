@@ -1,6 +1,6 @@
-package hayo.common.menu;
+package hayo.shared.menu;
 
-import hayo.common.IntRange;
+import hayo.shared.IntRange;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;

@@ -1,4 +1,4 @@
-package hayo.common.item;
+package hayo.shared.item;
 
 import hayo.energy.EnergyTexts;
 import hayo.energy.item.EnergyComponents;

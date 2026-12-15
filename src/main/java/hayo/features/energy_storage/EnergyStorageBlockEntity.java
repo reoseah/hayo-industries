@@ -1,7 +1,7 @@
 package hayo.features.energy_storage;
 
-import hayo.common.block.DirectionalElectricalBlock;
-import hayo.common.blockentity.EnergyReceiverBlockEntity;
+import hayo.shared.block.DirectionalElectricalBlock;
+import hayo.shared.blockentity.EnergyReceiverBlockEntity;
 import hayo.energy.block.EnergyGrid;
 import hayo.energy.item.EnergyComponents;
 import lombok.Getter;

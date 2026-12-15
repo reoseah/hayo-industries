@@ -1,6 +1,6 @@
 package hayo.mod_support.jei;
 
-import hayo.common.HayoSprites;
+import hayo.shared.HayoSprites;
 import hayo.features.processing_machine.classic.ElectricFurnaceBlockEntity;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.recipe.types.IRecipeType;

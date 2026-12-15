@@ -1,7 +1,7 @@
 package hayo.features;
 
 import hayo.Hayo;
-import hayo.common.fluid.HayoFluid;
+import hayo.shared.fluid.HayoFluid;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;

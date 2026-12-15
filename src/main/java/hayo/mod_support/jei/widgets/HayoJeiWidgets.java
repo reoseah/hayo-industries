@@ -1,8 +1,8 @@
 package hayo.mod_support.jei.widgets;
 
-import hayo.common.HayoSprites;
-import hayo.common.ItemTemplateWithChance;
-import hayo.common.StringUtils;
+import hayo.shared.HayoSprites;
+import hayo.shared.ItemTemplateWithChance;
+import hayo.shared.StringUtils;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
 import net.minecraft.client.Minecraft;

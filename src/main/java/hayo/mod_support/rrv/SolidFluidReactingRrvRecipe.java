@@ -6,8 +6,8 @@ import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import hayo.Hayo;
-import hayo.common.HayoSprites;
-import hayo.common.StringUtils;
+import hayo.shared.HayoSprites;
+import hayo.shared.StringUtils;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.fluid_stack.HayoFluidRendering;
@@ -23,8 +23,8 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-import static hayo.common.HayoSprites.REACTING_ARROW;
-import static hayo.common.HayoSprites.REACTING_ARROW_OVERLAY;
+import static hayo.shared.HayoSprites.REACTING_ARROW;
+import static hayo.shared.HayoSprites.REACTING_ARROW_OVERLAY;
 
 public class SolidFluidReactingRrvRecipe implements ReliableClientRecipe {
     public static final ReliableClientRecipeType TYPE = new ReliableClientRecipeType() {

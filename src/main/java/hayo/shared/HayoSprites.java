@@ -1,4 +1,4 @@
-package hayo.common;
+package hayo.shared;
 
 import hayo.Hayo;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

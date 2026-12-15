@@ -1,7 +1,7 @@
 package hayo.features.generator;
 
 import hayo.Hayo;
-import hayo.common.HayoSprites;
+import hayo.shared.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import net.minecraft.ChatFormatting;

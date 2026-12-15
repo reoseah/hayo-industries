@@ -1,4 +1,4 @@
-package hayo.common.item;
+package hayo.shared.item;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;

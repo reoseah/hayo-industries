@@ -1,7 +1,7 @@
 package hayo.mod_support.jei;
 
 import hayo.Hayo;
-import hayo.common.HayoSprites;
+import hayo.shared.HayoSprites;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
 import hayo.features.fluid_stack.FluidFillingRecipe;
 import hayo.features.processing_machine.classic.*;

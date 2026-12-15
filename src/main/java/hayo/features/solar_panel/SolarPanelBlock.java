@@ -1,7 +1,7 @@
 package hayo.features.solar_panel;
 
 import hayo.Hayo;
-import hayo.common.item.HayoBlockItem;
+import hayo.shared.item.HayoBlockItem;
 import hayo.energy.EnergyTexts;
 import hayo.energy.block.EnergyCable;
 import hayo.energy.block.EnergyGrid;

@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 
 import java.nio.file.Files;
 
-import static hayo.common.PrickleCodecs.*;
+import static hayo.shared.PrickleCodecs.*;
 
 public record HayoConfig(GenerationConfig generation, EnergyStorageConfig energyStorage) {
     public static final Logger LOGGER = LoggerFactory.getLogger("HAYO/Config");

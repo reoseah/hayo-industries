@@ -1,7 +1,7 @@
 package hayo.features.processing_machine.classic;
 
-import hayo.common.menu.HayoContainerMenu;
-import hayo.common.menu.ResultSlot;
+import hayo.shared.menu.HayoContainerMenu;
+import hayo.shared.menu.ResultSlot;
 import hayo.energy.item.EnergyComponents;
 import hayo.features.processing_machine.UpgradableMachineBlockEntity;
 import hayo.features.processing_machine.UpgradableMachineData;

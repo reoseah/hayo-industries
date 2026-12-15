@@ -1,6 +1,6 @@
 package hayo.features.cable;
 
-import hayo.common.item.HayoBlockItem;
+import hayo.shared.item.HayoBlockItem;
 import hayo.energy.EnergyTexts;
 import hayo.energy.block.BaseEnergyBlock;
 import hayo.energy.block.EnergyCable;

@@ -1,6 +1,6 @@
 package hayo.mod_support.jei;
 
-import hayo.common.HayoSprites;
+import hayo.shared.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.features.processing_machine.matter_generator.MatterGeneratingRecipe;
 import hayo.features.processing_machine.matter_generator.MatterGeneratorBlockEntity;

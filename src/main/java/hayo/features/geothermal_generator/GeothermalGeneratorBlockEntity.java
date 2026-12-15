@@ -1,7 +1,7 @@
 package hayo.features.geothermal_generator;
 
 import hayo.Hayo;
-import hayo.common.blockentity.SimpleContainerBlockEntity;
+import hayo.shared.blockentity.SimpleContainerBlockEntity;
 import hayo.energy.block.EnergyGrid;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
 import hayo.features.fluid_stack.FluidStack;

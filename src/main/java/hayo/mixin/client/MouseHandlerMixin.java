@@ -2,7 +2,7 @@ package hayo.mixin.client;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import hayo.common.SkipMixinsAtReturnException;
+import hayo.shared.SkipMixinsAtReturnException;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;

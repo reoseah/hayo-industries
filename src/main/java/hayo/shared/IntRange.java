@@ -1,4 +1,4 @@
-package hayo.common;
+package hayo.shared;
 
 public record IntRange(int start, int end) {
     public boolean contains(int index) {

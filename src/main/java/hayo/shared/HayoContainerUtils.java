@@ -1,4 +1,4 @@
-package hayo.common;
+package hayo.shared;
 
 import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity;
 import net.minecraft.core.NonNullList;

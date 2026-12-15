@@ -1,8 +1,8 @@
 package hayo.features.processing_machine;
 
 import hayo.Hayo;
-import hayo.common.IntRange;
-import hayo.common.blockentity.EnergyReceiverBlockEntity;
+import hayo.shared.IntRange;
+import hayo.shared.blockentity.EnergyReceiverBlockEntity;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

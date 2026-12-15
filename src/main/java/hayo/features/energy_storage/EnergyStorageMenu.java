@@ -1,7 +1,7 @@
 package hayo.features.energy_storage;
 
 import hayo.Hayo;
-import hayo.common.menu.HayoContainerMenu;
+import hayo.shared.menu.HayoContainerMenu;
 import hayo.energy.item.EnergyComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;

@@ -1,4 +1,4 @@
-package hayo.common;
+package hayo.shared;
 
 public class StringUtils {
     public static String toSubscriptDigits(float chance) {

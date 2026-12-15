@@ -1,6 +1,6 @@
 package hayo.features.energy_storage;
 
-import hayo.common.HayoSprites;
+import hayo.shared.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import net.minecraft.ChatFormatting;

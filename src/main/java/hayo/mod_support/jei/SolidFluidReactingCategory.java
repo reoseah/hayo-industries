@@ -1,6 +1,6 @@
 package hayo.mod_support.jei;
 
-import hayo.common.HayoSprites;
+import hayo.shared.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.features.fluid_stack.HayoFluidRendering;
 import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactingRecipe;

@@ -1,4 +1,4 @@
-package hayo.common.blockentity;
+package hayo.shared.blockentity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;

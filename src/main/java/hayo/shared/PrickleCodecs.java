@@ -1,4 +1,4 @@
-package hayo.common;
+package hayo.shared;
 
 import com.mojang.serialization.*;
 

@@ -1,4 +1,4 @@
-package hayo.common.fluid;
+package hayo.shared.fluid;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

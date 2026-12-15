@@ -1,4 +1,4 @@
-package hayo.common.menu;
+package hayo.shared.menu;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;

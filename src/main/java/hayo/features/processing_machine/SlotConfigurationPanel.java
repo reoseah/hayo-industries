@@ -1,9 +1,9 @@
 package hayo.features.processing_machine;
 
 import hayo.Hayo;
-import hayo.common.HayoSprites;
-import hayo.common.IntRange;
-import hayo.common.SkipMixinsAtReturnException;
+import hayo.shared.HayoSprites;
+import hayo.shared.IntRange;
+import hayo.shared.SkipMixinsAtReturnException;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;

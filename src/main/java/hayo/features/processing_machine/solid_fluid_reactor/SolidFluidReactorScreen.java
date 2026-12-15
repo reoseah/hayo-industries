@@ -1,8 +1,8 @@
 package hayo.features.processing_machine.solid_fluid_reactor;
 
 import hayo.Hayo;
-import hayo.common.HayoSprites;
-import hayo.common.IntRange;
+import hayo.shared.HayoSprites;
+import hayo.shared.IntRange;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.fluid_stack.HayoFluidRendering;
 import hayo.features.processing_machine.SlotConfigurationPanel;
@@ -21,8 +21,8 @@ import java.util.List;
 import java.util.Optional;
 
 import static hayo.Hayo.ItemTags.SOLID_FLUID_REACTOR_UPGRADES;
-import static hayo.common.HayoSprites.REACTING_ARROW;
-import static hayo.common.HayoSprites.REACTING_ARROW_OVERLAY;
+import static hayo.shared.HayoSprites.REACTING_ARROW;
+import static hayo.shared.HayoSprites.REACTING_ARROW_OVERLAY;
 import static hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity.*;
 
 public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidReactorMenu> {

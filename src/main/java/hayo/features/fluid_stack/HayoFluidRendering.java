@@ -1,6 +1,6 @@
 package hayo.features.fluid_stack;
 
-import hayo.common.HayoSprites;
+import hayo.shared.HayoSprites;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;

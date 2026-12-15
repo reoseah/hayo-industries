@@ -2,8 +2,8 @@ package hayo.features.generator;
 
 import hayo.Hayo;
 import hayo.HayoConfig;
-import hayo.common.block.HorizontalDirectionalElectricalBlock;
-import hayo.common.blockentity.SimpleContainerBlockEntity;
+import hayo.shared.block.HorizontalDirectionalElectricalBlock;
+import hayo.shared.blockentity.SimpleContainerBlockEntity;
 import hayo.energy.block.EnergyGrid;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;

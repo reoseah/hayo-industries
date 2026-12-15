@@ -8,8 +8,8 @@ import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import hayo.Hayo;
-import hayo.common.HayoSprites;
-import hayo.common.StringUtils;
+import hayo.shared.HayoSprites;
+import hayo.shared.StringUtils;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.processing_machine.classic.ClassicMachineRecipe;
@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-import static hayo.common.HayoSprites.*;
+import static hayo.shared.HayoSprites.*;
 import static hayo.features.processing_machine.classic.ElectricFurnaceBlockEntity.ENERGY_USE_RATE;
 
 public class ClassicMachineRrvRecipe implements ReliableClientRecipe {

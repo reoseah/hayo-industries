@@ -2,7 +2,7 @@ package hayo.features.processing_machine.matter_generator;
 
 import com.google.common.collect.Lists;
 import hayo.Hayo;
-import hayo.common.HayoSprites;
+import hayo.shared.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.processing_machine.UpgradeTooltips;

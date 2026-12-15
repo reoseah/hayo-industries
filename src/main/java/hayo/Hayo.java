@@ -1,9 +1,9 @@
 package hayo;
 
 import com.mojang.serialization.MapCodec;
-import hayo.common.item.HayoBlockItem;
-import hayo.common.item.SimpleElectricItem;
-import hayo.common.item.UpgradeItem;
+import hayo.shared.item.HayoBlockItem;
+import hayo.shared.item.SimpleElectricItem;
+import hayo.shared.item.UpgradeItem;
 import hayo.energy.item.*;
 import hayo.features.ChemfuelFluid;
 import hayo.features.WrenchItem;
