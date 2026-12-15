@@ -24,14 +24,14 @@ import java.util.Optional;
 public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGeneratorMenu> {
     public static final int RECIPE_COLUMNS = 8;
     public static final int RECIPE_ROWS = 2;
-    public static final Identifier RECIPE_BACKGROUND = Hayo.modId("recipe_button/background");
-    public static final Identifier RECIPE = Hayo.modId("recipe_button/default");
-    public static final Identifier RECIPE_SELECTED = Hayo.modId("recipe_button/selected");
-    public static final Identifier RECIPE_HIGHLIGHTED = Hayo.modId("recipe_button/highlighted");
-    public static final Identifier RECIPE_DISABLED = Hayo.modId("recipe_button/disabled");
-    public static final Identifier SCROLLER_BACKGROUND = Hayo.modId("scroller/background");
-    public static final Identifier SCROLLER = Hayo.modId("scroller/default");
-    public static final Identifier SCROLLER_DISABLED = Hayo.modId("scroller/disabled");
+    public static final Identifier RECIPE_BACKGROUND = Hayo.id("recipe_button/background");
+    public static final Identifier RECIPE = Hayo.id("recipe_button/default");
+    public static final Identifier RECIPE_SELECTED = Hayo.id("recipe_button/selected");
+    public static final Identifier RECIPE_HIGHLIGHTED = Hayo.id("recipe_button/highlighted");
+    public static final Identifier RECIPE_DISABLED = Hayo.id("recipe_button/disabled");
+    public static final Identifier SCROLLER_BACKGROUND = Hayo.id("scroller/background");
+    public static final Identifier SCROLLER = Hayo.id("scroller/default");
+    public static final Identifier SCROLLER_DISABLED = Hayo.id("scroller/disabled");
 
     private int startIndex = 0;
     private float scrollOffset = 0;

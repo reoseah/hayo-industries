@@ -59,7 +59,7 @@ public class SolidFluidReactingRrvRecipe implements ReliableClientRecipe {
 
         @Override
         public Identifier getId() {
-            return Hayo.modId("solid_fluid_reacting");
+            return Hayo.id("solid_fluid_reacting");
         }
 
         @Override

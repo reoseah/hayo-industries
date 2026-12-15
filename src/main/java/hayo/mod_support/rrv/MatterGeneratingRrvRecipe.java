@@ -57,7 +57,7 @@ public class MatterGeneratingRrvRecipe implements ReliableClientRecipe {
 
         @Override
         public Identifier getId() {
-            return Hayo.modId("matter_generating");
+            return Hayo.id("matter_generating");
         }
 
         @Override

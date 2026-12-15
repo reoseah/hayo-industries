@@ -128,17 +128,17 @@ public class Hayo {
 
     public static final TreeGrower RUBBER_TREE = new TreeGrower(
             "hayo:rubber_tree",
-            WeightedList.of(modKey(Registries.FEATURE, "rubber_tree")),
+            WeightedList.of(resourceKey(Registries.FEATURE, "rubber_tree")),
             WeightedList.of(),
             WeightedList.of(),
-            modKey(Registries.FEATURE, "rubber_tree"));
+            resourceKey(Registries.FEATURE, "rubber_tree"));
 
-    public static final ResourceKey<LootTable> NETHER_STATION_CHEST = modKey(Registries.LOOT_TABLE, "chests/nether_station");
+    public static final ResourceKey<LootTable> NETHER_STATION_CHEST = resourceKey(Registries.LOOT_TABLE, "chests/nether_station");
 
     public static void initialize() {
         HayoConfig.createOrLoad();
 
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, modId("main"), TAB);
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("main"), TAB);
 
         Blocks.initialize();
         Components.initialize();
@@ -154,26 +154,26 @@ public class Hayo {
         SoundEvents.initialize();
         PacketPayloads.initialize();
 
-        BiomeModifications.create(modId("rubber_tree_patch")).add(
+        BiomeModifications.create(id("rubber_tree_patch")).add(
                 ModificationPhase.ADDITIONS,
                 BiomeSelectors.tag(BiomeTags.IS_FOREST)
                         .or(BiomeSelectors.tag(BiomeTags.IS_TAIGA))
                         .or(BiomeSelectors.tag(BiomeTags.IS_JUNGLE))
                         .or(BiomeSelectors.includeByKey(Biomes.SWAMP)),
                 (_, modificationCtx) -> {
-                    var feature = modKey(Registries.PLACED_FEATURE, "rubber_tree_patch");
+                    var feature = resourceKey(Registries.PLACED_FEATURE, "rubber_tree_patch");
                     modificationCtx.getGenerationSettings()
                             .addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, feature);
                 }
         );
     }
 
-    public static Identifier modId(String path) {
+    public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
-    public static <T> ResourceKey<T> modKey(ResourceKey<? extends Registry<T>> registryKey, String path) {
-        return ResourceKey.create(registryKey, modId(path));
+    public static <T> ResourceKey<T> resourceKey(ResourceKey<? extends Registry<T>> registryKey, String path) {
+        return ResourceKey.create(registryKey, id(path));
     }
 
     public static class Blocks {
@@ -253,17 +253,17 @@ public class Hayo {
         }
 
         private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> constructor, BlockBehaviour.Properties properties) {
-            var key = modKey(Registries.BLOCK, name);
+            var key = resourceKey(Registries.BLOCK, name);
             return Registry.register(BuiltInRegistries.BLOCK, key, constructor.apply(properties.setId(key)));
         }
     }
 
     public static class HBlockTags {
-        public static final TagKey<Block> WRENCH_MINEABLE = TagKey.create(Registries.BLOCK, modId("mineable/wrench"));
-        public static final TagKey<Block> CHAINSAW_MINEABLE = TagKey.create(Registries.BLOCK, modId("mineable/chainsaw"));
-        public static final TagKey<Block> DRILL_MINEABLE = TagKey.create(Registries.BLOCK, modId("mineable/drill"));
+        public static final TagKey<Block> WRENCH_MINEABLE = TagKey.create(Registries.BLOCK, id("mineable/wrench"));
+        public static final TagKey<Block> CHAINSAW_MINEABLE = TagKey.create(Registries.BLOCK, id("mineable/chainsaw"));
+        public static final TagKey<Block> DRILL_MINEABLE = TagKey.create(Registries.BLOCK, id("mineable/drill"));
 
-        public static final TagKey<Block> ROTATABLE_WITH_WRENCH = TagKey.create(Registries.BLOCK, modId("rotatable_with_wrench"));
+        public static final TagKey<Block> ROTATABLE_WITH_WRENCH = TagKey.create(Registries.BLOCK, id("rotatable_with_wrench"));
     }
 
     public static class Components {
@@ -278,7 +278,7 @@ public class Hayo {
                         .networkSynchronized(SlotConfiguration.STREAM_CODEC));
 
         public static <T> DataComponentType<T> register(String name, DataComponentType.Builder<T> builder) {
-            return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, modId(name), builder.build());
+            return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, id(name), builder.build());
         }
 
         public static void initialize() {
@@ -368,7 +368,7 @@ public class Hayo {
         public static final Item SILICON_BRONZE_HOE = registerItem("silicon_bronze_hoe", new Item.Properties().hoe(SILICON_BRONZE, -2.0F, -1.0F));
 
         private static final ArmorMaterial FLAK_ARMOR = new ArmorMaterial(
-                50, ArmorMaterials.makeDefense(3, 6, 8, 3, 11), 10, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC, 2.0F, 0.0F, ItemTags.FLAK_MATERIALS, modKey(EquipmentAssets.ROOT_ID, "flak")
+                50, ArmorMaterials.makeDefense(3, 6, 8, 3, 11), 10, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GENERIC, 2.0F, 0.0F, ItemTags.FLAK_MATERIALS, resourceKey(EquipmentAssets.ROOT_ID, "flak")
         );
         public static final Item FLAK_CHESTPLATE = registerItem("flak_chestplate", Item::new, new Item.Properties().humanoidArmor(FLAK_ARMOR, ArmorType.CHESTPLATE).stacksTo(1));
 
@@ -425,7 +425,7 @@ public class Hayo {
                     .stacksTo(1)
                     .component(DataComponents.EQUIPPABLE,
                             Equippable.builder(ArmorType.CHESTPLATE.getSlot())
-                                    .setAsset(modKey(EquipmentAssets.ROOT_ID, "battery_pack"))
+                                    .setAsset(resourceKey(EquipmentAssets.ROOT_ID, "battery_pack"))
                                     .build())
                     .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(capacity, transferLimit))
                     .component(EnergyComponents.CHARGES_INVENTORY, Unit.INSTANCE);
@@ -434,15 +434,15 @@ public class Hayo {
         public static final Item BATTERY_PACK = registerItem("battery_pack", SimpleElectricItem::new, createBatteryPackProperties(60_000, 32));
         public static final Item ADVANCED_BATTERY_PACK = registerItem("advanced_battery_pack", SimpleElectricItem::new, createBatteryPackProperties(300_000, 128));
 
-        private static final TagKey<DamageType> BYPASSES_NANO_ARMOR = TagKey.create(Registries.DAMAGE_TYPE, modId("bypasses_nano_armor"));
-        private static final TagKey<DamageType> BYPASSES_QUANTUM_ARMOR = TagKey.create(Registries.DAMAGE_TYPE, modId("bypasses_quantum_armor"));
+        private static final TagKey<DamageType> BYPASSES_NANO_ARMOR = TagKey.create(Registries.DAMAGE_TYPE, id("bypasses_nano_armor"));
+        private static final TagKey<DamageType> BYPASSES_QUANTUM_ARMOR = TagKey.create(Registries.DAMAGE_TYPE, id("bypasses_quantum_armor"));
 
         private static Item.Properties nanoArmorProperties(ArmorType type, int armor) {
             return new Item.Properties()
                     .stacksTo(1)
                     .rarity(Rarity.RARE)
                     .component(DataComponents.EQUIPPABLE, Equippable.builder(type.getSlot())
-                            .setAsset(modKey(EquipmentAssets.ROOT_ID, "nano"))
+                            .setAsset(resourceKey(EquipmentAssets.ROOT_ID, "nano"))
                             .build())
                     .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(100_000, 128))
                     .component(EnergyComponents.ELECTRIC_ARMOR, new ElectricArmor(type.getSlot(), BYPASSES_NANO_ARMOR, armor, 100));
@@ -459,7 +459,7 @@ public class Hayo {
                     .rarity(Rarity.RARE)
                     .fireResistant()
                     .component(DataComponents.EQUIPPABLE, Equippable.builder(type.getSlot())
-                            .setAsset(modKey(EquipmentAssets.ROOT_ID, "quantum"))
+                            .setAsset(resourceKey(EquipmentAssets.ROOT_ID, "quantum"))
                             .build())
                     .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(1_000_000, 512))
                     .component(EnergyComponents.ELECTRIC_ARMOR, new ElectricArmor(type.getSlot(), BYPASSES_QUANTUM_ARMOR, damageReduction, 200));
@@ -629,7 +629,7 @@ public class Hayo {
         }
 
         public static Item registerItem(String name, Function<Item.Properties, Item> constructor, Item.Properties properties) {
-            var key = modKey(Registries.ITEM, name);
+            var key = resourceKey(Registries.ITEM, name);
             return Registry.register(BuiltInRegistries.ITEM, key, constructor.apply(properties.setId(key)));
         }
 
@@ -776,20 +776,20 @@ public class Hayo {
     public static class ItemTags {
         public static final TagKey<Item> SILICON_BRONZE_INGOTS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "ingots/silicon_bronze"));
 
-        public static final TagKey<Item> FLAK_MATERIALS = TagKey.create(Registries.ITEM, modId("flak_materials"));
-        public static final TagKey<Item> DISABLED_GENERATOR_FUELS = TagKey.create(Registries.ITEM, modId("disabled_generator_fuels"));
+        public static final TagKey<Item> FLAK_MATERIALS = TagKey.create(Registries.ITEM, id("flak_materials"));
+        public static final TagKey<Item> DISABLED_GENERATOR_FUELS = TagKey.create(Registries.ITEM, id("disabled_generator_fuels"));
 
-        public static final TagKey<Item> UPGRADES = TagKey.create(Registries.ITEM, modId("upgrades"));
-        public static final TagKey<Item> NON_REPEATABLE_UPGRADES = TagKey.create(Registries.ITEM, modId("non_repeatable_upgrades"));
-        public static final TagKey<Item> MODAL_UPGRADES = TagKey.create(Registries.ITEM, modId("modal_upgrades"));
-        public static final TagKey<Item> ELECTRIC_FURNACE_UPGRADES = TagKey.create(Registries.ITEM, modId("upgrade/electric_furnace"));
-        public static final TagKey<Item> MACERATOR_UPGRADES = TagKey.create(Registries.ITEM, modId("upgrade/macerator"));
-        public static final TagKey<Item> COMPRESSOR_UPGRADES = TagKey.create(Registries.ITEM, modId("upgrade/compressor"));
-        public static final TagKey<Item> EXTRACTOR_UPGRADES = TagKey.create(Registries.ITEM, modId("upgrade/extractor"));
-        public static final TagKey<Item> SOLID_FLUID_REACTOR_UPGRADES = TagKey.create(Registries.ITEM, modId("upgrade/solid_fluid_reactor"));
-        public static final TagKey<Item> MATTER_GENERATOR_UPGRADES = TagKey.create(Registries.ITEM, modId("upgrade/matter_generator"));
+        public static final TagKey<Item> UPGRADES = TagKey.create(Registries.ITEM, id("upgrades"));
+        public static final TagKey<Item> NON_REPEATABLE_UPGRADES = TagKey.create(Registries.ITEM, id("non_repeatable_upgrades"));
+        public static final TagKey<Item> MODAL_UPGRADES = TagKey.create(Registries.ITEM, id("modal_upgrades"));
+        public static final TagKey<Item> ELECTRIC_FURNACE_UPGRADES = TagKey.create(Registries.ITEM, id("upgrade/electric_furnace"));
+        public static final TagKey<Item> MACERATOR_UPGRADES = TagKey.create(Registries.ITEM, id("upgrade/macerator"));
+        public static final TagKey<Item> COMPRESSOR_UPGRADES = TagKey.create(Registries.ITEM, id("upgrade/compressor"));
+        public static final TagKey<Item> EXTRACTOR_UPGRADES = TagKey.create(Registries.ITEM, id("upgrade/extractor"));
+        public static final TagKey<Item> SOLID_FLUID_REACTOR_UPGRADES = TagKey.create(Registries.ITEM, id("upgrade/solid_fluid_reactor"));
+        public static final TagKey<Item> MATTER_GENERATOR_UPGRADES = TagKey.create(Registries.ITEM, id("upgrade/matter_generator"));
 
-        public static final TagKey<Item> BATTERY_BOX_BATTERIES = TagKey.create(Registries.ITEM, modId("battery_box_batteries"));
+        public static final TagKey<Item> BATTERY_BOX_BATTERIES = TagKey.create(Registries.ITEM, id("battery_box_batteries"));
     }
 
     public static class BlockEntityTypes {
@@ -811,7 +811,7 @@ public class Hayo {
 
         public static <T extends BlockEntity> BlockEntityType<T> register(String name, FabricBlockEntityTypeBuilder.Factory<T> constructor, Block... blocks) {
             var type = FabricBlockEntityTypeBuilder.create(constructor, blocks).build();
-            return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, modId(name), type);
+            return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id(name), type);
         }
     }
 
@@ -823,7 +823,7 @@ public class Hayo {
         }
 
         public static <T extends Fluid> T register(String name, T fluid) {
-            return Registry.register(BuiltInRegistries.FLUID, modId(name), fluid);
+            return Registry.register(BuiltInRegistries.FLUID, id(name), fluid);
         }
     }
 
@@ -842,7 +842,7 @@ public class Hayo {
         }
 
         public static <T extends AbstractContainerMenu> MenuType<T> register(String name, MenuType.MenuSupplier<T> constructor) {
-            return Registry.register(BuiltInRegistries.MENU, modId(name), new MenuType<>(constructor, FeatureFlags.VANILLA_SET));
+            return Registry.register(BuiltInRegistries.MENU, id(name), new MenuType<>(constructor, FeatureFlags.VANILLA_SET));
         }
     }
 
@@ -855,7 +855,7 @@ public class Hayo {
         public static <T extends FoliagePlacer> FoliagePlacerType<T> register(String name, MapCodec<T> codec) {
             var type = new FoliagePlacerType<>(codec);
 
-            return Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, modId(name), type);
+            return Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, id(name), type);
         }
     }
 
@@ -879,7 +879,7 @@ public class Hayo {
                 }
             };
 
-            return Registry.register(BuiltInRegistries.RECIPE_TYPE, modId(name), type);
+            return Registry.register(BuiltInRegistries.RECIPE_TYPE, id(name), type);
         }
     }
 
@@ -903,7 +903,7 @@ public class Hayo {
         }
 
         private static <T extends Recipe<?>> RecipeSerializer<T> register(String name, RecipeSerializer<T> serializer) {
-            return Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, modId(name), serializer);
+            return Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id(name), serializer);
         }
     }
 
@@ -914,7 +914,7 @@ public class Hayo {
         }
 
         private static <S extends Structure> StructureType<S> register(String name, MapCodec<S> codec) {
-            return Registry.register(BuiltInRegistries.STRUCTURE_TYPE, modId(name), () -> codec);
+            return Registry.register(BuiltInRegistries.STRUCTURE_TYPE, id(name), () -> codec);
         }
     }
 
@@ -929,7 +929,7 @@ public class Hayo {
         }
 
         private static StructurePieceType register(String name, StructurePieceType type) {
-            return Registry.register(BuiltInRegistries.STRUCTURE_PIECE, modId(name), type);
+            return Registry.register(BuiltInRegistries.STRUCTURE_PIECE, id(name), type);
         }
     }
 
@@ -941,7 +941,7 @@ public class Hayo {
         }
 
         private static SoundEvent register(String name) {
-            return Registry.register(BuiltInRegistries.SOUND_EVENT, modId(name), SoundEvent.createVariableRangeEvent(modId(name)));
+            return Registry.register(BuiltInRegistries.SOUND_EVENT, id(name), SoundEvent.createVariableRangeEvent(id(name)));
         }
     }
 
@@ -951,13 +951,13 @@ public class Hayo {
         }
 
         private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> registerServerbound(String name, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
-            var type = new CustomPacketPayload.Type<T>(modId(name));
+            var type = new CustomPacketPayload.Type<T>(id(name));
             PayloadTypeRegistry.serverboundPlay().register(type, codec);
             return type;
         }
 
         private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> registerClientbound(String name, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
-            var type = new CustomPacketPayload.Type<T>(modId(name));
+            var type = new CustomPacketPayload.Type<T>(id(name));
             PayloadTypeRegistry.clientboundPlay().register(type, codec);
             return type;
         }

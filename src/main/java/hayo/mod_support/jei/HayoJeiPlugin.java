@@ -47,7 +47,7 @@ public class HayoJeiPlugin implements IModPlugin {
 
     @Override
     public Identifier getPluginUid() {
-        return Hayo.modId("jei");
+        return Hayo.id("jei");
     }
 
     @Override

@@ -37,7 +37,7 @@ public class ElectricSmeltingRrvRecipe implements ReliableClientRecipe {
 
         @Override
         public Identifier getId() {
-            return Hayo.modId("electric_smelting");
+            return Hayo.id("electric_smelting");
         }
 
         @Override
@@ -128,7 +128,7 @@ public class ElectricSmeltingRrvRecipe implements ReliableClientRecipe {
     @Override
     public Identifier getId() {
         var recipeId = this.holder.id().identifier();
-        return Hayo.modId("/electric_smelting/" + recipeId.getNamespace() + '/' + recipeId.getPath());
+        return Hayo.id("/electric_smelting/" + recipeId.getNamespace() + '/' + recipeId.getPath());
     }
 
     @Override

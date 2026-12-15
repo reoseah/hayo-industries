@@ -35,7 +35,7 @@ public class ClassicMachineRrvRecipe implements ReliableClientRecipe {
 
         @Override
         public Identifier getId() {
-            return Hayo.modId("macerating");
+            return Hayo.id("macerating");
         }
 
         @Override
@@ -56,7 +56,7 @@ public class ClassicMachineRrvRecipe implements ReliableClientRecipe {
 
         @Override
         public Identifier getId() {
-            return Hayo.modId("compressing");
+            return Hayo.id("compressing");
         }
 
         @Override
@@ -77,7 +77,7 @@ public class ClassicMachineRrvRecipe implements ReliableClientRecipe {
 
         @Override
         public Identifier getId() {
-            return Hayo.modId("extracting");
+            return Hayo.id("extracting");
         }
 
         @Override

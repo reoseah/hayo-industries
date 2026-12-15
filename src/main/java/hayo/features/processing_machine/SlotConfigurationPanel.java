@@ -127,10 +127,10 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
 
             var blockAtlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
             // FIXME: change depending on the machine
-            var frontSprite = blockAtlas.getSprite(Hayo.modId("block/electric_furnace_front"));
-            var sideSprite = blockAtlas.getSprite(Hayo.modId("block/machine_side"));
-            var topSprite = blockAtlas.getSprite(Hayo.modId("block/machine"));
-            var bottomSprite = blockAtlas.getSprite(Hayo.modId("block/refined_iron_block"));
+            var frontSprite = blockAtlas.getSprite(Hayo.id("block/electric_furnace_front"));
+            var sideSprite = blockAtlas.getSprite(Hayo.id("block/machine_side"));
+            var topSprite = blockAtlas.getSprite(Hayo.id("block/machine"));
+            var bottomSprite = blockAtlas.getSprite(Hayo.id("block/refined_iron_block"));
 
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, topSprite, this.x + 31, this.y + 29, 16, 16);
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, this.x + 12, this.y + 48, 16, 16);

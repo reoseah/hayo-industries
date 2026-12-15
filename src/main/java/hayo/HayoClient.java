@@ -23,23 +23,23 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.FlowingFluid;
 
 public class HayoClient {
-    public static final ModelLayerLocation BATTERY_PACK_MODEL = new ModelLayerLocation(Hayo.modId("battery_pack"), "main");
-    public static final Identifier BATTERY_PACK_TEXTURE = Hayo.modId("textures/entity/battery_pack.png");
-    public static final Identifier ADVANCED_BATTERY_PACK_TEXTURE = Hayo.modId("textures/entity/advanced_battery_pack.png");
+    public static final ModelLayerLocation BATTERY_PACK_MODEL = new ModelLayerLocation(Hayo.id("battery_pack"), "main");
+    public static final Identifier BATTERY_PACK_TEXTURE = Hayo.id("textures/entity/battery_pack.png");
+    public static final Identifier ADVANCED_BATTERY_PACK_TEXTURE = Hayo.id("textures/entity/advanced_battery_pack.png");
 
-    public static final Identifier NANO_TEXTURE = Hayo.modId("textures/entity/equipment/humanoid/nano.png");
-    public static final Identifier NANO_LEGGINGS_TEXTURE = Hayo.modId("textures/entity/equipment/humanoid_leggings/nano.png");
-    public static final Identifier QUANTUM_TEXTURE = Hayo.modId("textures/entity/equipment/humanoid/quantum.png");
-    public static final Identifier QUANTUM_LEGGINGS_TEXTURE = Hayo.modId("textures/entity/equipment/humanoid_leggings/quantum.png");
-    public static final Identifier ENERGY_ARMOR_OVERLAY_TEXTURE = Hayo.modId("textures/entity/equipment/humanoid/energy_armor_overlay.png");
-    public static final Identifier ENERGY_ARMOR_OVERLAY_LEGGINGS_TEXTURE = Hayo.modId("textures/entity/equipment/humanoid_leggings/energy_armor_overlay.png");
+    public static final Identifier NANO_TEXTURE = Hayo.id("textures/entity/equipment/humanoid/nano.png");
+    public static final Identifier NANO_LEGGINGS_TEXTURE = Hayo.id("textures/entity/equipment/humanoid_leggings/nano.png");
+    public static final Identifier QUANTUM_TEXTURE = Hayo.id("textures/entity/equipment/humanoid/quantum.png");
+    public static final Identifier QUANTUM_LEGGINGS_TEXTURE = Hayo.id("textures/entity/equipment/humanoid_leggings/quantum.png");
+    public static final Identifier ENERGY_ARMOR_OVERLAY_TEXTURE = Hayo.id("textures/entity/equipment/humanoid/energy_armor_overlay.png");
+    public static final Identifier ENERGY_ARMOR_OVERLAY_LEGGINGS_TEXTURE = Hayo.id("textures/entity/equipment/humanoid_leggings/energy_armor_overlay.png");
 
     @Environment(EnvType.CLIENT)
     public static void initialize() {
         BlockColorRegistry.register((_, level, pos, tintValues) -> tintValues.add(BiomeColors.getAverageFoliageColor(level, pos)), Hayo.Blocks.RUBBER_LEAVES);
 
         for (var chemfuelFluid : new FlowingFluid[]{Hayo.Fluids.CHEMFUEL, Hayo.Fluids.FLOWING_CHEMFUEL}) {
-            FluidRenderingRegistry.register(chemfuelFluid, new FluidModel.Unbaked(new Material(Hayo.modId("block/chemfuel_still"), false), new Material(Hayo.modId("block/chemfuel_flow"), false), null, null));
+            FluidRenderingRegistry.register(chemfuelFluid, new FluidModel.Unbaked(new Material(Hayo.id("block/chemfuel_still"), false), new Material(Hayo.id("block/chemfuel_flow"), false), null, null));
         }
 
         MenuScreens.register(Hayo.MenuTypes.GENERATOR, GeneratorScreen::new);

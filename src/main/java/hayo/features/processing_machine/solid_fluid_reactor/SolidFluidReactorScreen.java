@@ -26,7 +26,7 @@ import static hayo.common.HayoSprites.REACTING_ARROW_OVERLAY;
 import static hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity.*;
 
 public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidReactorMenu> {
-    public static final Identifier BACKGROUND = Hayo.modId("textures/gui/container/solid_fluid_reactor.png");
+    public static final Identifier BACKGROUND = Hayo.id("textures/gui/container/solid_fluid_reactor.png");
 
     protected SlotConfigurationPanel slotAccess;
 
