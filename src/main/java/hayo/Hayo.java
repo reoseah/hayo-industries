@@ -103,6 +103,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -110,12 +111,12 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 import static net.minecraft.world.item.Items.BUCKET;
 import static net.minecraft.world.level.block.Blocks.leavesProperties;
 import static net.minecraft.world.level.block.Blocks.logProperties;
 
-// TODO: 26.3 port: make rubber logs/planks/etc a furnace fuel again
 // TODO: creative generator/energy storage/sink with statistics
 // TODO: creative/modpack-endgame-thing machine upgrade
 public class Hayo {
@@ -310,17 +311,17 @@ public class Hayo {
         public static final Item QUANDRUPLE_POWER_CABLE = registerBlock(Blocks.HEAVY_POWER_CABLE, HayoBlockItem::new);
         public static final Item ENERGY_BUS = registerBlock(Blocks.ENERGY_BUS, HayoBlockItem::new);
 
-        public static final Item RUBBER_LOG = registerBlock(Blocks.RUBBER_LOG);
-        public static final Item RESIN_PRODUCING_RUBBER_LOG = registerBlock(Blocks.RESIN_PRODUCING_RUBBER_LOG);
-        public static final Item RUBBER_WOOD = registerBlock(Blocks.RUBBER_WOOD);
-        public static final Item STRIPPED_RUBBER_LOG = registerBlock(Blocks.STRIPPED_RUBBER_LOG);
-        public static final Item STRIPPED_RUBBER_WOOD = registerBlock(Blocks.STRIPPED_RUBBER_WOOD);
+        public static final Item RUBBER_LOG = registerBlock(Blocks.RUBBER_LOG, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        public static final Item RESIN_PRODUCING_RUBBER_LOG = registerBlock(Blocks.RESIN_PRODUCING_RUBBER_LOG, props -> props);
+        public static final Item RUBBER_WOOD = registerBlock(Blocks.RUBBER_WOOD, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        public static final Item STRIPPED_RUBBER_LOG = registerBlock(Blocks.STRIPPED_RUBBER_LOG, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        public static final Item STRIPPED_RUBBER_WOOD = registerBlock(Blocks.STRIPPED_RUBBER_WOOD, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
         public static final Item RUBBER_LEAVES = registerBlock(Blocks.RUBBER_LEAVES);
         public static final Item RUBBER_SAPLING = registerBlock(Blocks.RUBBER_SAPLING);
-        public static final Item RUBBER_PLANKS = registerBlock(Blocks.RUBBER_PLANKS);
-        public static final Item RUBBER_STAIRS = registerBlock(Blocks.RUBBER_STAIRS);
-        public static final Item RUBBER_SLAB = registerBlock(Blocks.RUBBER_SLAB);
-        public static final Item RUBBER_DOOR = registerBlock(Blocks.RUBBER_DOOR);
+        public static final Item RUBBER_PLANKS = registerBlock(Blocks.RUBBER_PLANKS, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        public static final Item RUBBER_STAIRS = registerBlock(Blocks.RUBBER_STAIRS, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        public static final Item RUBBER_SLAB = registerBlock(Blocks.RUBBER_SLAB, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
+        public static final Item RUBBER_DOOR = registerBlock(Blocks.RUBBER_DOOR, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE));
 
         public static final Item MACHINE_BLOCK = registerBlock(Blocks.MACHINE_BLOCK);
         public static final Item ADVANCED_MACHINE_BLOCK = registerBlock(Blocks.ADVANCED_MACHINE_BLOCK);
@@ -328,8 +329,8 @@ public class Hayo {
         public static final Item SILICON_BRONZE_BLOCK = registerBlock(Blocks.SILICON_BRONZE_BLOCK);
         public static final Item RAW_SILICON_BLOCK = registerBlock(Blocks.RAW_SILICON_BLOCK);
 
-        public static final Item CHIPBOARD = registerBlock(Blocks.CHIPBOARD);
-        public static final Item CHIPBOARD_DOOR = registerBlock(Blocks.CHIPBOARD_DOOR);
+        public static final Item CHIPBOARD = registerBlock(Blocks.CHIPBOARD, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+        public static final Item CHIPBOARD_DOOR = registerBlock(Blocks.CHIPBOARD_DOOR, props -> props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE));
 
         public static final Item REINFORCED_STONE = registerBlock(Blocks.REINFORCED_STONE);
         public static final Item REINFORCED_GLASS = registerBlock(Blocks.REINFORCED_GLASS);
@@ -613,10 +614,15 @@ public class Hayo {
             return registerBlock(block, BlockItem::new, properties);
         }
 
+        public static Item registerBlock(Block block, UnaryOperator<Item.Properties> properties) {
+            // why does vanilla Items do it this way now? idk, TODO: migrate other overload to this one
+            return registerBlock(block, BlockItem::new, properties.apply(new Item.Properties()));
+        }
+
         public static <T extends Block> Item registerBlock(T block, BiFunction<T, Item.Properties, Item> constructor, Item.Properties properties) {
             @SuppressWarnings("deprecation") var key = ResourceKey.create(Registries.ITEM, block.builtInRegistryHolder().key().identifier());
 
-            return Registry.register(BuiltInRegistries.ITEM, key, constructor.apply(block, properties.setId(key).useBlockDescriptionPrefix()));
+            return Registry.register(BuiltInRegistries.ITEM, key, constructor.apply(block, properties.setId(key).useBlockDescriptionPrefix().requiredFeatures(block.requiredFeatures())));
         }
 
         public static Item registerItem(String name) {
