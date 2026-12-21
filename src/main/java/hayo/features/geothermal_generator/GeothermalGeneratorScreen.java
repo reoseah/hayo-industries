@@ -1,18 +1,12 @@
 package hayo.features.geothermal_generator;
 
-import hayo.shared.HayoSprites;
-import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.fluid_stack.HayoFluidRendering;
-import net.minecraft.ChatFormatting;
+import hayo.shared.HayoSprites;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.level.material.Fluids;
-
-import java.util.List;
-import java.util.Optional;
 
 import static hayo.features.geothermal_generator.GeothermalGeneratorBlockEntity.FLUID_CAPACITY;
 
@@ -28,8 +22,8 @@ public class GeothermalGeneratorScreen extends AbstractContainerScreen<Geotherma
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         HayoSprites.blitBackground(graphics, this.leftPos, this.topPos, this.imageWidth, this.imageHeight);
         HayoSprites.blitStandardPlayerSlots(graphics, this.leftPos + 7, this.topPos + 83);
@@ -42,23 +36,23 @@ public class GeothermalGeneratorScreen extends AbstractContainerScreen<Geotherma
 
         HayoEnergySprites.extractVerticalBar(graphics, this.leftPos + 106, this.topPos + 16, this.menu.generatorData.energy(), GeothermalGeneratorBlockEntity.CAPACITY);
     }
-
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (this.isHovering(70, 15, 18, 56, mouseX, mouseY)) {
-            graphics.setTooltipForNextFrame(this.font, HayoFluidRendering.createTooltip(this.menu.generatorData.fluid(), GeothermalGeneratorBlockEntity.FLUID_CAPACITY, Fluids.LAVA), Optional.empty(), mouseX, mouseY);
-        } else if (this.isHovering(106, 16, 18, 56, mouseX, mouseY)) {
-            int energy = this.menu.generatorData.energy();
-            int capacity = GeothermalGeneratorBlockEntity.CAPACITY;
-            float averageOutput = this.menu.generatorData.averageOutput();
-
-            graphics.setTooltipForNextFrame(this.font, List.of(
-                    EnergyTexts.amountAndPercentage(energy, capacity),
-                    EnergyTexts.maxAmount(capacity).withStyle(ChatFormatting.GRAY),
-                    EnergyTexts.averageOutput(averageOutput).withStyle(ChatFormatting.GRAY)
-            ), Optional.empty(), mouseX, mouseY);
-        } else {
-            super.extractTooltip(graphics, mouseX, mouseY);
-        }
-    }
+// FIXME: 26.4.1: update
+//    @Override
+//    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+//        if (this.isHovering(70, 15, 18, 56, mouseX, mouseY)) {
+//            graphics.setTooltipForNextFrame(this.font, HayoFluidRendering.createTooltip(this.menu.generatorData.fluid(), GeothermalGeneratorBlockEntity.FLUID_CAPACITY, Fluids.LAVA), Optional.empty(), mouseX, mouseY);
+//        } else if (this.isHovering(106, 16, 18, 56, mouseX, mouseY)) {
+//            int energy = this.menu.generatorData.energy();
+//            int capacity = GeothermalGeneratorBlockEntity.CAPACITY;
+//            float averageOutput = this.menu.generatorData.averageOutput();
+//
+//            graphics.setTooltipForNextFrame(this.font, List.of(
+//                    EnergyTexts.amountAndPercentage(energy, capacity),
+//                    EnergyTexts.maxAmount(capacity).withStyle(ChatFormatting.GRAY),
+//                    EnergyTexts.averageOutput(averageOutput).withStyle(ChatFormatting.GRAY)
+//            ), Optional.empty(), mouseX, mouseY);
+//        } else {
+//            super.extractTooltip(graphics, mouseX, mouseY);
+//        }
+//    }
 }

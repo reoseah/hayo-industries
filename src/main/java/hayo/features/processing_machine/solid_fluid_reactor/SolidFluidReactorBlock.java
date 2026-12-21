@@ -1,8 +1,8 @@
 package hayo.features.processing_machine.solid_fluid_reactor;
 
 import hayo.Hayo;
-import hayo.shared.block.HorizontalDirectionalElectricalBlock;
 import hayo.energy.block.EnergyReceiver;
+import hayo.shared.block.HorizontalDirectionalElectricalBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;

@@ -1,10 +1,10 @@
 package hayo.features.cable;
 
-import hayo.shared.item.HayoBlockItem;
 import hayo.energy.EnergyTexts;
 import hayo.energy.block.BaseEnergyBlock;
 import hayo.energy.block.EnergyCable;
 import hayo.energy.block.EnergyGrid;
+import hayo.shared.item.HayoBlockItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

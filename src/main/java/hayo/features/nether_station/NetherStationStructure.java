@@ -6,7 +6,7 @@ import hayo.Hayo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.EmptyBlockGetter;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -41,7 +41,7 @@ public class NetherStationStructure extends Structure {
         int blockX = context.chunkPos().getMinBlockX() + random.nextInt(16);
         int blockZ = context.chunkPos().getMinBlockZ() + random.nextInt(16);
 
-        int y = this.height.sample(random, new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
+        int y = this.height.sample(random, VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor()));
 
         var column = context.chunkGenerator().getBaseColumn(blockX, blockZ, context.heightAccessor(), context.randomState());
         var pos = new BlockPos.MutableBlockPos(blockX, y, blockZ);

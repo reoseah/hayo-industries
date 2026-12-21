@@ -1,11 +1,11 @@
 package hayo.features.processing_machine.classic;
 
 import hayo.Hayo;
-import hayo.shared.HayoSprites;
-import hayo.shared.IntRange;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.processing_machine.SlotConfigurationPanel;
 import hayo.features.processing_machine.UpgradeTooltips;
+import hayo.shared.HayoSprites;
+import hayo.shared.IntRange;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -86,8 +86,8 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         HayoSprites.blitBackground(graphics, this.leftPos, this.topPos, this.imageWidth, this.imageHeight);
 
@@ -102,29 +102,30 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
         HayoSprites.blitRecipeArrow(graphics, this.leftPos + 70, this.topPos + 36, this.arrow, this.arrowOverlay, data.recipeProgress(), data.recipeCost());
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractTooltip(graphics, mouseX, mouseY);
-
-        if (this.isHovering(48, 37, 14, 14, mouseX, mouseY)) {
-            graphics.setTooltipForNextFrame(
-                    this.font,
-                    UpgradeTooltips.createUpgradableMachineStats(this.menu.data, this.defaultRecipeCost, this.baseEnergyUse),
-                    Optional.empty(),
-                    mouseX,
-                    mouseY
-            );
-        }
-    }
-
-    @Override
-    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
-        var tooltip = super.getTooltipFromContainerItem(stack);
-
-        if (stack.is(Hayo.ItemTags.UPGRADES)) {
-            UpgradeTooltips.addUpgradeContext(stack, tooltip, this.menu, this.menu.getUpgradeTag(), 3, 7);
-        }
-
-        return tooltip;
-    }
+// FIXME 26.4.1: update
+//    @Override
+//    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+//        super.extractTooltip(graphics, mouseX, mouseY);
+//
+//        if (this.isHovering(48, 37, 14, 14, mouseX, mouseY)) {
+//            graphics.setTooltipForNextFrame(
+//                    this.font,
+//                    UpgradeTooltips.createUpgradableMachineStats(this.menu.data, this.defaultRecipeCost, this.baseEnergyUse),
+//                    Optional.empty(),
+//                    mouseX,
+//                    mouseY
+//            );
+//        }
+//    }
+//
+//    @Override
+//    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
+//        var tooltip = super.getTooltipFromContainerItem(stack);
+//
+//        if (stack.is(Hayo.ItemTags.UPGRADES)) {
+//            UpgradeTooltips.addUpgradeContext(stack, tooltip, this.menu, this.menu.getUpgradeTag(), 3, 7);
+//        }
+//
+//        return tooltip;
+//    }
 }

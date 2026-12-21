@@ -13,9 +13,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.FallingParticlesLeavesBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 
+import java.util.Optional;
+
 public class RubberLeavesBlock extends FallingParticlesLeavesBlock {
     public RubberLeavesBlock(float leafParticleChance, Properties properties) {
-        super(leafParticleChance, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        super(leafParticleChance, Optional.empty(), properties);
     }
 
     @Environment(EnvType.CLIENT)

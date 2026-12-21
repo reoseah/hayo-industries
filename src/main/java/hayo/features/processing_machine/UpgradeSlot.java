@@ -13,7 +13,7 @@ public class UpgradeSlot extends Slot {
     protected final int upgradeCount;
 
     public UpgradeSlot(Container container, int slot, int x, int y, TagKey<Item> upgrades, int firstUpgrade, int upgradeCount) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.CONTAINER);
         this.upgrades = upgrades;
         this.firstUpgrade = firstUpgrade;
         this.upgradeCount = upgradeCount;

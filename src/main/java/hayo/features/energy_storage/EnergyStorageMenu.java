@@ -1,8 +1,8 @@
 package hayo.features.energy_storage;
 
 import hayo.Hayo;
-import hayo.shared.menu.HayoContainerMenu;
 import hayo.energy.item.EnergyComponents;
+import hayo.shared.menu.HayoContainerMenu;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,8 +27,8 @@ public class EnergyStorageMenu extends HayoContainerMenu {
         this.storageData = storageData;
         this.addDataSlots(this.storageData);
 
-        this.addSlot(new Slot(container, 0, 62, 18));
-        this.addSlot(new Slot(container, 1, 62, 54));
+        this.addSlot(new Slot(container, 0, 62, 18, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(container, 1, 62, 54, Slot.Section.CONTAINER));
         this.addStandardInventorySlots(playerInventory, 8, 84);
     }
 

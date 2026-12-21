@@ -1,8 +1,6 @@
 package hayo.features.processing_machine.solid_fluid_reactor;
 
 import hayo.Hayo;
-import hayo.shared.HayoContainerUtils;
-import hayo.shared.IntRange;
 import hayo.energy.item.EnergyComponents;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
 import hayo.features.fluid_stack.FluidFillingRecipe;
@@ -10,6 +8,8 @@ import hayo.features.fluid_stack.FluidStack;
 import hayo.features.fluid_stack.ItemFluidRecipeInput;
 import hayo.features.processing_machine.RecipeState;
 import hayo.features.processing_machine.UpgradableMachineBlockEntity;
+import hayo.shared.HayoContainerUtils;
+import hayo.shared.IntRange;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

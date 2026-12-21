@@ -1,29 +1,23 @@
 package hayo.features.processing_machine.solid_fluid_reactor;
 
 import hayo.Hayo;
-import hayo.shared.HayoSprites;
-import hayo.shared.IntRange;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.fluid_stack.HayoFluidRendering;
 import hayo.features.processing_machine.SlotConfigurationPanel;
-import hayo.features.processing_machine.UpgradeTooltips;
+import hayo.shared.HayoSprites;
+import hayo.shared.IntRange;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
 
-import java.util.List;
-import java.util.Optional;
-
-import static hayo.Hayo.ItemTags.SOLID_FLUID_REACTOR_UPGRADES;
+import static hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity.FLUID_CAPACITY;
 import static hayo.shared.HayoSprites.REACTING_ARROW;
 import static hayo.shared.HayoSprites.REACTING_ARROW_OVERLAY;
-import static hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity.*;
 
 public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidReactorMenu> {
     public static final Identifier BACKGROUND = Hayo.id("textures/gui/container/solid_fluid_reactor.png");
@@ -56,10 +50,10 @@ public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidR
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 
         HayoEnergySprites.blitZap(graphics, this.leftPos + 63, this.topPos + 36, this.menu.data.energy(), this.menu.data.capacity());
 
@@ -71,27 +65,29 @@ public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidR
 
         HayoSprites.blitRecipeArrow(graphics, this.leftPos + 85, this.topPos + 34, REACTING_ARROW, REACTING_ARROW_OVERLAY, this.menu.data.recipeProgress(), this.menu.data.recipeCost());
 
-        if (this.isHovering(88, 53, 16, 16, mouseX, mouseY)) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.SWAP_OVERLAY, this.leftPos + 88, this.topPos + 53, 16, 16);
-        } else {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.SWAP, this.leftPos + 88, this.topPos + 53, 16, 16);
-        }
+        // FIXME 26.4.1: update
+//        if (this.isHovering(88, 53, 16, 16, mouseX, mouseY)) {
+//            graphics.blitSprite(GuiPipeline.TEXTURED, HayoSprites.SWAP_OVERLAY, this.leftPos + 88, this.topPos + 53, 16, 16);
+//        } else {
+//            graphics.blitSprite(GuiPipeline.TEXTURED, HayoSprites.SWAP, this.leftPos + 88, this.topPos + 53, 16, 16);
+//        }
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (this.isHovering(34, 15, 18, 56, mouseX, mouseY)) {
-            graphics.setTooltipForNextFrame(this.font, HayoFluidRendering.createTooltip(this.menu.reactorData.inputFluid(), FLUID_CAPACITY), Optional.empty(), mouseX, mouseY);
-        } else if (this.isHovering(142, 15, 18, 56, mouseX, mouseY)) {
-            graphics.setTooltipForNextFrame(this.font, HayoFluidRendering.createTooltip(this.menu.reactorData.resultFluid(), FLUID_CAPACITY), Optional.empty(), mouseX, mouseY);
-        } else if (this.isHovering(63, 36, 14, 14, mouseX, mouseY)) {
-            graphics.setTooltipForNextFrame(this.font, UpgradeTooltips.createUpgradableMachineStats(this.menu.data, 600, REACTING_ENERGY_RATE), Optional.empty(), mouseX, mouseY);
-        } else if (this.isHovering(88, 53, 16, 16, mouseX, mouseY)) {
-            graphics.setTooltipForNextFrame(this.font, Component.translatable("hayo.gui.swap_tanks"), mouseX, mouseY);
-        } else {
-            super.extractTooltip(graphics, mouseX, mouseY);
-        }
-    }
+    // FIXME 26.4.1: update
+//    @Override
+//    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+//        if (this.isHovering(34, 15, 18, 56, mouseX, mouseY)) {
+//            graphics.setTooltipForNextFrame(this.font, HayoFluidRendering.createTooltip(this.menu.reactorData.inputFluid(), FLUID_CAPACITY), Optional.empty(), mouseX, mouseY);
+//        } else if (this.isHovering(142, 15, 18, 56, mouseX, mouseY)) {
+//            graphics.setTooltipForNextFrame(this.font, HayoFluidRendering.createTooltip(this.menu.reactorData.resultFluid(), FLUID_CAPACITY), Optional.empty(), mouseX, mouseY);
+//        } else if (this.isHovering(63, 36, 14, 14, mouseX, mouseY)) {
+//            graphics.setTooltipForNextFrame(this.font, UpgradeTooltips.createUpgradableMachineStats(this.menu.data, 600, REACTING_ENERGY_RATE), Optional.empty(), mouseX, mouseY);
+//        } else if (this.isHovering(88, 53, 16, 16, mouseX, mouseY)) {
+//            graphics.setTooltipForNextFrame(this.font, Component.translatable("hayo.gui.swap_tanks"), mouseX, mouseY);
+//        } else {
+//            super.extractTooltip(graphics, mouseX, mouseY);
+//        }
+//    }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
@@ -102,14 +98,15 @@ public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidR
         return super.mouseClicked(event, doubleClick);
     }
 
-    @Override
-    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
-        var tooltip = super.getTooltipFromContainerItem(stack);
-
-        if (stack.is(Hayo.ItemTags.UPGRADES)) {
-            UpgradeTooltips.addUpgradeContext(stack, tooltip, this.menu, SOLID_FLUID_REACTOR_UPGRADES, UPGRADE_1, UPGRADE_1 + UPGRADES);
-        }
-
-        return tooltip;
-    }
+    // FIXME 26.4.1: update
+//    @Override
+//    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
+//        var tooltip = super.getTooltipFromContainerItem(stack);
+//
+//        if (stack.is(Hayo.ItemTags.UPGRADES)) {
+//            UpgradeTooltips.addUpgradeContext(stack, tooltip, this.menu, SOLID_FLUID_REACTOR_UPGRADES, UPGRADE_1, UPGRADE_1 + UPGRADES);
+//        }
+//
+//        return tooltip;
+//    }
 }

@@ -81,7 +81,8 @@ dependencies {
     api("mezz.jei:jei-${project.minecraft_version}-fabric-api:+")
 //    implementation("mezz.jei:jei-${project.minecraft_version}-fabric:+")
 
-    implementation("cc.cassian.rrv:reliable-recipe-viewer-fabric:${rrv_version}+${minecraft_version}")
+//    implementation("cc.cassian.rrv:reliable-recipe-viewer-fabric:${rrv_version}+${minecraft_version}")
+    implementation("cc.cassian.rrv:reliable-recipe-viewer-fabric:${rrv_version}+26.4")
 
     implementation project(':hayo-energy')
     include project(':hayo-energy')

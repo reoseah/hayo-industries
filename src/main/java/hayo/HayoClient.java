@@ -17,11 +17,13 @@ import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.FlowingFluid;
 
@@ -45,15 +47,15 @@ public class HayoClient {
             FluidRenderingRegistry.register(chemfuelFluid, new FluidModel.Unbaked(new Material(Hayo.id("block/chemfuel_still"), false), new Material(Hayo.id("block/chemfuel_flow"), false), null, null));
         }
 
-        MenuScreens.register(Hayo.MenuTypes.GENERATOR, GeneratorScreen::new);
-        MenuScreens.register(Hayo.MenuTypes.GEOTHERMAL_GENERATOR, GeothermalGeneratorScreen::new);
-        MenuScreens.register(Hayo.MenuTypes.ELECTRIC_FURNACE, ClassicMachineScreen::createElectricFurnace);
-        MenuScreens.register(Hayo.MenuTypes.MACERATOR, ClassicMachineScreen::createMacerator);
-        MenuScreens.register(Hayo.MenuTypes.COMPRESSOR, ClassicMachineScreen::createCompressor);
-        MenuScreens.register(Hayo.MenuTypes.EXTRACTOR, ClassicMachineScreen::createExtractor);
-        MenuScreens.register(Hayo.MenuTypes.SOLID_FLUID_REACTOR, SolidFluidReactorScreen::new);
-        MenuScreens.register(Hayo.MenuTypes.MATTER_GENERATOR, MatterGeneratorScreen::new);
-        MenuScreens.register(Hayo.MenuTypes.ENERGY_STORAGE, EnergyStorageScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.GENERATOR, GeneratorScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.GEOTHERMAL_GENERATOR, GeothermalGeneratorScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.ELECTRIC_FURNACE, ClassicMachineScreen::createElectricFurnace);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.MACERATOR, ClassicMachineScreen::createMacerator);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.COMPRESSOR, ClassicMachineScreen::createCompressor);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.EXTRACTOR, ClassicMachineScreen::createExtractor);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.SOLID_FLUID_REACTOR, SolidFluidReactorScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.MATTER_GENERATOR, MatterGeneratorScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.ENERGY_STORAGE, EnergyStorageScreen::new);
 
         ModelLayerRegistry.registerModelLayer(BATTERY_PACK_MODEL, BatteryPackRenderer::createLayerDefinition);
         ArmorRenderer.register(ctx -> new BatteryPackRenderer(ctx, BATTERY_PACK_TEXTURE), Hayo.Items.BATTERY_PACK);

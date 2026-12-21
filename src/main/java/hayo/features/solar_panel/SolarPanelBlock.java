@@ -1,11 +1,11 @@
 package hayo.features.solar_panel;
 
 import hayo.Hayo;
-import hayo.shared.item.HayoBlockItem;
 import hayo.energy.EnergyTexts;
 import hayo.energy.block.EnergyCable;
 import hayo.energy.block.EnergyGrid;
 import hayo.energy.block.EnergySender;
+import hayo.shared.item.HayoBlockItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

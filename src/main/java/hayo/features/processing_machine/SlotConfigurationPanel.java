@@ -9,10 +9,12 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
@@ -20,7 +22,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -100,30 +101,31 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickProgress) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (!this.visible) {
             return;
         }
 
-        if (this.isMouseOver(mouseX, mouseY)) {
-            // prevent recipe viewers from rendering item tooltips
-            graphics.setTooltipForNextFrame(this.screen.getFont(), Stream.of(Component.empty()).map(Component::getVisualOrderText).toList(), Optional.empty(), DefaultTooltipPositioner.INSTANCE, Integer.MIN_VALUE, Integer.MIN_VALUE, false, null);
-        }
+        // FIXME 26.4.1: update
+//        if (this.isMouseOver(mouseX, mouseY)) {
+//            // prevent recipe viewers from rendering item tooltips
+//            graphics.setTooltipForNextFrame(this.screen.getFont(), Stream.of(Component.empty()).map(Component::getVisualOrderText).toList(), Optional.empty(), DefaultTooltipPositioner.INSTANCE, Integer.MIN_VALUE, Integer.MIN_VALUE, false, null);
+//        }
     }
 
     @Override
-    public void afterExtract(Screen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickProgress) {
+    public void afterExtract(Screen screen, GuiGraphicsExtractor graphics) {
         if (!this.visible) {
             return;
         }
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.PANEL_RIGHT_BACKGROUND, this.x, this.y, this.width, this.height, 0xFF228866);
+        graphics.blitSprite(GuiPipeline.TEXTURED, HayoSprites.PANEL_RIGHT_BACKGROUND, this.x, this.y, this.width, this.height, 0xFF228866);
         graphics.fakeItem(new ItemStack(Hayo.Items.CONFIGURATION_UPGRADE), this.x + 4, this.y + 4);
 
         if (this.width == EXPANDED_WIDTH && this.height == EXPANDED_HEIGHT) {
             graphics.text(this.screen.getFont(), Component.translatable("hayo.gui.configuration"), this.x + 23, this.y + 9, 0xFF0b2d22, false);
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HayoSprites.PANEL_INSET, this.x + 9, this.y + 26, 79, 60, 0xFF228866);
+            graphics.blitSprite(GuiPipeline.TEXTURED, HayoSprites.PANEL_INSET, this.x + 9, this.y + 26, 79, 60, 0xFF228866);
 
             var blockAtlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
             // FIXME: change depending on the machine
@@ -132,12 +134,12 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
             var topSprite = blockAtlas.getSprite(Hayo.id("block/machine"));
             var bottomSprite = blockAtlas.getSprite(Hayo.id("block/refined_iron_block"));
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, topSprite, this.x + 31, this.y + 29, 16, 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, this.x + 12, this.y + 48, 16, 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, frontSprite, this.x + 31, this.y + 48, 16, 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, this.x + 50, this.y + 48, 16, 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sideSprite, this.x + 69, this.y + 48, 16, 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, bottomSprite, this.x + 31, this.y + 67, 16, 16);
+            graphics.blitSprite(GuiPipeline.TEXTURED, topSprite, this.x + 31, this.y + 29, 16, 16);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sideSprite, this.x + 12, this.y + 48, 16, 16);
+            graphics.blitSprite(GuiPipeline.TEXTURED, frontSprite, this.x + 31, this.y + 48, 16, 16);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sideSprite, this.x + 50, this.y + 48, 16, 16);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sideSprite, this.x + 69, this.y + 48, 16, 16);
+            graphics.blitSprite(GuiPipeline.TEXTURED, bottomSprite, this.x + 31, this.y + 67, 16, 16);
 
             for (var side : RelativeDirection.values()) {
                 var pos = this.getSidePos(side);
@@ -146,35 +148,36 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
                 blitAccessTexture(access, graphics, pos.x(), pos.y());
             }
 
-            var targettedSide = this.getTargetedSide(mouseX, mouseY);
-            if (targettedSide != null) {
-                var access = this.state.get(targettedSide);
-
-                graphics.tooltip(
-                        this.screen.getFont(),
-                        Stream.of(
-                                Component.translatable("hayo.gui.slot_access." + access.name)
-                        ).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
-                        mouseX,
-                        mouseY,
-                        DefaultTooltipPositioner.INSTANCE,
-                        null,
-                        true
-                );
-            }
-
+            // FIXME 26.4.1: update
+//            var targettedSide = this.getTargetedSide(mouseX, mouseY);
+//            if (targettedSide != null) {
+//                var access = this.state.get(targettedSide);
+//
+//                graphics.tooltip(
+//                        this.screen.getFont(),
+//                        Stream.of(
+//                                Component.translatable("hayo.gui.slot_access." + access.name)
+//                        ).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
+//                        mouseX,
+//                        mouseY,
+//                        DefaultTooltipPositioner.INSTANCE,
+//                        null,
+//                        true
+//                );
+//            }
         } else if (this.width == COLLAPSED_WIDTH && this.height == COLLAPSED_HEIGHT) {
-            if (this.isMouseOver(mouseX, mouseY)) {
-                graphics.tooltip(
-                        this.screen.getFont(),
-                        Stream.of(Component.translatable("hayo.gui.configuration")).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
-                        mouseX,
-                        mouseY,
-                        DefaultTooltipPositioner.INSTANCE,
-                        null,
-                        false
-                );
-            }
+            // FIXME 26.4.1: update
+//            if (this.isMouseOver(mouseX, mouseY)) {
+//                graphics.tooltip(
+//                        this.screen.getFont(),
+//                        Stream.of(Component.translatable("hayo.gui.configuration")).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
+//                        mouseX,
+//                        mouseY,
+//                        DefaultTooltipPositioner.INSTANCE,
+//                        null,
+//                        false
+//                );
+//            }
         }
     }
 
@@ -190,7 +193,7 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
         if (sprite == null) {
             return;
         }
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, 16, 16);
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, 16, 16);
     }
 
     @Override
@@ -204,7 +207,7 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
     }
 
     @Override
-    public NarrationPriority narrationPriority() {
+    public NarrationPriority narrationPriority(NarrationTrigger trigger) {
         return NarrationPriority.NONE;
     }
 

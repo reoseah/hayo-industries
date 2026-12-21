@@ -1,10 +1,10 @@
 package hayo.features.processing_machine.matter_generator;
 
 import hayo.Hayo;
-import hayo.shared.menu.HayoContainerMenu;
-import hayo.shared.menu.ResultSlot;
 import hayo.energy.item.EnergyComponents;
 import hayo.features.processing_machine.UpgradeSlot;
+import hayo.shared.menu.HayoContainerMenu;
+import hayo.shared.menu.ResultSlot;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -37,7 +37,7 @@ public class MatterGeneratorMenu extends HayoContainerMenu {
         this.machineData = data;
         this.addDataSlots(this.machineData);
 
-        this.addSlot(new Slot(container, 0, 56, 34));
+        this.addSlot(new Slot(container, 0, 56, 34, Slot.Section.CONTAINER));
         this.addSlot(new ResultSlot(container, 1, 116, 26));
         this.addSlot(new UpgradeSlot(container, 2, 8, 16, Hayo.ItemTags.MATTER_GENERATOR_UPGRADES, 2, 2));
         this.addSlot(new UpgradeSlot(container, 3, 8, 34, Hayo.ItemTags.MATTER_GENERATOR_UPGRADES, 2, 2));

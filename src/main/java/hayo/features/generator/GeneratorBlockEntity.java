@@ -1,10 +1,10 @@
 package hayo.features.generator;
 
 import hayo.Hayo;
+import hayo.energy.block.EnergyGrid;
 import hayo.features.config.HayoConfig;
 import hayo.shared.block.HorizontalDirectionalElectricalBlock;
 import hayo.shared.blockentity.SimpleContainerBlockEntity;
-import hayo.energy.block.EnergyGrid;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

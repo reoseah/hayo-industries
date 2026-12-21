@@ -1,11 +1,11 @@
 package hayo.features.generator;
 
 import hayo.Hayo;
+import hayo.energy.EnergyTexts;
+import hayo.energy.block.EnergySender;
 import hayo.features.config.HayoConfig;
 import hayo.shared.block.HorizontalDirectionalElectricalBlock;
 import hayo.shared.item.HayoBlockItem;
-import hayo.energy.EnergyTexts;
-import hayo.energy.block.EnergySender;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

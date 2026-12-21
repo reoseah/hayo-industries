@@ -1,10 +1,10 @@
 package hayo.mod_support.jei;
 
-import hayo.shared.HayoSprites;
 import hayo.features.fluid_stack.FluidFillingRecipe;
 import hayo.features.fluid_stack.HayoFluidRendering;
 import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity;
 import hayo.mod_support.jei.widgets.FluidTankJeiDrawable;
+import hayo.shared.HayoSprites;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;

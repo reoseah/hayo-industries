@@ -3,16 +3,16 @@ package hayo.mod_support.rrv;
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeSlot;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import hayo.Hayo;
-import hayo.shared.HayoSprites;
-import hayo.shared.StringUtils;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.processing_machine.classic.ClassicMachineRecipe;
+import hayo.shared.HayoSprites;
+import hayo.shared.StringUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -23,8 +23,8 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-import static hayo.shared.HayoSprites.*;
 import static hayo.features.processing_machine.classic.ElectricFurnaceBlockEntity.ENERGY_USE_RATE;
+import static hayo.shared.HayoSprites.*;
 
 public class ClassicMachineRrvRecipe implements ReliableClientRecipe {
     public static final ReliableClientRecipeType MACERATING = new Type() {
@@ -107,11 +107,11 @@ public class ClassicMachineRrvRecipe implements ReliableClientRecipe {
             return null;
         }
 
-        @Override
-        public void placeSlots(RecipeViewMenu.SlotDefinition definition) {
-            definition.addItemSlot(0, 5, 5);
-            definition.addItemSlot(1, 65, 8);
-        }
+//        @Override
+//        public void placeSlots(RecipeViewMenu.SlotDefinition definition) {
+//            definition.addItemSlot(0, 5, 5);
+//            definition.addItemSlot(1, 65, 8);
+//        }
     }
 
     private final RecipeHolder<? extends ClassicMachineRecipe> holder;
@@ -136,11 +136,18 @@ public class ClassicMachineRrvRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
+    public void addSlots(SlotPlacementDefinition builder) {
         var recipe = this.holder.value();
-        context.bindSlot(0, SlotContent.of(recipe.input().display().resolveForStacks(ContextMap.EMPTY).stream().peek(stack -> stack.setCount(recipe.inputCount)).toList()));
-        context.bindSlot(1, SlotContent.of(recipe.result()));
+        builder.addItemSlot(SlotContent.of(recipe.input().display().resolveForStacks(ContextMap.EMPTY).stream().peek(stack -> stack.setCount(recipe.inputCount)).toList()), 5, 5);
+        builder.addItemSlot(SlotContent.of(recipe.result()), 65, 8);
     }
+
+    //    @Override
+//    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
+//        var recipe = this.holder.value();
+//        context.bindSlot(0, SlotContent.of(recipe.input().display().resolveForStacks(ContextMap.EMPTY).stream().peek(stack -> stack.setCount(recipe.inputCount)).toList()));
+//        context.bindSlot(1, SlotContent.of(recipe.result()));
+//    }
 
     @Override
     public List<SlotContent> getIngredients() {

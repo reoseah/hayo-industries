@@ -3,9 +3,9 @@ package hayo.mod_support.jei.widgets;
 import hayo.energy.client.HayoEnergySprites;
 import mezz.jei.api.gui.drawable.IDrawable;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenAxis;
 import net.minecraft.client.gui.navigation.ScreenDirection;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
@@ -75,7 +75,7 @@ public class AnimatedSpriteJeiDrawable implements IDrawable {
     @Override
     public void draw(GuiGraphicsExtractor guiGraphics, int xOffset, int yOffset) {
         if (this.baseSpriteId != null) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.baseSpriteId, xOffset, yOffset, this.width, this.height);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.baseSpriteId, xOffset, yOffset, this.width, this.height);
         }
 
         int maxLength = this.direction.getAxis() == ScreenAxis.VERTICAL ? this.height : this.width;
@@ -96,7 +96,7 @@ public class AnimatedSpriteJeiDrawable implements IDrawable {
         int vHeight = this.height - (offsetDown + offsetUp);
 
         guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 this.overlaySpriteId,
                 this.width,
                 this.height,

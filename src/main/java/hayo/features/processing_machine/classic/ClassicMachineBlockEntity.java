@@ -1,8 +1,8 @@
 package hayo.features.processing_machine.classic;
 
-import hayo.shared.IntRange;
 import hayo.energy.item.EnergyComponents;
 import hayo.features.processing_machine.UpgradableMachineBlockEntity;
+import hayo.shared.IntRange;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;

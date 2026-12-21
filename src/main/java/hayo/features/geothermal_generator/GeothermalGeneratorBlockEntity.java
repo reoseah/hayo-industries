@@ -1,11 +1,11 @@
 package hayo.features.geothermal_generator;
 
 import hayo.Hayo;
-import hayo.shared.blockentity.SimpleContainerBlockEntity;
 import hayo.energy.block.EnergyGrid;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
 import hayo.features.fluid_stack.FluidStack;
 import hayo.features.processing_machine.RecipeState;
+import hayo.shared.blockentity.SimpleContainerBlockEntity;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;

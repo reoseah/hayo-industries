@@ -1,8 +1,8 @@
 package hayo.features.processing_machine.classic;
 
 import hayo.Hayo;
-import hayo.shared.block.HorizontalDirectionalElectricalBlock;
 import hayo.energy.block.EnergyReceiver;
+import hayo.shared.block.HorizontalDirectionalElectricalBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;

@@ -1,12 +1,12 @@
 package hayo.features.processing_machine.classic;
 
-import hayo.shared.menu.HayoContainerMenu;
-import hayo.shared.menu.ResultSlot;
 import hayo.energy.item.EnergyComponents;
 import hayo.features.processing_machine.UpgradableMachineBlockEntity;
 import hayo.features.processing_machine.UpgradableMachineData;
 import hayo.features.processing_machine.UpgradeSlot;
 import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity;
+import hayo.shared.menu.HayoContainerMenu;
+import hayo.shared.menu.ResultSlot;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -28,8 +28,8 @@ public abstract class ClassicMachineMenu extends HayoContainerMenu {
 
         this.addDataSlots(this.data = data);
 
-        this.addSlot(new Slot(container, 0, 47, 18));
-        this.addSlot(new Slot(container, 1, 47, 54));
+        this.addSlot(new Slot(container, 0, 47, 18, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(container, 1, 47, 54, Slot.Section.CONTAINER));
         this.addSlot(new ResultSlot(container, 2, 107, 36));
         this.addSlot(new UpgradeSlot(container, 3, 152, 8, this.getUpgradeTag(), 3, 4));
         this.addSlot(new UpgradeSlot(container, 4, 152, 26, this.getUpgradeTag(), 3, 4));

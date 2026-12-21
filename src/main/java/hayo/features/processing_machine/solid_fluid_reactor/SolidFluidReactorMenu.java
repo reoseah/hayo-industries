@@ -1,13 +1,13 @@
 package hayo.features.processing_machine.solid_fluid_reactor;
 
 import hayo.Hayo;
-import hayo.shared.menu.HayoContainerMenu;
-import hayo.shared.menu.ResultSlot;
 import hayo.energy.item.EnergyComponents;
 import hayo.features.fluid_stack.ItemFluidRecipeInput;
 import hayo.features.processing_machine.UpgradableMachineBlockEntity;
 import hayo.features.processing_machine.UpgradableMachineData;
 import hayo.features.processing_machine.UpgradeSlot;
+import hayo.shared.menu.HayoContainerMenu;
+import hayo.shared.menu.ResultSlot;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -44,10 +44,10 @@ public class SolidFluidReactorMenu extends HayoContainerMenu {
         this.addDataSlots(this.data = data);
         this.addDataSlots(this.reactorData = reactorData);
 
-        this.addSlot(new Slot(container, 0, 62, 17));
-        this.addSlot(new Slot(container, 1, 8, 17));
-        this.addSlot(new Slot(container, 2, 170, 17));
-        this.addSlot(new Slot(container, 3, 62, 53));
+        this.addSlot(new Slot(container, 0, 62, 17, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(container, 1, 8, 17, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(container, 2, 170, 17, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(container, 3, 62, 53, Slot.Section.CONTAINER));
         this.addSlot(new ResultSlot(container, 4, 116, 17));
         this.addSlot(new ResultSlot(container, 5, 116, 35));
         this.addSlot(new ResultSlot(container, 6, 116, 53));

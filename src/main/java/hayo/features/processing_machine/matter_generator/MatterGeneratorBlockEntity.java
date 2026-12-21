@@ -1,8 +1,8 @@
 package hayo.features.processing_machine.matter_generator;
 
 import hayo.Hayo;
-import hayo.shared.blockentity.EnergyReceiverBlockEntity;
 import hayo.features.processing_machine.RecipeState;
+import hayo.shared.blockentity.EnergyReceiverBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.Registries;

@@ -6,7 +6,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -133,13 +133,13 @@ public class HayoFluidRendering {
 
         int tiles = fluidHeight / 16;
         for (int i = 0; i < tiles; i++) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y + height - i * 16 - 16, 16, 16, color);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y + height - i * 16 - 16, 16, 16, color);
         }
 
         int remainder = fluidHeight - 16 * tiles;
         if (remainder != 0) {
             graphics.enableScissor(x, y + height - tiles * 16 - remainder, x + 16, y + height - tiles * 16);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y + height - (tiles + 1) * 16, 16, 16, color);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y + height - (tiles + 1) * 16, 16, 16, color);
             graphics.disableScissor();
         }
     }

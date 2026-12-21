@@ -1,6 +1,5 @@
 package hayo.mod_support.jei;
 
-import hayo.shared.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.features.fluid_stack.HayoFluidRendering;
 import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactingRecipe;
@@ -9,6 +8,7 @@ import hayo.mod_support.jei.widgets.AnimatedSpriteJeiDrawable;
 import hayo.mod_support.jei.widgets.FluidTankJeiDrawable;
 import hayo.mod_support.jei.widgets.HayoJeiWidgets;
 import hayo.mod_support.jei.widgets.SpriteJeiDrawable;
+import hayo.shared.HayoSprites;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;

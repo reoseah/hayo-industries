@@ -25,8 +25,8 @@ public class GeothermalGeneratorMenu extends HayoContainerMenu {
     protected GeothermalGeneratorMenu(int containerId, Container container, GeothermalGeneratorData generatorData, Inventory inventory) {
         super(Hayo.MenuTypes.GEOTHERMAL_GENERATOR, containerId, container);
 
-        this.addSlot(new Slot(container, 0, 45, 17));
-        this.addSlot(new Slot(container, 1, 45, 53));
+        this.addSlot(new Slot(container, 0, 45, 17, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(container, 1, 45, 53, Slot.Section.CONTAINER));
         this.addStandardInventorySlots(inventory, 8, 84);
 
         this.generatorData = generatorData;

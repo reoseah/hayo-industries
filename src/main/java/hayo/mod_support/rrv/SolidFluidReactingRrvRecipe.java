@@ -3,16 +3,16 @@ package hayo.mod_support.rrv;
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import hayo.Hayo;
-import hayo.shared.HayoSprites;
-import hayo.shared.StringUtils;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.fluid_stack.HayoFluidRendering;
 import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactingRecipe;
 import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity;
+import hayo.shared.HayoSprites;
+import hayo.shared.StringUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -48,14 +48,14 @@ public class SolidFluidReactingRrvRecipe implements ReliableClientRecipe {
             return null;
         }
 
-        @Override
-        public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-            slotDefinition.addItemSlot(0, 25, 15);
-
-            for (int i = 0; i < 6; i++) {
-                slotDefinition.addItemSlot(1 + i, 88 + (i / 3) * 18, 5 + (i % 3) * 18);
-            }
-        }
+//        @Override
+//        public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
+//            slotDefinition.addItemSlot(0, 25, 15);
+//
+//            for (int i = 0; i < 6; i++) {
+//                slotDefinition.addItemSlot(1 + i, 88 + (i / 3) * 18, 5 + (i % 3) * 18);
+//            }
+//        }
 
         @Override
         public Identifier getId() {
@@ -85,22 +85,40 @@ public class SolidFluidReactingRrvRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
+    public void addSlots(SlotPlacementDefinition builder) {
         var recipe = this.holder.value();
 
         if (recipe.inputCount > 1) {
-            context.bindSlot(0, SlotContent.of(recipe.inputItem.display().resolveForStacks(ContextMap.EMPTY).stream().peek(stack -> stack.setCount(recipe.inputCount)).toList()));
+            builder.addItemSlot(SlotContent.of(recipe.inputItem.display().resolveForStacks(ContextMap.EMPTY).stream().peek(stack -> stack.setCount(recipe.inputCount)).toList()), 25, 15);
         } else {
-            context.bindSlot(0, SlotContent.of(recipe.inputItem));
+            builder.addItemSlot(SlotContent.of(recipe.inputItem), 25, 15);
         }
 
         for (int i = 0; i < recipe.resultItems.size(); i++) {
             var result = recipe.resultItems.get(i);
             if (result.chance() == 1F) {
-                context.bindSlot(1 + i, SlotContent.of(result.template()));
+                builder.addItemSlot(SlotContent.of(result.template()), 88 + (i / 3) * 18, 5 + (i % 3) * 18);
             }
         }
     }
+
+    //    @Override
+//    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
+//        var recipe = this.holder.value();
+//
+//        if (recipe.inputCount > 1) {
+//            context.bindSlot(0, SlotContent.of(recipe.inputItem.display().resolveForStacks(ContextMap.EMPTY).stream().peek(stack -> stack.setCount(recipe.inputCount)).toList()));
+//        } else {
+//            context.bindSlot(0, SlotContent.of(recipe.inputItem));
+//        }
+//
+//        for (int i = 0; i < recipe.resultItems.size(); i++) {
+//            var result = recipe.resultItems.get(i);
+//            if (result.chance() == 1F) {
+//                context.bindSlot(1 + i, SlotContent.of(result.template()));
+//            }
+//        }
+//    }
 
     @Override
     public List<SlotContent> getIngredients() {

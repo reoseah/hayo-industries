@@ -1,9 +1,9 @@
 package hayo.features.energy_storage;
 
-import hayo.shared.block.DirectionalElectricalBlock;
-import hayo.shared.blockentity.EnergyReceiverBlockEntity;
 import hayo.energy.block.EnergyGrid;
 import hayo.energy.item.EnergyComponents;
+import hayo.shared.block.DirectionalElectricalBlock;
+import hayo.shared.blockentity.EnergyReceiverBlockEntity;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

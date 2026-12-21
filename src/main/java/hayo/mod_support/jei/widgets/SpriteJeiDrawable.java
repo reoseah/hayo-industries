@@ -3,7 +3,7 @@ package hayo.mod_support.jei.widgets;
 import hayo.shared.HayoSprites;
 import mezz.jei.api.gui.drawable.IDrawable;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 public class SpriteJeiDrawable implements IDrawable {
@@ -32,6 +32,6 @@ public class SpriteJeiDrawable implements IDrawable {
 
     @Override
     public void draw(GuiGraphicsExtractor guiGraphics, int xOffset, int yOffset) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.spriteId, xOffset, yOffset, this.width, this.height);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.spriteId, xOffset, yOffset, this.width, this.height);
     }
 }

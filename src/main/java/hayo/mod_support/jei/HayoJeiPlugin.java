@@ -1,13 +1,13 @@
 package hayo.mod_support.jei;
 
 import hayo.Hayo;
-import hayo.shared.HayoSprites;
 import hayo.features.fluid_stack.FluidDrainingRecipe;
 import hayo.features.fluid_stack.FluidFillingRecipe;
 import hayo.features.processing_machine.classic.*;
 import hayo.features.processing_machine.matter_generator.MatterGeneratingRecipe;
 import hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactingRecipe;
 import hayo.mod_support.jei.widgets.HayoJeiWidgets;
+import hayo.shared.HayoSprites;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.drawable.IDrawable;

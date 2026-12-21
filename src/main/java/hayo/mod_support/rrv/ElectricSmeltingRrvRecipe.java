@@ -3,15 +3,16 @@ package hayo.mod_support.rrv;
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeSlot;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import hayo.Hayo;
-import hayo.shared.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.processing_machine.classic.ElectricFurnaceBlockEntity;
+import hayo.shared.HayoSprites;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -24,9 +25,9 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
+import static hayo.features.processing_machine.classic.ElectricFurnaceBlockEntity.ENERGY_USE_RATE;
 import static hayo.shared.HayoSprites.DEFAULT_ARROW;
 import static hayo.shared.HayoSprites.DEFAULT_ARROW_OVERLAY;
-import static hayo.features.processing_machine.classic.ElectricFurnaceBlockEntity.ENERGY_USE_RATE;
 
 public class ElectricSmeltingRrvRecipe implements ReliableClientRecipe {
     public static final ReliableClientRecipeType TYPE = new ReliableClientRecipeType() {
@@ -55,12 +56,12 @@ public class ElectricSmeltingRrvRecipe implements ReliableClientRecipe {
             return null;
         }
 
-        @Override
-        public void placeSlots(RecipeViewMenu.SlotDefinition definition) {
-            definition.addItemSlot(2, 5, 5);
-            definition.addItemSlot(0, 5 + 20, 5);
-            definition.addItemSlot(1, 65 + 20, 8);
-        }
+//        @Override
+//        public void placeSlots(RecipeViewMenu.SlotDefinition definition) {
+//            definition.addItemSlot(2, 5, 5);
+//            definition.addItemSlot(0, 5 + 20, 5);
+//            definition.addItemSlot(1, 65 + 20, 8);
+//        }
 
         @Override
         public ItemStack getIcon() {
@@ -98,14 +99,25 @@ public class ElectricSmeltingRrvRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
+    public void addSlots(SlotPlacementDefinition builder) {
         var recipe = this.holder.value();
-        context.bindSlot(0, SlotContent.of(recipe.input()));
-        context.bindSlot(1, SlotContent.of(recipe.result()));
+
         if (needsUpgrade(recipe.getType())) {
-            context.bindSlot(2, SlotContent.of(getUpgrade(recipe.getType())));
+            builder.addItemSlot(SlotContent.of(SlotContent.of(getUpgrade(recipe.getType()))), 5, 5);
         }
+        builder.addItemSlot(SlotContent.of(recipe.input()), 5 + 20, 5);
+        builder.addItemSlot(SlotContent.of(recipe.result()), 65 + 20, 8);
     }
+
+//    @Override
+//    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
+//        var recipe = this.holder.value();
+//        context.bindSlot(0, SlotContent.of(recipe.input()));
+//        context.bindSlot(1, SlotContent.of(recipe.result()));
+//        if (needsUpgrade(recipe.getType())) {
+//            context.bindSlot(2, SlotContent.of(getUpgrade(recipe.getType())));
+//        }
+//    }
 
     @Override
     public List<SlotContent> getIngredients() {

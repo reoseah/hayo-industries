@@ -3,16 +3,16 @@ package hayo.mod_support.rrv;
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeSlot;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import hayo.Hayo;
-import hayo.shared.HayoSprites;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.processing_machine.matter_generator.MatterGeneratingRecipe;
 import hayo.features.processing_machine.matter_generator.MatterGeneratorBlockEntity;
+import hayo.shared.HayoSprites;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -47,13 +47,13 @@ public class MatterGeneratingRrvRecipe implements ReliableClientRecipe {
             return null;
         }
 
-        @Override
-        public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-            slotDefinition.setHighlightWithoutContents(false);
-            slotDefinition.addItemSlot(0, 5, 8);
-            slotDefinition.setHighlightWithoutContents(true);
-            slotDefinition.addItemSlot(1, 82, 8);
-        }
+//        @Override
+//        public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
+//            slotDefinition.setHighlightWithoutContents(false);
+//            slotDefinition.addItemSlot(0, 5, 8);
+//            slotDefinition.setHighlightWithoutContents(true);
+//            slotDefinition.addItemSlot(1, 82, 8);
+//        }
 
         @Override
         public Identifier getId() {
@@ -83,13 +83,22 @@ public class MatterGeneratingRrvRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
+    public void addSlots(SlotPlacementDefinition builder) {
         var upgrade = this.holder.value().requiredUpgrade().value();
         if (upgrade != Items.AIR) {
-            context.bindSlot(0, SlotContent.of(upgrade));
+            builder.addItemSlot(SlotContent.of(upgrade), 5, 8);
         }
-        context.bindSlot(1, SlotContent.of(this.holder.value().result()));
+        builder.addItemSlot(SlotContent.of(this.holder.value().result()), 82, 8);
     }
+
+    //    @Override
+//    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
+//        var upgrade = this.holder.value().requiredUpgrade().value();
+//        if (upgrade != Items.AIR) {
+//            context.bindSlot(0, SlotContent.of(upgrade));
+//        }
+//        context.bindSlot(1, SlotContent.of(this.holder.value().result()));
+//    }
 
     @Override
     public List<SlotContent> getIngredients() {

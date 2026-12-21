@@ -47,7 +47,7 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
@@ -86,6 +86,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -181,8 +182,8 @@ public class Hayo {
     }
 
     public static class Blocks {
-        private static final BlockBehaviour.Properties MACHINE_PROPS = BlockBehaviour.Properties.of().strength(5F).sound(SoundType.METAL).mapColor(MapColor.METAL);
-        private static final BlockBehaviour.Properties LIT_MACHINE_PROPS = BlockBehaviour.Properties.of().strength(5F).sound(SoundType.METAL).mapColor(MapColor.METAL).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 11 : 0);
+        private static final BlockBehaviour.Properties MACHINE_PROPS = BlockBehaviour.Properties.of().strength(5F).sound(BlockSoundSets.METAL).mapColor(MapColor.METAL);
+        private static final BlockBehaviour.Properties LIT_MACHINE_PROPS = BlockBehaviour.Properties.of().strength(5F).sound(BlockSoundSets.METAL).mapColor(MapColor.METAL).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 11 : 0);
 
         public static final Block ELECTRIC_FURNACE = register("electric_furnace", ElectricFurnaceBlock::new, LIT_MACHINE_PROPS);
         public static final Block MACERATOR = register("macerator", MaceratorBlock::new, LIT_MACHINE_PROPS);
@@ -193,47 +194,47 @@ public class Hayo {
 
         public static final Block GENERATOR = register("generator", GeneratorBlock::new, LIT_MACHINE_PROPS);
         public static final Block GEOTHERMAL_GENERATOR = register("geothermal_generator", GeothermalGeneratorBlock::new, LIT_MACHINE_PROPS);
-        public static final Block SOLAR_PANEL = register("solar_panel", SolarPanelBlock::new, BlockBehaviour.Properties.of().strength(5F).sound(SoundType.METAL).mapColor(MapColor.COLOR_BLUE));
+        public static final Block SOLAR_PANEL = register("solar_panel", SolarPanelBlock::new, BlockBehaviour.Properties.of().strength(5F).sound(BlockSoundSets.METAL).mapColor(MapColor.COLOR_BLUE));
 
-        public static final Block BATBOX = register("batbox", BatboxBlock::new, BlockBehaviour.Properties.of().strength(5F).sound(SoundType.WOOD).mapColor(MapColor.WOOD));
+        public static final Block BATBOX = register("batbox", BatboxBlock::new, BlockBehaviour.Properties.of().strength(5F).sound(BlockSoundSets.WOOD).mapColor(MapColor.WOOD));
         public static final Block MFE = register("mfe", MfeBlock::new, MACHINE_PROPS);
         public static final Block MFSU = register("mfsu", MfsuBlock::new, MACHINE_PROPS);
 
-        public static final CableBlock POWER_CABLE = register("power_cable", properties -> new CableBlock(32, 2, properties), BlockBehaviour.Properties.of().strength(.5F, 3).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED));
-        public static final CableBlock HEAVY_POWER_CABLE = register("heavy_power_cable", properties -> new CableBlock(128, 3, properties), BlockBehaviour.Properties.of().strength(.75F, 6).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED));
-        public static final CableBlock ENERGY_BUS = register("energy_bus", properties -> new CableBlock(512, 5, properties), BlockBehaviour.Properties.of().strength(1F, 15).sound(SoundType.METAL).pushReaction(PushReaction.POPPED));
+        public static final CableBlock POWER_CABLE = register("power_cable", properties -> new CableBlock(32, 2, properties), BlockBehaviour.Properties.of().strength(.5F, 3).sound(BlockSoundSets.WOOL).pushReaction(PushReaction.POPPED));
+        public static final CableBlock HEAVY_POWER_CABLE = register("heavy_power_cable", properties -> new CableBlock(128, 3, properties), BlockBehaviour.Properties.of().strength(.75F, 6).sound(BlockSoundSets.WOOL).pushReaction(PushReaction.POPPED));
+        public static final CableBlock ENERGY_BUS = register("energy_bus", properties -> new CableBlock(512, 5, properties), BlockBehaviour.Properties.of().strength(1F, 15).sound(BlockSoundSets.METAL).pushReaction(PushReaction.POPPED));
 
-        public static final Block RUBBER_LOG = register("rubber_log", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.PODZOL, SoundType.WOOD));
-        public static final Block RESIN_PRODUCING_RUBBER_LOG = register("resin_producing_rubber_log", ResinProducingLogBlock::new, BlockBehaviour.Properties.of().randomTicks().instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava());
-        public static final Block RUBBER_WOOD = register("rubber_wood", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD));
-        public static final Block STRIPPED_RUBBER_LOG = register("stripped_rubber_log", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD));
-        public static final Block STRIPPED_RUBBER_WOOD = register("stripped_rubber_wood", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, SoundType.WOOD));
-        public static final Block RUBBER_LEAVES = register("rubber_leaves", properties -> new RubberLeavesBlock(0.01F, properties), leavesProperties(SoundType.GRASS));
-        public static final Block RUBBER_SAPLING = register("rubber_sapling", properties -> new SaplingBlock(RUBBER_TREE, properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED));
+        public static final Block RUBBER_LOG = register("rubber_log", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.PODZOL, BlockSoundSets.WOOD));
+        public static final Block RESIN_PRODUCING_RUBBER_LOG = register("resin_producing_rubber_log", ResinProducingLogBlock::new, BlockBehaviour.Properties.of().randomTicks().instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(BlockSoundSets.WOOD).ignitedByLava());
+        public static final Block RUBBER_WOOD = register("rubber_wood", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, BlockSoundSets.WOOD));
+        public static final Block STRIPPED_RUBBER_LOG = register("stripped_rubber_log", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, BlockSoundSets.WOOD));
+        public static final Block STRIPPED_RUBBER_WOOD = register("stripped_rubber_wood", RotatedPillarBlock::new, logProperties(MapColor.WOOD, MapColor.WOOD, BlockSoundSets.WOOD));
+        public static final Block RUBBER_LEAVES = register("rubber_leaves", properties -> new RubberLeavesBlock(0.01F, properties), leavesProperties(BlockSoundSets.GRASS));
+        public static final Block RUBBER_SAPLING = register("rubber_sapling", properties -> new SaplingBlock(RUBBER_TREE, properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED));
 
-        public static final BlockBehaviour.Properties RUBBER_PROPERTIES = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava();
+        public static final BlockBehaviour.Properties RUBBER_PROPERTIES = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava();
         public static final Block RUBBER_PLANKS = register("rubber_planks", Block::new, RUBBER_PROPERTIES);
         public static final Block RUBBER_STAIRS = register("rubber_stairs", props -> new StairBlock(RUBBER_PLANKS.defaultBlockState(), props), RUBBER_PROPERTIES);
         public static final Block RUBBER_SLAB = register("rubber_slab", SlabBlock::new, RUBBER_PROPERTIES);
-        public static final Block RUBBER_DOOR = register("rubber_door", props -> new DoorBlock(BlockSetType.OAK, props), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED));
+        public static final Block RUBBER_DOOR = register("rubber_door", props -> new DoorBlock(BlockSetType.DEFAULT_WOOD, props), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED));
 
         public static final Block MACHINE_BLOCK = register("machine_block", Block::new, MACHINE_PROPS);
-        public static final Block ADVANCED_MACHINE_BLOCK = register("advanced_machine_block", Block::new, BlockBehaviour.Properties.of().strength(15F).sound(SoundType.METAL).mapColor(MapColor.METAL));
-        public static final Block REFINED_IRON_BLOCK = register("refined_iron_block", Block::new, BlockBehaviour.Properties.of().strength(3F).sound(SoundType.METAL).mapColor(MapColor.METAL));
-        public static final Block SILICON_BRONZE_BLOCK = register("silicon_bronze_block", Block::new, BlockBehaviour.Properties.of().strength(3F, 15F).sound(SoundType.METAL).mapColor(MapColor.COLOR_ORANGE));
+        public static final Block ADVANCED_MACHINE_BLOCK = register("advanced_machine_block", Block::new, BlockBehaviour.Properties.of().strength(15F).sound(BlockSoundSets.METAL).mapColor(MapColor.METAL));
+        public static final Block REFINED_IRON_BLOCK = register("refined_iron_block", Block::new, BlockBehaviour.Properties.of().strength(3F).sound(BlockSoundSets.METAL).mapColor(MapColor.METAL));
+        public static final Block SILICON_BRONZE_BLOCK = register("silicon_bronze_block", Block::new, BlockBehaviour.Properties.of().strength(3F, 15F).sound(BlockSoundSets.METAL).mapColor(MapColor.COLOR_ORANGE));
         public static final Block RAW_SILICON_BLOCK = register("raw_silicon_block", Block::new, BlockBehaviour.Properties.of().strength(3F).mapColor(MapColor.COLOR_BLACK));
 
-        public static final Block CHIPBOARD = register("chipboard", Block::new, BlockBehaviour.Properties.of().strength(3F).sound(SoundType.WOOD).mapColor(MapColor.WOOD));
-        public static final Block CHIPBOARD_DOOR = register("chipboard_door", props -> new DoorBlock(BlockSetType.OAK, props), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED));
+        public static final Block CHIPBOARD = register("chipboard", Block::new, BlockBehaviour.Properties.of().strength(3F).sound(BlockSoundSets.WOOD).mapColor(MapColor.WOOD));
+        public static final Block CHIPBOARD_DOOR = register("chipboard_door", props -> new DoorBlock(BlockSetType.DEFAULT_WOOD, props), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.POPPED));
 
-        private static final BlockBehaviour.Properties REINFORCED_BLOCKS = BlockBehaviour.Properties.of().strength(3F, 30F).sound(SoundType.STONE).mapColor(MapColor.DEEPSLATE);
+        private static final BlockBehaviour.Properties REINFORCED_BLOCKS = BlockBehaviour.Properties.of().strength(3F, 30F).sound(BlockSoundSets.STONE).mapColor(MapColor.DEEPSLATE);
         public static final Block REINFORCED_STONE = register("reinforced_stone", Block::new, REINFORCED_BLOCKS);
         public static final Block GLAZED_REINFORCED_STONE = register("glazed_reinforced_stone", Block::new, REINFORCED_BLOCKS);
-        public static final Block REINFORCED_GLASS = register("reinforced_glass", TransparentBlock::new, BlockBehaviour.Properties.of().strength(3F, 20F).noOcclusion().sound(SoundType.GLASS));
+        public static final Block REINFORCED_GLASS = register("reinforced_glass", TransparentBlock::new, BlockBehaviour.Properties.of().strength(3F, 20F).noOcclusion().sound(BlockSoundSets.GLASS));
         public static final Block REINFORCED_STONE_STAIRS = register("reinforced_stone_stairs", props -> new StairBlock(REINFORCED_STONE.defaultBlockState(), props), REINFORCED_BLOCKS);
         public static final Block REINFORCED_STONE_SLAB = register("reinforced_stone_slab", SlabBlock::new, REINFORCED_BLOCKS);
-        public static final Block REINFORCED_DOOR = register("reinforced_door", props -> new DoorBlock(BlockSetType.IRON, props), BlockBehaviour.Properties.of().strength(3F, 20F).noOcclusion().sound(SoundType.STONE).mapColor(MapColor.DEEPSLATE));
-        public static final Block REINFORCED_TRAPDOOR = register("reinforced_trapdoor", props -> new TrapDoorBlock(BlockSetType.IRON, props), BlockBehaviour.Properties.of().strength(3F, 20F).noOcclusion().sound(SoundType.STONE).mapColor(MapColor.DEEPSLATE));
+        public static final Block REINFORCED_DOOR = register("reinforced_door", props -> new DoorBlock(BlockSetType.IRON, props), BlockBehaviour.Properties.of().strength(3F, 20F).noOcclusion().sound(BlockSoundSets.STONE).mapColor(MapColor.DEEPSLATE));
+        public static final Block REINFORCED_TRAPDOOR = register("reinforced_trapdoor", props -> new TrapDoorBlock(BlockSetType.IRON, props), BlockBehaviour.Properties.of().strength(3F, 20F).noOcclusion().sound(BlockSoundSets.STONE).mapColor(MapColor.DEEPSLATE));
 
         public static final Block CHEMFUEL = register(
                 "chemfuel",
@@ -246,7 +247,6 @@ public class Hayo {
                         .pushReaction(PushReaction.POPPED)
                         .noLootTable()
                         .liquid()
-                        .sound(SoundType.EMPTY)
         );
 
         public static void initialize() {
@@ -290,8 +290,6 @@ public class Hayo {
     }
 
     public static class Items {
-        private static final HolderGetter<Block> BLOCK_LOOKUP = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
-
         public static final Item ELECTRIC_FURNACE = registerBlock(Blocks.ELECTRIC_FURNACE);
         public static final Item MACERATOR = registerBlock(Blocks.MACERATOR);
         public static final Item COMPRESSOR = registerBlock(Blocks.COMPRESSOR);
@@ -357,10 +355,10 @@ public class Hayo {
                 .durability(256)
                 .enchantable(10)
                 .repairable(COPPER_INGOTS)
-                .component(DataComponents.TOOL, new Tool(
+                .delayedComponent(DataComponents.TOOL, ctx -> new Tool(
                         List.of(
-                                Tool.Rule.deniesDrops(BLOCK_LOOKUP.getOrThrow(BlockTags.INCORRECT_FOR_IRON_TOOL)),
-                                Tool.Rule.minesAndDrops(BLOCK_LOOKUP.getOrThrow(HBlockTags.WRENCH_MINEABLE), 20F)
+                                Tool.Rule.deniesDrops(ctx.getOrThrow(BlockTags.INCORRECT_FOR_IRON_TOOL)),
+                                Tool.Rule.minesAndDrops(ctx.getOrThrow(HBlockTags.WRENCH_MINEABLE), 20F)
                         ), 1F, 1, true)
                 ));
 
@@ -390,10 +388,10 @@ public class Hayo {
         public static final Item CHAINSAW = registerItem("chainsaw", SimpleElectricItem::new, new Item.Properties()
                 .stacksTo(1)
                 .equippable(EquipmentSlot.MAINHAND)
-                .component(DataComponents.TOOL, new Tool(
+                .delayedComponent(DataComponents.TOOL, ctx -> new Tool(
                         List.of(
-                                Tool.Rule.deniesDrops(BLOCK_LOOKUP.getOrThrow(BlockTags.INCORRECT_FOR_IRON_TOOL)),
-                                Tool.Rule.minesAndDrops(BLOCK_LOOKUP.getOrThrow(HBlockTags.CHAINSAW_MINEABLE), 0.5F)
+                                Tool.Rule.deniesDrops(ctx.getOrThrow(BlockTags.INCORRECT_FOR_IRON_TOOL)),
+                                Tool.Rule.minesAndDrops(ctx.getOrThrow(HBlockTags.CHAINSAW_MINEABLE), 0.5F)
                         ), 0.5F, 0, false)
                 )
                 .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(10_000, 32))
@@ -401,17 +399,17 @@ public class Hayo {
                 .component(EnergyComponents.ATTRIBUTES_WHEN_CHARGED, AttributesWhenCharged.tool(10, -3, 100))
         );
 
-        private static Tool drillTool(TagKey<Block> incorrectBlocks) {
+        private static Tool drillTool(HolderLookup.Provider ctx, TagKey<Block> incorrectBlocks) {
             return new Tool(List.of(
-                    Tool.Rule.deniesDrops(BLOCK_LOOKUP.getOrThrow(incorrectBlocks)),
-                    Tool.Rule.minesAndDrops(BLOCK_LOOKUP.getOrThrow(HBlockTags.DRILL_MINEABLE), 0.5F)
+                    Tool.Rule.deniesDrops(ctx.getOrThrow(incorrectBlocks)),
+                    Tool.Rule.minesAndDrops(ctx.getOrThrow(HBlockTags.DRILL_MINEABLE), 0.5F)
             ), 0.5F, 0, true);
         }
 
         public static final Item DRILL = registerItem("drill", SimpleElectricItem::new, new Item.Properties()
                 .stacksTo(1)
                 .equippable(EquipmentSlot.MAINHAND)
-                .component(DataComponents.TOOL, drillTool(BlockTags.INCORRECT_FOR_IRON_TOOL))
+                .delayedComponent(DataComponents.TOOL, ctx -> drillTool(ctx, BlockTags.INCORRECT_FOR_IRON_TOOL))
                 .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(10_000, 32))
                 .component(EnergyComponents.ENERGY_TOOL, new EnergyTool(7F, 50, 100))
                 .component(EnergyComponents.ATTRIBUTES_WHEN_CHARGED, AttributesWhenCharged.tool(6, -3, 100)));
@@ -419,7 +417,7 @@ public class Hayo {
                 .stacksTo(1)
                 .rarity(Rarity.RARE)
                 .equippable(EquipmentSlot.MAINHAND)
-                .component(DataComponents.TOOL, drillTool(BlockTags.INCORRECT_FOR_DIAMOND_TOOL))
+                .delayedComponent(DataComponents.TOOL, ctx -> drillTool(ctx, BlockTags.INCORRECT_FOR_DIAMOND_TOOL))
                 .component(EnergyComponents.STORES_ENERGY, new EnergyStorage(10_000, 32))
                 .component(EnergyComponents.ENERGY_TOOL, new EnergyTool(9F, 80, 160))
                 .component(EnergyComponents.ATTRIBUTES_WHEN_CHARGED, AttributesWhenCharged.tool(8, -3, 160)));

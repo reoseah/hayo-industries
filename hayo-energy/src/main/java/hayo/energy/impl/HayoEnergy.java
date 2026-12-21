@@ -1,5 +1,6 @@
 package hayo.energy.impl;
 
+import com.mojang.serialization.MapCodec;
 import hayo.energy.EnergyPreservingShapedRecipe;
 import hayo.energy.client.EnergyModelProperty;
 import hayo.energy.item.EnergyComponents;
@@ -12,8 +13,11 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
+import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
@@ -73,7 +77,11 @@ public class HayoEnergy {
     public static void initializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(CABLE_DESTROY_PROGRESS, CableDestroyProgressPayload::receive);
 
-        RangeSelectItemModelProperties.ID_MAPPER.put(modId("energy"), EnergyModelProperty.MAP_CODEC);
+        Registry.register(
+                (WritableRegistry<MapCodec<? extends RangeSelectItemModelProperty>>) BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE,
+                modId("energy"),
+                EnergyModelProperty.MAP_CODEC
+        );
     }
 
     public static void tickPlayerInventories(ServerLevel level) {

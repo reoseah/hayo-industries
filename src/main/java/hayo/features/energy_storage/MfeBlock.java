@@ -1,9 +1,9 @@
 package hayo.features.energy_storage;
 
 import hayo.Hayo;
-import hayo.shared.block.DirectionalElectricalBlock;
 import hayo.energy.block.EnergyReceiver;
 import hayo.energy.block.EnergySender;
+import hayo.shared.block.DirectionalElectricalBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

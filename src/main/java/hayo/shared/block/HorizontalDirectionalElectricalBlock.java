@@ -1,7 +1,7 @@
 package hayo.shared.block;
 
-import hayo.shared.blockentity.EnergyReceiverBlockEntity;
 import hayo.energy.block.EnergyGrid;
+import hayo.shared.blockentity.EnergyReceiverBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
