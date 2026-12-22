@@ -4,7 +4,6 @@ import com.google.common.collect.Lists;
 import hayo.Hayo;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
-import hayo.features.processing_machine.UpgradeTooltips;
 import hayo.shared.HayoSprites;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -15,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 import java.util.List;
@@ -107,49 +105,45 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
         } else {
             graphics.blitSprite(GuiPipeline.TEXTURED, SCROLLER_DISABLED, this.leftPos + 156, this.topPos + 59, 12, 15);
         }
+
+        if (this.isHovering(57, 17, 14, 14, mouseX, mouseY)) {
+            graphics.setTooltipForNextFrame(this.font, List.of(EnergyTexts.amountAndCapacity(this.menu.machineData.energy(), this.menu.machineData.capacity())), Optional.empty(), mouseX, mouseY);
+            return;
+        }
+        if (this.isHovering(80, 25, 24, 16, mouseX, mouseY) && this.menu.machineData.recipeCost() > 0) {
+            var tooltip = List.<Component>of(
+                    EnergyTexts.amountWithCapacityAndPercentage(this.menu.machineData.recipeProgress(), this.menu.machineData.recipeCost()),
+                    EnergyTexts.durationAtAmountPerTick(this.menu.machineData.recipeDuration(), MatterGeneratorBlockEntity.ENERGY_USE_RATE).withStyle(ChatFormatting.GRAY)
+            );
+            graphics.setTooltipForNextFrame(this.font, tooltip, Optional.empty(), mouseX, mouseY);
+            return;
+        }
+
+        if (this.isHovering(9, 59, 18 * RECIPE_COLUMNS, 18 * RECIPE_ROWS, mouseX, mouseY)) {
+            int column = (mouseX - this.leftPos - 9) / 18;
+            int row = (mouseY - this.topPos - 59) / 18;
+            int idx = this.startIndex + RECIPE_COLUMNS * row + column;
+
+            if (idx >= 0 && idx < this.menu.recipes.size()) {
+                var recipe = this.menu.recipes.get(idx).value();
+                var tooltip = Lists.<Component>newArrayList(
+                        recipe.result().create().getStyledHoverName(),
+                        EnergyTexts.amount(recipe.energyCost()).withStyle(ChatFormatting.GRAY)
+                );
+
+                var upgrade = recipe.requiredUpgrade().value();
+                if (upgrade != Items.AIR) {
+                    tooltip.add(Component.empty());
+
+                    boolean matches = recipe.matches(this.menu.createInput(), this.minecraft.level);
+                    tooltip.add(Component.translatable("hayo.gui.upgrade_required_name", upgrade.getName(upgrade.getDefaultInstance())).withStyle(matches ? ChatFormatting.GREEN : ChatFormatting.RED));
+                }
+
+                graphics.setTooltipForNextFrame(this.font, tooltip, Optional.empty(), mouseX, mouseY);
+            }
+        }
     }
-// FIXME 26.4.1: update
-//    @Override
-//    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-//        if (this.isHovering(57, 17, 14, 14, mouseX, mouseY)) {
-//            graphics.setTooltipForNextFrame(this.font, List.of(EnergyTexts.amountAndCapacity(this.menu.machineData.energy(), this.menu.machineData.capacity())), Optional.empty(), mouseX, mouseY);
-//            return;
-//        }
-//        if (this.isHovering(80, 25, 24, 16, mouseX, mouseY) && this.menu.machineData.recipeCost() > 0) {
-//            var tooltip = List.<Component>of(
-//                    EnergyTexts.amountWithCapacityAndPercentage(this.menu.machineData.recipeProgress(), this.menu.machineData.recipeCost()),
-//                    EnergyTexts.durationAtAmountPerTick(this.menu.machineData.recipeDuration(), MatterGeneratorBlockEntity.ENERGY_USE_RATE).withStyle(ChatFormatting.GRAY)
-//            );
-//            graphics.setTooltipForNextFrame(this.font, tooltip, Optional.empty(), mouseX, mouseY);
-//            return;
-//        }
-//
-//        if (this.isHovering(9, 59, 18 * RECIPE_COLUMNS, 18 * RECIPE_ROWS, mouseX, mouseY)) {
-//            int column = (mouseX - this.leftPos - 9) / 18;
-//            int row = (mouseY - this.topPos - 59) / 18;
-//            int idx = this.startIndex + RECIPE_COLUMNS * row + column;
-//
-//            if (idx >= 0 && idx < this.menu.recipes.size()) {
-//                var recipe = this.menu.recipes.get(idx).value();
-//                var tooltip = Lists.<Component>newArrayList(
-//                        recipe.result().create().getStyledHoverName(),
-//                        EnergyTexts.amount(recipe.energyCost()).withStyle(ChatFormatting.GRAY)
-//                );
-//
-//                var upgrade = recipe.requiredUpgrade().value();
-//                if (upgrade != Items.AIR) {
-//                    tooltip.add(Component.empty());
-//
-//                    boolean matches = recipe.matches(this.menu.createInput(), this.minecraft.level);
-//                    tooltip.add(Component.translatable("hayo.gui.upgrade_required_name", upgrade.getName(upgrade.getDefaultInstance())).withStyle(matches ? ChatFormatting.GREEN : ChatFormatting.RED));
-//                }
-//
-//                graphics.setTooltipForNextFrame(this.font, tooltip, Optional.empty(), mouseX, mouseY);
-//                return;
-//            }
-//        }
-//        super.extractTooltip(graphics, mouseX, mouseY);
-//    }
+
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
@@ -208,7 +202,7 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
 
         return true;
     }
-
+// FIXME 26.4: reimplement item tooltip
 //    @Override
 //    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
 //        var tooltip = super.getTooltipFromContainerItem(stack);

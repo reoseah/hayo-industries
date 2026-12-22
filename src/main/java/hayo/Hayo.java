@@ -97,10 +97,7 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerTy
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
@@ -131,7 +128,6 @@ public class Hayo {
             .build();
 
     public static final TreeGrower RUBBER_TREE = new TreeGrower(
-            "hayo:rubber_tree",
             WeightedList.of(resourceKey(Registries.FEATURE, "rubber_tree")),
             WeightedList.of(),
             WeightedList.of(),
@@ -495,6 +491,7 @@ public class Hayo {
         public static final Item RAW_SILICON = registerItem("raw_silicon");
         public static final Item REFINED_IRON_INGOT = registerItem("refined_iron_ingot");
         public static final Item SILICON_BRONZE_INGOT = registerItem("silicon_bronze_ingot");
+        public static final Item REFINED_IRON_NUGGET = registerItem("refined_iron_nugget");
         public static final Item SILICON_BRONZE_NUGGET = registerItem("silicon_bronze_nugget");
 
         public static final Item STICKY_RESIN = registerItem("sticky_resin");
@@ -750,6 +747,7 @@ public class Hayo {
             output.accept(RAW_SILICON);
             output.accept(REFINED_IRON_INGOT);
             output.accept(SILICON_BRONZE_INGOT);
+            output.accept(REFINED_IRON_NUGGET);
             output.accept(SILICON_BRONZE_NUGGET);
 
             output.accept(STICKY_RESIN);
@@ -823,8 +821,18 @@ public class Hayo {
     }
 
     public static class Fluids {
-        public static final FlowingFluid CHEMFUEL = register("chemfuel", new ChemfuelFluid.Source());
-        public static final FlowingFluid FLOWING_CHEMFUEL = register("flowing_chemfuel", new ChemfuelFluid.Flowing());
+        public static final FlowingFluid CHEMFUEL = register("chemfuel", new ChemfuelFluid(
+                Fluid.Properties.of()
+                        .bucketItem(resourceKey(Registries.ITEM, "chemfuel_bucket"))
+                        .soundEvent(net.minecraft.sounds.SoundEvents.BUCKET_FILL)
+                        .explosionResistance(100.0F)
+                        .drag(0.8F)
+                        .fogType(FogType.WATER)
+                        .useCameraPositionForFogDetection()
+                        .fallDistanceMultiplier(0.0F)
+                        .dripstoneTransferProbability(0.17578125)
+                        .pathfindable()
+        ));
 
         public static void initialize() {
         }

@@ -25,7 +25,6 @@ import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.material.FlowingFluid;
 
 public class HayoClient {
     public static final ModelLayerLocation BATTERY_PACK_MODEL = new ModelLayerLocation(Hayo.id("battery_pack"), "main");
@@ -43,9 +42,7 @@ public class HayoClient {
     public static void initialize() {
         BlockColorRegistry.register((_, level, pos, tintValues) -> tintValues.add(BiomeColors.getAverageFoliageColor(level, pos)), Hayo.Blocks.RUBBER_LEAVES);
 
-        for (var chemfuelFluid : new FlowingFluid[]{Hayo.Fluids.CHEMFUEL, Hayo.Fluids.FLOWING_CHEMFUEL}) {
-            FluidRenderingRegistry.register(chemfuelFluid, new FluidModel.Unbaked(new Material(Hayo.id("block/chemfuel_still"), false), new Material(Hayo.id("block/chemfuel_flow"), false), null, null));
-        }
+        FluidRenderingRegistry.register(Hayo.Fluids.CHEMFUEL, new FluidModel.Unbaked(new Material(Hayo.id("block/chemfuel_still"), false), new Material(Hayo.id("block/chemfuel_flow"), false), null, null));
 
         MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.GENERATOR, GeneratorScreen::new);
         MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Hayo.MenuTypes.GEOTHERMAL_GENERATOR, GeothermalGeneratorScreen::new);

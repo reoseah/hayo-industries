@@ -106,11 +106,18 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
             return;
         }
 
-        // FIXME 26.4.1: update
-//        if (this.isMouseOver(mouseX, mouseY)) {
-//            // prevent recipe viewers from rendering item tooltips
-//            graphics.setTooltipForNextFrame(this.screen.getFont(), Stream.of(Component.empty()).map(Component::getVisualOrderText).toList(), Optional.empty(), DefaultTooltipPositioner.INSTANCE, Integer.MIN_VALUE, Integer.MIN_VALUE, false, null);
-//        }
+        if (this.isMouseOver(graphics.mouseX(), graphics.mouseY())) {
+            // prevent recipe viewers from rendering item tooltips
+            graphics.setTooltipForNextFrame(
+                    this.screen.getFont(),
+                    Stream.of(Component.empty()).map(Component::getVisualOrderText).toList(),
+                    Optional.empty(),
+                    DefaultTooltipPositioner.INSTANCE,
+                    Integer.MIN_VALUE,
+                    Integer.MIN_VALUE,
+                    false,
+                    null);
+        }
     }
 
     @Override
@@ -118,6 +125,9 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
         if (!this.visible) {
             return;
         }
+
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         graphics.blitSprite(GuiPipeline.TEXTURED, HayoSprites.PANEL_RIGHT_BACKGROUND, this.x, this.y, this.width, this.height, 0xFF228866);
         graphics.fakeItem(new ItemStack(Hayo.Items.CONFIGURATION_UPGRADE), this.x + 4, this.y + 4);
@@ -148,36 +158,34 @@ public class SlotConfigurationPanel implements ScreenEvents.AfterExtract, Render
                 blitAccessTexture(access, graphics, pos.x(), pos.y());
             }
 
-            // FIXME 26.4.1: update
-//            var targettedSide = this.getTargetedSide(mouseX, mouseY);
-//            if (targettedSide != null) {
-//                var access = this.state.get(targettedSide);
-//
-//                graphics.tooltip(
-//                        this.screen.getFont(),
-//                        Stream.of(
-//                                Component.translatable("hayo.gui.slot_access." + access.name)
-//                        ).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
-//                        mouseX,
-//                        mouseY,
-//                        DefaultTooltipPositioner.INSTANCE,
-//                        null,
-//                        true
-//                );
-//            }
+            var targetedSide = this.getTargetedSide(mouseX, mouseY);
+            if (targetedSide != null) {
+                var access = this.state.get(targetedSide);
+
+                graphics.tooltip(
+                        this.screen.getFont(),
+                        Stream.of(
+                                Component.translatable("hayo.gui.slot_access." + access.name)
+                        ).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
+                        mouseX,
+                        mouseY,
+                        DefaultTooltipPositioner.INSTANCE,
+                        null,
+                        1
+                );
+            }
         } else if (this.width == COLLAPSED_WIDTH && this.height == COLLAPSED_HEIGHT) {
-            // FIXME 26.4.1: update
-//            if (this.isMouseOver(mouseX, mouseY)) {
-//                graphics.tooltip(
-//                        this.screen.getFont(),
-//                        Stream.of(Component.translatable("hayo.gui.configuration")).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
-//                        mouseX,
-//                        mouseY,
-//                        DefaultTooltipPositioner.INSTANCE,
-//                        null,
-//                        false
-//                );
-//            }
+            if (this.isMouseOver(mouseX, mouseY)) {
+                graphics.tooltip(
+                        this.screen.getFont(),
+                        Stream.of(Component.translatable("hayo.gui.configuration")).map(Component::getVisualOrderText).map(ClientTooltipComponent::create).toList(),
+                        mouseX,
+                        mouseY,
+                        DefaultTooltipPositioner.INSTANCE,
+                        null,
+                        0
+                );
+            }
         }
     }
 

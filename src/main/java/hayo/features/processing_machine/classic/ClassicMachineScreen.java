@@ -1,6 +1,5 @@
 package hayo.features.processing_machine.classic;
 
-import hayo.Hayo;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.processing_machine.SlotConfigurationPanel;
 import hayo.features.processing_machine.UpgradeTooltips;
@@ -11,10 +10,8 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 
-import java.util.List;
 import java.util.Optional;
 
 import static hayo.features.processing_machine.classic.ClassicMachineBlockEntity.UPGRADES;
@@ -100,24 +97,21 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
         var data = this.menu.data;
         HayoEnergySprites.blitZap(graphics, this.leftPos + 48, this.topPos + 37, data.energy(), data.capacity());
         HayoSprites.blitRecipeArrow(graphics, this.leftPos + 70, this.topPos + 36, this.arrow, this.arrowOverlay, data.recipeProgress(), data.recipeCost());
+
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        if (this.isHovering(48, 37, 14, 14, mouseX, mouseY)) {
+            graphics.setTooltipForNextFrame(
+                    this.font,
+                    UpgradeTooltips.createUpgradableMachineStats(this.menu.data, this.defaultRecipeCost, this.baseEnergyUse),
+                    Optional.empty(),
+                    mouseX,
+                    mouseY
+            );
+        }
     }
 
-// FIXME 26.4.1: update
-//    @Override
-//    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-//        super.extractTooltip(graphics, mouseX, mouseY);
-//
-//        if (this.isHovering(48, 37, 14, 14, mouseX, mouseY)) {
-//            graphics.setTooltipForNextFrame(
-//                    this.font,
-//                    UpgradeTooltips.createUpgradableMachineStats(this.menu.data, this.defaultRecipeCost, this.baseEnergyUse),
-//                    Optional.empty(),
-//                    mouseX,
-//                    mouseY
-//            );
-//        }
-//    }
-//
+// FIXME 26.4: reimplement item tooltip
 //    @Override
 //    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
 //        var tooltip = super.getTooltipFromContainerItem(stack);

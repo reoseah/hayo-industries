@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:ingots/refined_iron"
+  ],
+  "result": {
+    "count": 9,
+    "id": "hayo:refined_iron_nugget"
+  }
+}

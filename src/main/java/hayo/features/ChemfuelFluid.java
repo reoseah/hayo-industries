@@ -1,28 +1,31 @@
 package hayo.features;
 
 import hayo.Hayo;
-import hayo.shared.fluid.HayoFluid;
-import net.minecraft.world.item.Item;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.WaterFluid;
 
-public abstract class ChemfuelFluid extends HayoFluid {
-    @Override
-    public Item getBucket() {
-        return Hayo.Items.CHEMFUEL_BUCKET;
+public class ChemfuelFluid extends FlowingFluid {
+    public ChemfuelFluid(Properties properties) {
+        super(properties);
     }
 
     @Override
-    public Fluid getSource() {
-        return Hayo.Fluids.CHEMFUEL;
+    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
+        return false;
     }
 
     @Override
-    public Fluid getFlowing() {
-        return Hayo.Fluids.FLOWING_CHEMFUEL;
+    public int getTickDelay(LevelReader level) {
+        return 5;
     }
 
     @Override
@@ -31,27 +34,22 @@ public abstract class ChemfuelFluid extends HayoFluid {
     }
 
     @Override
-    public boolean isSame(Fluid other) {
-        return other == Hayo.Fluids.CHEMFUEL || other == Hayo.Fluids.FLOWING_CHEMFUEL;
+    protected boolean canConvertToSource(ServerLevel level) {
+        return false;
     }
 
-    public static class Source extends ChemfuelFluid {
-        @Override
-        public boolean isSource(FluidState fluidState) {
-            return true;
-        }
+    @Override
+    protected int getSlopeFindDistance(LevelReader level) {
+        return 4;
     }
 
-    public static class Flowing extends ChemfuelFluid {
-        @Override
-        public boolean isSource(FluidState fluidState) {
-            return false;
-        }
+    @Override
+    protected int getDropOff(LevelReader level) {
+        return 1;
+    }
 
-        @Override
-        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
-        }
+    @Override
+    public double getFlowScale(Level level) {
+        return WaterFluid.FLOW_SCALE;
     }
 }

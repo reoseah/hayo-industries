@@ -51,6 +51,18 @@ public class PrickleCodecs {
         return new Meta<>("//default", Codec.INT, value);
     }
 
+    public static Meta<Long> defaultValue(long value) {
+        return new Meta<>("//default", Codec.LONG, value);
+    }
+
+    public static Meta<Float> defaultValue(float value) {
+        return new Meta<>("//default", Codec.FLOAT, value);
+    }
+
+    public static Meta<Double> defaultValue(double value) {
+        return new Meta<>("//default", Codec.DOUBLE, value);
+    }
+
     public static Meta<String> range(String range) {
         return new Meta<>("//range", Codec.STRING, range);
     }
@@ -72,12 +84,11 @@ public class PrickleCodecs {
 
     public static <A> MapCodec<A> wrap(
             Codec<A> valueCodec,
-            Meta<?>... metadataEntries
+            Meta<?>... metadata
     ) {
         Objects.requireNonNull(valueCodec);
 
-        Arrays.sort(metadataEntries, Comparator.comparing(meta -> meta.key));
-        var metadata = List.of(metadataEntries);
+        Arrays.sort(metadata, Comparator.comparing(meta -> meta.key));
 
         var keys = new HashSet<>();
         for (var meta : metadata) {
@@ -86,53 +97,63 @@ public class PrickleCodecs {
             }
         }
 
-        return new MapCodec<A>() {
-            @Override
-            public <T> Stream<T> keys(DynamicOps<T> ops) {
-                return Stream.concat(
-                        Stream.of(ops.createString(VALUE_KEY)),
-                        metadata.stream().map(entry -> ops.createString(entry.key()))
+        return new ConfigMapCodec<>(valueCodec, metadata);
+    }
+
+    private static class ConfigMapCodec<A> extends MapCodec<A> {
+        private final Codec<A> valueCodec;
+        private final Meta<?>[] metadata;
+
+        public ConfigMapCodec(Codec<A> valueCodec, Meta<?>[] metadata) {
+            this.valueCodec = valueCodec;
+            this.metadata = metadata;
+        }
+
+        @Override
+        public <T> Stream<T> keys(DynamicOps<T> ops) {
+            return Stream.concat(
+                    Stream.of(ops.createString(VALUE_KEY)),
+                    Arrays.stream(this.metadata).map(entry -> ops.createString(entry.key()))
+            );
+        }
+
+        @Override
+        public <T> RecordBuilder<T> encode(
+                A input,
+                DynamicOps<T> ops,
+                RecordBuilder<T> prefix
+        ) {
+            var builder = prefix;
+
+            for (Meta<?> entry : this.metadata) {
+                builder = builder.add(
+                        entry.key(),
+                        ((Encoder<Object>) entry.encoder).encodeStart(ops, entry.value)
                 );
             }
 
-            @Override
-            public <T> RecordBuilder<T> encode(
-                    A input,
-                    DynamicOps<T> ops,
-                    RecordBuilder<T> prefix
-            ) {
-                var builder = prefix;
+            builder = builder.add(VALUE_KEY, this.valueCodec.encodeStart(ops, input));
 
-                for (Meta<?> meta : metadata) {
-                    builder = builder.add(
-                            meta.key(),
-                            ((Encoder<Object>) meta.encoder).encodeStart(ops, (Object) meta.value)
-                    );
-                }
+            return builder;
+        }
 
-                builder = builder.add(VALUE_KEY, valueCodec.encodeStart(ops, input));
+        @Override
+        public <T> DataResult<A> decode(
+                DynamicOps<T> ops,
+                MapLike<T> input
+        ) {
+            T value = input.get(VALUE_KEY);
 
-                return builder;
+            if (value == null) {
+                return DataResult.error(() -> "Missing required property 'value'");
             }
 
-            @Override
-            public <T> DataResult<A> decode(
-                    DynamicOps<T> ops,
-                    MapLike<T> input
-            ) {
-                T value = input.get(VALUE_KEY);
+            return this.valueCodec.parse(ops, value);
+        }
 
-                if (value == null) {
-                    return DataResult.error(() -> "Missing required property 'value'");
-                }
-
-                return valueCodec.parse(ops, value);
-            }
-
-            @Override
-            public String toString() {
-                return "ConfigMapCodec[" + valueCodec + "]";
-            }
-        };
+        @Override
+        public String toString() {
+            return "ConfigMapCodec[" + this.valueCodec + "]";
+        }
     }
 }
