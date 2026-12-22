@@ -128,18 +128,18 @@ public class SolidFluidReactorBlockEntity extends UpgradableMachineBlockEntity<S
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        output.store("fluid_ingredient", FluidStack.CODEC, this.inputFluid);
-        output.store("fluid_result", FluidStack.CODEC, this.resultFluid);
-        output.putInt("input_filling_progress", this.inputDraining.progress);
-        output.putInt("result_draining_progress", this.resultFilling.progress);
+        output.store("input_fluid", FluidStack.CODEC, this.inputFluid);
+        output.store("result_fluid", FluidStack.CODEC, this.resultFluid);
+        output.putInt("input_draining_progress", this.inputDraining.progress);
+        output.putInt("result_filling_progress", this.resultFilling.progress);
     }
 
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        this.inputFluid = input.read("fluid_ingredient", FluidStack.CODEC).orElse(FluidStack.EMPTY);
-        this.resultFluid = input.read("fluid_result", FluidStack.CODEC).orElse(FluidStack.EMPTY);
-        this.inputDraining.progress = input.getIntOr("input_filling_progress", 0);
-        this.resultFilling.progress = input.getIntOr("result_draining_progress", 0);
+        this.inputFluid = input.read("input_fluid", FluidStack.CODEC).orElse(FluidStack.EMPTY);
+        this.resultFluid = input.read("result_fluid", FluidStack.CODEC).orElse(FluidStack.EMPTY);
+        this.inputDraining.progress = input.getIntOr("input_draining_progress", 0);
+        this.resultFilling.progress = input.getIntOr("result_filling_progress", 0);
     }
 
     @Override
