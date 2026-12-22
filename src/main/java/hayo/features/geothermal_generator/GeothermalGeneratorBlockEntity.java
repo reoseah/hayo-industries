@@ -22,6 +22,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 public class GeothermalGeneratorBlockEntity extends SimpleContainerBlockEntity implements RecipeState.Owner<FluidDrainingRecipe, SingleRecipeInput> {
@@ -49,6 +51,22 @@ public class GeothermalGeneratorBlockEntity extends SimpleContainerBlockEntity i
     @Override
     public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
         return new GeothermalGeneratorMenu(containerId, this, inventory);
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("stored_energy", this.storedEnergy);
+        output.store("fluid", FluidStack.CODEC, this.fluid);
+        output.putInt("fluid_draining_progress", this.drainingState.progress);
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.storedEnergy = input.getIntOr("stored_energy", 0);
+        this.fluid = input.read("fluid", FluidStack.CODEC).orElse(FluidStack.EMPTY);
+        this.drainingState.progress = input.getIntOr("fluid_draining_progress", 0);
     }
 
     public static void tickServer(Level level, BlockPos pos, BlockState state, GeothermalGeneratorBlockEntity entity) {

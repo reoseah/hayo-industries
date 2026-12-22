@@ -122,6 +122,8 @@ import static net.minecraft.world.level.block.Blocks.logProperties;
 // IDEA: optionally process ores into "pastes" + a nugget + toxic sludge
 //  - use an Ore Washer with a tank for water + perhaps slots like Yttr centrifuge
 //  - toxic sludge can be washed again to get Stone Dust
+//  - pastes can be smelted into corresponding ingot (for metals) or dust (coal, diamond)
+// TODO: simplify RRV code, no need to mutate slots
 public class Hayo {
     public static final String MOD_ID = "hayo";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
