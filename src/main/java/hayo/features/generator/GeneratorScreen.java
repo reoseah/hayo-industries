@@ -1,14 +1,19 @@
 package hayo.features.generator;
 
+import hayo.Hayo;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.shared.HayoSprites;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -49,17 +54,23 @@ public class GeneratorScreen extends AbstractContainerScreen<GeneratorMenu> {
         }
     }
 
-// FIXME 26.4: reimplement item tooltip
-//    @Override
-//    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
-//        if (stack.has(DataComponents.COOKING_FUEL)) {
-//            if (stack.is(Hayo.ItemTags.DISABLED_GENERATOR_FUELS)) {
-//                var tooltip = super.getTooltipFromContainerItem(stack);
-//                tooltip.add(Component.empty());
-//                tooltip.add(Component.translatable("hayo.gui.generator.disabled_fuel").withStyle(ChatFormatting.RED));
-//                return tooltip;
-//            }
-//        }
-//        return super.getTooltipFromContainerItem(stack);
-//    }
+    @Override
+    protected void updateSlotWidgets() {
+        var widgets = new ArrayList<SlotWidget>();
+
+        for (var slot : this.menu.slots) {
+            widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, (_, stack) -> {
+                var lines = getTooltipFromItem(this.minecraft, stack);
+                if (stack.has(DataComponents.COOKING_FUEL)) {
+                    if (stack.is(Hayo.ItemTags.DISABLED_GENERATOR_FUELS)) {
+                        lines.add(Component.empty());
+                        lines.add(Component.translatable("hayo.gui.generator.disabled_fuel").withStyle(ChatFormatting.RED));
+                    }
+                }
+                return Tooltip.createForItem(lines, stack);
+            }));
+        }
+
+        this.setSlotWidgets(widgets);
+    }
 }

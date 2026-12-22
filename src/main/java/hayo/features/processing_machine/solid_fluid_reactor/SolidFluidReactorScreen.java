@@ -10,16 +10,19 @@ import hayo.shared.IntRange;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
+import java.util.ArrayList;
 import java.util.Optional;
 
-import static hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity.FLUID_CAPACITY;
-import static hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity.REACTING_ENERGY_RATE;
+import static hayo.Hayo.ItemTags.SOLID_FLUID_REACTOR_UPGRADES;
+import static hayo.features.processing_machine.solid_fluid_reactor.SolidFluidReactorBlockEntity.*;
 import static hayo.shared.HayoSprites.REACTING_ARROW;
 import static hayo.shared.HayoSprites.REACTING_ARROW_OVERLAY;
 
@@ -97,15 +100,20 @@ public class SolidFluidReactorScreen extends AbstractContainerScreen<SolidFluidR
         return super.mouseClicked(event, doubleClick);
     }
 
-// FIXME 26.4: reimplement item tooltip
-//    @Override
-//    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
-//        var tooltip = super.getTooltipFromContainerItem(stack);
-//
-//        if (stack.is(Hayo.ItemTags.UPGRADES)) {
-//            UpgradeTooltips.addUpgradeContext(stack, tooltip, this.menu, SOLID_FLUID_REACTOR_UPGRADES, UPGRADE_1, UPGRADE_1 + UPGRADES);
-//        }
-//
-//        return tooltip;
-//    }
+    @Override
+    protected void updateSlotWidgets() {
+        var widgets = new ArrayList<SlotWidget>();
+
+        for (var slot : this.menu.slots) {
+            widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, (_, stack) -> {
+                var lines = getTooltipFromItem(this.minecraft, stack);
+                if (stack.is(Hayo.ItemTags.UPGRADES)) {
+                    UpgradeTooltips.addUpgradeContext(stack, lines, this.menu, SOLID_FLUID_REACTOR_UPGRADES, UPGRADE_1, UPGRADE_1 + UPGRADES);
+                }
+                return Tooltip.createForItem(lines, stack);
+            }));
+        }
+
+        this.setSlotWidgets(widgets);
+    }
 }

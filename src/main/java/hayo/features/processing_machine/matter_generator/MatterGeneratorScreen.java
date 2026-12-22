@@ -4,10 +4,13 @@ import com.google.common.collect.Lists;
 import hayo.Hayo;
 import hayo.energy.EnergyTexts;
 import hayo.energy.client.HayoEnergySprites;
+import hayo.features.processing_machine.UpgradeTooltips;
 import hayo.shared.HayoSprites;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -16,6 +19,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Items;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -202,21 +206,27 @@ public class MatterGeneratorScreen extends AbstractContainerScreen<MatterGenerat
 
         return true;
     }
-// FIXME 26.4: reimplement item tooltip
-//    @Override
-//    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
-//        var tooltip = super.getTooltipFromContainerItem(stack);
-//
-//        if (stack.is(Hayo.ItemTags.UPGRADES)) {
-//            UpgradeTooltips.addUpgradeContext(
-//                    stack,
-//                    tooltip,
-//                    this.menu, Hayo.ItemTags.MATTER_GENERATOR_UPGRADES,
-//                    MatterGeneratorBlockEntity.UPGRADE_1,
-//                    MatterGeneratorBlockEntity.UPGRADE_1 + MatterGeneratorBlockEntity.UPGRADES
-//            );
-//        }
-//
-//        return tooltip;
-//    }
+
+    @Override
+    protected void updateSlotWidgets() {
+        var widgets = new ArrayList<SlotWidget>();
+
+        for (var slot : this.menu.slots) {
+            widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, (_, stack) -> {
+                var lines = getTooltipFromItem(this.minecraft, stack);
+                if (stack.is(Hayo.ItemTags.UPGRADES)) {
+                    UpgradeTooltips.addUpgradeContext(
+                            stack,
+                            lines,
+                            this.menu, Hayo.ItemTags.MATTER_GENERATOR_UPGRADES,
+                            MatterGeneratorBlockEntity.UPGRADE_1,
+                            MatterGeneratorBlockEntity.UPGRADE_1 + MatterGeneratorBlockEntity.UPGRADES
+                    );
+                }
+                return Tooltip.createForItem(lines, stack);
+            }));
+        }
+
+        this.setSlotWidgets(widgets);
+    }
 }

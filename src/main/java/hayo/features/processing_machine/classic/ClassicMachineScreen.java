@@ -1,17 +1,21 @@
 package hayo.features.processing_machine.classic;
 
+import hayo.Hayo;
 import hayo.energy.client.HayoEnergySprites;
 import hayo.features.processing_machine.SlotConfigurationPanel;
 import hayo.features.processing_machine.UpgradeTooltips;
 import hayo.shared.HayoSprites;
 import hayo.shared.IntRange;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 
+import java.util.ArrayList;
 import java.util.Optional;
 
 import static hayo.features.processing_machine.classic.ClassicMachineBlockEntity.UPGRADES;
@@ -111,15 +115,20 @@ public class ClassicMachineScreen extends AbstractContainerScreen<ClassicMachine
         }
     }
 
-// FIXME 26.4: reimplement item tooltip
-//    @Override
-//    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
-//        var tooltip = super.getTooltipFromContainerItem(stack);
-//
-//        if (stack.is(Hayo.ItemTags.UPGRADES)) {
-//            UpgradeTooltips.addUpgradeContext(stack, tooltip, this.menu, this.menu.getUpgradeTag(), 3, 7);
-//        }
-//
-//        return tooltip;
-//    }
+    @Override
+    protected void updateSlotWidgets() {
+        var widgets = new ArrayList<SlotWidget>();
+
+        for (var slot : this.menu.slots) {
+            widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, (_, stack) -> {
+                var lines = getTooltipFromItem(this.minecraft, stack);
+                if (stack.is(Hayo.ItemTags.UPGRADES)) {
+                    UpgradeTooltips.addUpgradeContext(stack, lines, this.menu, this.menu.getUpgradeTag(), 3, 7);
+                }
+                return Tooltip.createForItem(lines, stack);
+            }));
+        }
+
+        this.setSlotWidgets(widgets);
+    }
 }
