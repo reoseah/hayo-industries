@@ -117,8 +117,6 @@ import static net.minecraft.world.level.block.Blocks.logProperties;
 
 // TODO: creative generator/energy storage/sink with statistics
 // TODO: creative/modpack-endgame-thing machine upgrade
-// FIXME: geothermal generator stays lit forever
-// FIXME: geothermal generator doesn't persist some data
 // IDEA: optionally process ores into "pastes" + a nugget + toxic sludge
 //  - use an Ore Washer with a tank for water + perhaps slots like Yttr centrifuge
 //  - toxic sludge can be washed again to get Stone Dust
