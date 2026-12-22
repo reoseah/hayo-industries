@@ -36,24 +36,21 @@ public class EnergyStorageScreen extends AbstractContainerScreen<EnergyStorageMe
         HayoSprites.blitStandardPlayerSlots(graphics, this.leftPos + 7, this.topPos + 83);
 
         HayoEnergySprites.extractVerticalBar(graphics, this.leftPos + 88, this.topPos + 16, this.menu.storageData.energy(), this.menu.storageData.capacity());
-    }
 
-//    @Override
-//    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-//        super.extractTooltip(graphics, mouseX, mouseY);
-//
-//        if (this.isHovering(89, 17, 17, 55, mouseX, mouseY)) {
-//            int storedEnergy = this.menu.storageData.energy();
-//            int capacity = this.menu.storageData.capacity();
-//            float averageInput = this.menu.storageData.averageInput();
-//            float averageOutput = this.menu.storageData.averageOutput();
-//
-//            graphics.setTooltipForNextFrame(this.font, List.of(
-//                    EnergyTexts.amountAndPercentage(storedEnergy, capacity),
-//                    EnergyTexts.maxAmount(capacity).withStyle(ChatFormatting.GRAY),
-//                    EnergyTexts.averageInput(averageInput).withStyle(ChatFormatting.GRAY),
-//                    EnergyTexts.averageOutput(averageOutput).withStyle(ChatFormatting.GRAY)
-//            ), Optional.empty(), mouseX, mouseY);
-//        }
-//    }
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        if (this.isHovering(89, 17, 17, 55, mouseX, mouseY)) {
+            int energy = this.menu.storageData.energy();
+            int capacity = this.menu.storageData.capacity();
+            float averageInput = this.menu.storageData.averageInput();
+            float averageOutput = this.menu.storageData.averageOutput();
+
+            graphics.setTooltipForNextFrame(this.font, List.of(
+                    EnergyTexts.amountAndPercentage(energy, capacity),
+                    EnergyTexts.maxAmount(capacity).withStyle(ChatFormatting.GRAY),
+                    EnergyTexts.averageInput(averageInput).withStyle(ChatFormatting.GRAY),
+                    EnergyTexts.averageOutput(averageOutput).withStyle(ChatFormatting.GRAY)
+            ), Optional.empty(), mouseX, mouseY);
+        }
+    }
 }

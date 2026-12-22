@@ -4,8 +4,6 @@ import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
 import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeSlot;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import hayo.Hayo;
 import hayo.energy.EnergyTexts;
@@ -138,16 +136,19 @@ public class ClassicMachineRrvRecipe implements ReliableClientRecipe {
     @Override
     public void addSlots(SlotPlacementDefinition builder) {
         var recipe = this.holder.value();
-        builder.addItemSlot(SlotContent.of(recipe.input().display().resolveForStacks(ContextMap.EMPTY).stream().peek(stack -> stack.setCount(recipe.inputCount)).toList()), 5, 5);
-        builder.addItemSlot(SlotContent.of(recipe.result()), 65, 8);
+        boolean hasExtraResult = recipe.extraResultChance > 0;
+        builder.addItemSlot(
+                recipe.inputCount == 1 ? SlotContent.of(recipe.input()) : SlotContent.of(
+                        recipe.input()
+                                .display()
+                                .resolveForStacks(ContextMap.EMPTY)
+                                .stream()
+                                .peek(stack -> stack.setCount(recipe.inputCount))
+                                .toList()
+                ), hasExtraResult ? 5 : 15, 5
+        );
+        builder.addItemSlot(SlotContent.of(recipe.result()), hasExtraResult ? 65 : 75, 8);
     }
-
-    //    @Override
-//    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
-//        var recipe = this.holder.value();
-//        context.bindSlot(0, SlotContent.of(recipe.input().display().resolveForStacks(ContextMap.EMPTY).stream().peek(stack -> stack.setCount(recipe.inputCount)).toList()));
-//        context.bindSlot(1, SlotContent.of(recipe.result()));
-//    }
 
     @Override
     public List<SlotContent> getIngredients() {
@@ -176,29 +177,6 @@ public class ClassicMachineRrvRecipe implements ReliableClientRecipe {
         long durationMillis = Mth.positiveCeilDiv(energyCost, ENERGY_USE_RATE) * 50L;
 
         boolean hasExtraResult = recipe.extraResultChance > 0;
-        if (!(context.screen() instanceof RecipeViewScreen)) {
-            // can't edit slots, so always render with an extra slot
-            hasExtraResult = true;
-        }
-
-        if (!hasExtraResult) {
-            var screen = (RecipeViewScreen) context.screen();
-            var slots = screen.getMenu().slots;
-
-            for (int i = 0; i < slots.size(); i++) {
-                if (!(slots.get(i) instanceof RecipeSlot slot)) {
-                    continue;
-                }
-
-                if (slot.x == position.left() - screen.getLeftPos() + 5
-                        && slot.y == position.top() - screen.getTopPos() + 5) {
-                    slots.set(i, new RecipeSlot(slot.container, slot.index, slot.x + 10, slot.y, true));
-                } else if (slot.x == position.left() - screen.getLeftPos() + 65
-                        && slot.y == position.top() - screen.getTopPos() + 8) {
-                    slots.set(i, new RecipeSlot(slot.container, slot.index, slot.x + 10, slot.y, true));
-                }
-            }
-        }
 
         HayoSprites.blitRecipeViewBackground(graphics, hasExtraResult ? 0 : 10, 0, position.width() + (hasExtraResult ? 0 : -20), position.height());
         HayoSprites.blitSlot(graphics, 4 + (hasExtraResult ? 0 : 10), 4);

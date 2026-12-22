@@ -102,24 +102,6 @@ public class SolidFluidReactingRrvRecipe implements ReliableClientRecipe {
         }
     }
 
-    //    @Override
-//    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
-//        var recipe = this.holder.value();
-//
-//        if (recipe.inputCount > 1) {
-//            context.bindSlot(0, SlotContent.of(recipe.inputItem.display().resolveForStacks(ContextMap.EMPTY).stream().peek(stack -> stack.setCount(recipe.inputCount)).toList()));
-//        } else {
-//            context.bindSlot(0, SlotContent.of(recipe.inputItem));
-//        }
-//
-//        for (int i = 0; i < recipe.resultItems.size(); i++) {
-//            var result = recipe.resultItems.get(i);
-//            if (result.chance() == 1F) {
-//                context.bindSlot(1 + i, SlotContent.of(result.template()));
-//            }
-//        }
-//    }
-
     @Override
     public List<SlotContent> getIngredients() {
         return List.of(SlotContent.of(this.holder.value().inputItem));

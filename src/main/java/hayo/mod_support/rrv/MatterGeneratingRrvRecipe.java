@@ -4,8 +4,6 @@ import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
 import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeSlot;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import hayo.Hayo;
 import hayo.energy.EnergyTexts;
@@ -47,14 +45,6 @@ public class MatterGeneratingRrvRecipe implements ReliableClientRecipe {
             return null;
         }
 
-//        @Override
-//        public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-//            slotDefinition.setHighlightWithoutContents(false);
-//            slotDefinition.addItemSlot(0, 5, 8);
-//            slotDefinition.setHighlightWithoutContents(true);
-//            slotDefinition.addItemSlot(1, 82, 8);
-//        }
-
         @Override
         public Identifier getId() {
             return Hayo.id("matter_generating");
@@ -83,24 +73,6 @@ public class MatterGeneratingRrvRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void addSlots(SlotPlacementDefinition builder) {
-        var upgrade = this.holder.value().requiredUpgrade().value();
-        if (upgrade != Items.AIR) {
-            builder.addItemSlot(SlotContent.of(upgrade), 5, 8);
-        }
-        builder.addItemSlot(SlotContent.of(this.holder.value().result()), 82, 8);
-    }
-
-    //    @Override
-//    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
-//        var upgrade = this.holder.value().requiredUpgrade().value();
-//        if (upgrade != Items.AIR) {
-//            context.bindSlot(0, SlotContent.of(upgrade));
-//        }
-//        context.bindSlot(1, SlotContent.of(this.holder.value().result()));
-//    }
-
-    @Override
     public List<SlotContent> getIngredients() {
         var upgrade = this.holder.value().requiredUpgrade().value();
         return upgrade != Items.AIR ? List.of(SlotContent.of(upgrade)) : List.of();
@@ -109,6 +81,16 @@ public class MatterGeneratingRrvRecipe implements ReliableClientRecipe {
     @Override
     public List<SlotContent> getResults() {
         return List.of(SlotContent.of(this.holder.value().result()));
+    }
+
+    @Override
+    public void addSlots(SlotPlacementDefinition builder) {
+        var upgrade = this.holder.value().requiredUpgrade().value();
+        boolean hasUpgrade = upgrade != Items.AIR;
+        if (hasUpgrade) {
+            builder.addItemSlot(SlotContent.of(upgrade), 5, 8);
+        }
+        builder.addItemSlot(SlotContent.of(this.holder.value().result()), hasUpgrade ? 82 : 72, 8);
     }
 
     @Override
@@ -126,23 +108,6 @@ public class MatterGeneratingRrvRecipe implements ReliableClientRecipe {
         long duration = 50L * energyCost / MatterGeneratorBlockEntity.ENERGY_USE_RATE;
 
         boolean hasUpgrade = this.holder.value().requiredUpgrade().value() != Items.AIR;
-        if (!(context.screen() instanceof RecipeViewScreen)) {
-            // can't edit slots, so always render with an upgrade slot
-            hasUpgrade = true;
-        }
-
-        if (!hasUpgrade) {
-            var screen = (RecipeViewScreen) context.screen();
-            var slots = screen.getMenu().slots;
-
-            for (int i = 0; i < slots.size(); i++) {
-                if (slots.get(i) instanceof RecipeSlot slot
-                        && slot.x == position.left() - screen.getLeftPos() + 82
-                        && slot.y == position.top() - screen.getTopPos() + 8) {
-                    slots.set(i, new RecipeSlot(slot.container, slot.index, slot.x - 10, slot.y, true));
-                }
-            }
-        }
 
         HayoSprites.blitRecipeViewBackground(graphics, hasUpgrade ? 0 : 10, 0, hasUpgrade ? position.width() : position.width() - 20, position.height());
         if (hasUpgrade) {

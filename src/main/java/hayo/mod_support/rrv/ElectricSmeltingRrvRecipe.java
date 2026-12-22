@@ -4,9 +4,6 @@ import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
 import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeSlot;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import hayo.Hayo;
 import hayo.energy.EnergyTexts;
@@ -30,7 +27,7 @@ import static hayo.shared.HayoSprites.DEFAULT_ARROW;
 import static hayo.shared.HayoSprites.DEFAULT_ARROW_OVERLAY;
 
 public class ElectricSmeltingRrvRecipe implements ReliableClientRecipe {
-    public static final ReliableClientRecipeType TYPE = new ReliableClientRecipeType() {
+    public static final ReliableClientRecipeType ELECTRIC_SMELTING = new ReliableClientRecipeType() {
         @Override
         public Component getDisplayName() {
             return Component.translatable("hayo.recipe_type.electric_smelting");
@@ -55,13 +52,6 @@ public class ElectricSmeltingRrvRecipe implements ReliableClientRecipe {
         public @Nullable Identifier getGuiTexture() {
             return null;
         }
-
-//        @Override
-//        public void placeSlots(RecipeViewMenu.SlotDefinition definition) {
-//            definition.addItemSlot(2, 5, 5);
-//            definition.addItemSlot(0, 5 + 20, 5);
-//            definition.addItemSlot(1, 65 + 20, 8);
-//        }
 
         @Override
         public ItemStack getIcon() {
@@ -95,29 +85,20 @@ public class ElectricSmeltingRrvRecipe implements ReliableClientRecipe {
 
     @Override
     public ReliableClientRecipeType getType() {
-        return TYPE;
+        return ELECTRIC_SMELTING;
     }
 
     @Override
     public void addSlots(SlotPlacementDefinition builder) {
         var recipe = this.holder.value();
 
-        if (needsUpgrade(recipe.getType())) {
+        boolean needsUpgrade = needsUpgrade(recipe.getType());
+        if (needsUpgrade) {
             builder.addItemSlot(SlotContent.of(SlotContent.of(getUpgrade(recipe.getType()))), 5, 5);
         }
-        builder.addItemSlot(SlotContent.of(recipe.input()), 5 + 20, 5);
-        builder.addItemSlot(SlotContent.of(recipe.result()), 65 + 20, 8);
+        builder.addItemSlot(SlotContent.of(recipe.input()), needsUpgrade ? 25 : 15, 5);
+        builder.addItemSlot(SlotContent.of(recipe.result()), needsUpgrade ? 85 : 75, 8);
     }
-
-//    @Override
-//    public void bindSlots(RecipeViewMenu.SlotFillContext context) {
-//        var recipe = this.holder.value();
-//        context.bindSlot(0, SlotContent.of(recipe.input()));
-//        context.bindSlot(1, SlotContent.of(recipe.result()));
-//        if (needsUpgrade(recipe.getType())) {
-//            context.bindSlot(2, SlotContent.of(getUpgrade(recipe.getType())));
-//        }
-//    }
 
     @Override
     public List<SlotContent> getIngredients() {
@@ -154,34 +135,7 @@ public class ElectricSmeltingRrvRecipe implements ReliableClientRecipe {
         int energyCost = ElectricFurnaceBlockEntity.energyCostFromCookingTime(recipe);
         int energyUseRate = needsUpgrade(recipe.getType()) ? ENERGY_USE_RATE * 2 : ENERGY_USE_RATE;
         long durationMillis = Mth.positiveCeilDiv(energyCost, energyUseRate) * 50L;
-
         boolean needsUpgrade = needsUpgrade(recipe.getType());
-        if (!(context.screen() instanceof RecipeViewScreen)) {
-            // can't edit slots, so always render with an upgrade slot
-            needsUpgrade = true;
-        }
-
-        if (!needsUpgrade) {
-            var screen = (RecipeViewScreen) context.screen();
-            var slots = screen.getMenu().slots;
-
-            for (int i = 0; i < slots.size(); i++) {
-                if (!(slots.get(i) instanceof RecipeSlot slot)) {
-                    continue;
-                }
-
-                if (slot.x == position.left() - screen.getLeftPos() + 5
-                        && slot.y == position.top() - screen.getTopPos() + 5) {
-                    slots.set(i, new RecipeSlot(slot.container, slot.index, Integer.MIN_VALUE, Integer.MIN_VALUE, true));
-                } else if (slot.x == position.left() - screen.getLeftPos() + 25
-                        && slot.y == position.top() - screen.getTopPos() + 5) {
-                    slots.set(i, new RecipeSlot(slot.container, slot.index, slot.x - 10, slot.y, true));
-                } else if (slot.x == position.left() - screen.getLeftPos() + 85
-                        && slot.y == position.top() - screen.getTopPos() + 8) {
-                    slots.set(i, new RecipeSlot(slot.container, slot.index, slot.x - 10, slot.y, true));
-                }
-            }
-        }
 
         HayoSprites.blitRecipeViewBackground(graphics, needsUpgrade ? 0 : 10, 0, position.width() + (needsUpgrade ? 0 : -20), position.height());
         if (needsUpgrade) {
