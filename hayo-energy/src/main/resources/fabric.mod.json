@@ -2,8 +2,9 @@
   "schemaVersion": 1,
   "id": "hayo-energy",
   "name": "HAYO Energy",
-  "description": "Energy API for HAYO Industries.",
+  "description": "Energy implementation for HAYO Industries.",
   "version": "${version}",
+  "icon": "hayoenergy.png",
   "environment": "*",
   "license": "CC0",
   "entrypoints": {
