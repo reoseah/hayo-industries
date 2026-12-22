@@ -4,13 +4,12 @@
   "pattern": [
     " C ",
     "#R#",
-    "#D#"
+    "#R#"
   ],
   "key": {
     "#": "#c:nuggets/refined_iron",
     "C": "hayo:power_cable",
-    "R": "minecraft:redstone",
-    "D": "minecraft:coal"
+    "R": "minecraft:redstone"
   },
   "result": {
     "id": "hayo:battery",
