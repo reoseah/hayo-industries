@@ -4,7 +4,6 @@
   "name": "HAYO Energy",
   "description": "Energy implementation for HAYO Industries.",
   "version": "${version}",
-  "icon": "hayoenergy.png",
   "environment": "*",
   "license": "CC0",
   "entrypoints": {
